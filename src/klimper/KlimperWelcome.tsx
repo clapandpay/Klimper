@@ -2,8 +2,8 @@
 // Copyright 2026 the Klimper authors
 //
 // The first screen of a new install (no wallet yet), on the Beidwerk stage (canon v2: first
-// steps live on the stage with a picture): the studio still of two brass coins at night under a
-// flat veil, the mark, the name, one plain sentence and the two ways in. Rendered by Sage's
+// steps live on the stage): night with a green cast, the mark, the name, one plain sentence and
+// the two ways in. Rendered by Sage's
 // Login page in place of its own Welcome (docs/UPSTREAM.md).
 
 import { Trans } from '@lingui/react/macro';

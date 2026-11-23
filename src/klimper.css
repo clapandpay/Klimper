@@ -355,9 +355,9 @@
 }
 
 /* The wallet's home card on top of the token list, on the Beidwerk stage (canon v2: headers
-   live on the stage with a picture). Its ground is the studio still of two brass coins at night
-   (src/klimper/art/README.md) under a flat stage veil, so the type keeps its contrast; a gold
-   hairline frames it. The amount is the record: IBM Plex Mono. Square corners, no shadow. */
+   live on the stage): night with a green cast, a gold hairline, and the three coins as a faint
+   backdrop bleeding off the corner (a vector, sharp at any size; the only mark on the screen).
+   The amount is the record: IBM Plex Mono. Square corners, no shadow. */
 .klimper-total {
   position: relative;
   overflow: hidden;
@@ -367,25 +367,21 @@
   /* 24px all round, the same inset as the token cards below it. */
   padding: 1.5rem;
   color: var(--stage-ink, #efeae1);
-  background-color: var(--stage, #0e130c);
-  background-image:
-    linear-gradient(rgb(14 19 12 / 0.58), rgb(14 19 12 / 0.58)),
-    url('./klimper/art/two-coins-night.jpg');
-  background-size: cover;
-  background-position: 50% 50%;
+  background: var(--stage, #0e130c);
   border: 1px solid var(--stage-gold, #c69c66);
 }
 
-@media (max-width: 767px) {
-  .klimper-total {
-    background-image:
-      linear-gradient(rgb(14 19 12 / 0.5), rgb(14 19 12 / 0.5)),
-      url('./klimper/art/two-coins-night-900.jpg');
-    /* Larger than the card, so the two coins stand up and to the right of the balance rather
-       than behind the buttons. */
-    background-size: 150% auto;
-    background-position: 18% 78%;
-  }
+.klimper-total::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -2.5rem;
+  right: -3rem;
+  width: 13rem;
+  height: 12rem;
+  background: url('./klimper/mark-stage.svg') center / contain no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
 }
 
 .klimper-total > :first-child {
@@ -394,10 +390,8 @@
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  /* On the picture only the stage ink keeps AA contrast over the lit linen (measured at the
-     50% and 58% veils); the label is set apart by size and mono capitals, not by a dimmer
-     colour. The same holds for the unit and the welcome tagline. */
-  color: var(--stage-ink, #efeae1);
+  /* Muted on the flat stage: 7.5:1. Never gold: gold is matter, not text (canon). */
+  color: var(--stage-muted, #a9a397);
   opacity: 1;
 }
 
@@ -405,7 +399,7 @@
   font-size: 0.5em;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: var(--stage-ink, #efeae1);
+  color: var(--stage-muted, #a9a397);
 }
 
 .klimper-total-actions {
@@ -542,8 +536,8 @@
   border-radius: 2px;
 }
 
-/* The welcome screen (KlimperWelcome.tsx): the whole screen is the stage, the still under a
-   flat veil, the words at the bottom where a thumb reaches the two actions. */
+/* The welcome screen (KlimperWelcome.tsx): the whole screen is the stage, the words at the
+   bottom where a thumb reaches the two actions. */
 .klimper-welcome {
   position: fixed;
   inset: 0;
@@ -554,12 +548,7 @@
   display: flex;
   align-items: flex-end;
   color: var(--stage-ink, #efeae1);
-  background-color: var(--stage, #0e130c);
-  background-image:
-    linear-gradient(rgb(14 19 12 / 0.5), rgb(14 19 12 / 0.5)),
-    url('./klimper/art/two-coins-night.jpg');
-  background-size: cover;
-  background-position: 56% 50%;
+  background: var(--stage, #0e130c);
   padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem
     max(2rem, env(safe-area-inset-bottom));
 }
@@ -591,7 +580,7 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--stage-ink, #efeae1);
+  color: var(--stage-muted, #a9a397);
 }
 
 .klimper-welcome-text {
@@ -705,8 +694,8 @@
   letter-spacing: -0.015em;
 }
 
-/* The token page's balance card stands on the stage like the home card (flat, no picture: the
-   picture belongs to the home card and the welcome screen). Found by Sage's big mono balance.
+/* The token page's balance card stands on the stage like the home card (without the mark: one
+   home card carries it). Found by Sage's big mono balance.
    Its inputs and buttons read the stage through local variables. */
 :root:is(.theme-light, .theme-dark) .bg-card:has(.font-mono.sm\:text-4xl) {
   --foreground: #efeae1;
