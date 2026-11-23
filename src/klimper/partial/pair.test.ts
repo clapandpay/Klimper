@@ -10,6 +10,9 @@ const state = (
 ): OfferState => ({
   fee: '',
   expiration: null,
+  splitNftOffers: false,
+  preSplit: false,
+  preSplitFee: '0',
   offered: {
     tokens: [{ asset_id: offered, amount: '5' }],
     nfts: [],
