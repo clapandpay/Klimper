@@ -1,0 +1,57 @@
+// @vitest-environment jsdom
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// The phone's tab bar: four places, the current one marked (also on its sub-pages), Scan only
+// when scanning is on.
+
+import { cleanup, screen } from '@testing-library/react';
+import { afterEach, expect, it, vi } from 'vitest';
+
+const flags = vi.hoisted(() => ({ scanEnabled: true }));
+vi.mock('@/lib/features', () => ({
+  get scanEnabled() {
+    return flags.scanEnabled;
+  },
+}));
+
+const { renderScreen } = await import('./testHarness');
+const { KlimperTabBar } = await import('./KlimperTabBar');
+
+afterEach(() => {
+  cleanup();
+  flags.scanEnabled = true;
+});
+
+function tabs() {
+  return screen.getAllByRole('link').map((link) => link.textContent);
+}
+
+it('shows Wallet, Scan, Transactions and Settings in that order', () => {
+  renderScreen(<KlimperTabBar />, { path: '*', route: '/wallet' });
+  expect(tabs()).toEqual(['Wallet', 'Scan', 'Transactions', 'Settings']);
+});
+
+it('marks the current place, including its sub-pages', () => {
+  renderScreen(<KlimperTabBar />, { path: '*', route: '/wallet/token/xch' });
+  expect(
+    screen.getByRole('link', { name: 'Wallet' }).getAttribute('aria-current'),
+  ).toBe('page');
+  expect(
+    screen.getByRole('link', { name: 'Settings' }).getAttribute('aria-current'),
+  ).toBeNull();
+});
+
+it('does not mark a place whose path only starts the same', () => {
+  renderScreen(<KlimperTabBar />, { path: '*', route: '/walletconnect' });
+  expect(
+    screen.getByRole('link', { name: 'Wallet' }).getAttribute('aria-current'),
+  ).toBeNull();
+});
+
+it('leaves Scan out when scanning is off', () => {
+  flags.scanEnabled = false;
+  renderScreen(<KlimperTabBar />, { path: '*', route: '/settings' });
+  expect(tabs()).toEqual(['Wallet', 'Transactions', 'Settings']);
+  expect(
+    screen.getByRole('link', { name: 'Settings' }).getAttribute('aria-current'),
+  ).toBe('page');
+});

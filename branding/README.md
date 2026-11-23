@@ -6,5 +6,6 @@ canvas. Every raster in the app is rendered from them:
 
 - `src/icon-light.png`, `src/icon-dark.png`: the light and dark SVG at 1024px, opaque.
 - the app icons: `scripts/update-logo.sh` with the light SVG rendered at 2048px.
-- the backdrops in `src/themes/klimper-light/` and `klimper-dark/` embed the mark's shapes as an
-  SVG data URI (scaled 0.75 at 1000,440 on a 1600×1000 canvas), so they stay sharp at any size.
+- `src/klimper/mark-stage.svg`: the mark without a canvas for dark grounds (the ink coin in cream,
+  cropped to the coins), used by the wallet switcher and the welcome screen. The themes no longer
+  carry a backdrop (design guide, 2026-11-23).

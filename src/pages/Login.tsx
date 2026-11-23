@@ -31,7 +31,7 @@ import type { MouseEvent, TouchEvent } from 'react';
 import { ForwardedRef, forwardRef, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { commands, WalletInfo } from '../bindings';
-import Container from '../components/Container';
+import { KlimperWelcome } from '@/klimper/KlimperWelcome';
 
 const isMobile = platform() === 'ios' || platform() === 'android';
 
@@ -233,29 +233,7 @@ function SkeletonWalletList() {
 }
 
 function Welcome() {
-  const navigate = useNavigate();
-
-  return (
-    <Container>
-      <div className='text-center text-6xl'>Klimper</div>
-
-      <div className='text-center mt-4'>
-        <Trans>
-          There aren&apos;t any wallets to log into yet. To get started, create
-          a new wallet or import an existing one.
-        </Trans>
-      </div>
-
-      <div className='flex justify-center gap-4 mt-6'>
-        <Button variant='outline' onClick={() => navigate('/import')}>
-          <Trans>Import Wallet</Trans>
-        </Button>
-        <Button onClick={() => navigate('/create')}>
-          <Trans>Create Wallet</Trans>
-        </Button>
-      </div>
-    </Container>
-  );
+  return <KlimperWelcome />;
 }
 
 const customHandleEvent = (element: HTMLElement | null) => {

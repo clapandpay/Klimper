@@ -44,7 +44,7 @@ export function TestnetFaucet() {
   };
 
   return (
-    <div className='mb-4 flex items-center gap-2'>
+    <div className='mb-4 mr-2 inline-flex items-center gap-2 align-top'>
       <Button variant='outline' onClick={getTestXch}>
         <Droplets className='mr-2 h-4 w-4' aria-hidden='true' />
         <Trans>Get test XCH</Trans>

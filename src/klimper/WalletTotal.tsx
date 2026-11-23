@@ -60,7 +60,12 @@ export function WalletTotal({
           <Trans>Spendable balance</Trans>
         )}
       </div>
-      <div className='klimper-total-amount'>
+      {/* Keyed by what it shows, so a new balance remounts and settles in (klimper.css,
+          "pair, contact, trace, settle"); masked amounts stay still. */}
+      <div
+        className='klimper-total-amount'
+        key={masked ? 'masked' : `${priced ? value : selectable_balance}`}
+      >
         {priced ? (
           <NumberFormat
             value={value}
