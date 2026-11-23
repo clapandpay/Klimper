@@ -85,7 +85,7 @@ export function WalletTotal({
         )}
       </div>
       {inXch !== null && !masked && (
-        <div className='text-sm opacity-85 tabular-nums'>
+        <div className='text-sm tabular-nums'>
           ≈ <NumberFormat value={inXch} maximumFractionDigits={4} />{' '}
           {unit.ticker}
         </div>
