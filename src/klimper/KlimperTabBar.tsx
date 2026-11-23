@@ -8,6 +8,7 @@
 // The labels are Sage's own navigation strings, so they are already translated.
 
 import { scanEnabled } from '@/lib/features';
+import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
 import { ArrowDownUp, Cog, ScanLine, WalletIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -51,7 +52,11 @@ export function KlimperTabBar() {
   ];
 
   return (
-    <nav className='klimper-tabbar md:hidden' data-testid='klimper-tabbar'>
+    <nav
+      className='klimper-tabbar md:hidden'
+      data-testid='klimper-tabbar'
+      aria-label={t`Main navigation`}
+    >
       {tabs.map((tab) => {
         const active =
           pathname === tab.url || pathname.startsWith(`${tab.url}/`);

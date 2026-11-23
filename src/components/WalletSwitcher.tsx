@@ -1,4 +1,3 @@
-// Modified by Klimper (2026): see docs/UPSTREAM.md
 import { commands, WalletInfo } from '@/bindings';
 import { MigrationDialog } from '@/components/dialogs/MigrationDialog';
 import {
@@ -26,8 +25,8 @@ import { ChevronDown, WalletIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTheme } from 'theme-o-rama';
-import iconDark from '@/klimper/mark-stage.svg';
-import iconLight from '@/klimper/mark-stage.svg';
+import iconDark from '@/icon-dark.png';
+import iconLight from '@/icon-light.png';
 
 interface WalletSwitcherProps {
   isCollapsed?: boolean;

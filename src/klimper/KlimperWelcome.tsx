@@ -20,9 +20,11 @@ export function KlimperWelcome() {
         <h1 className='klimper-welcome-name'>Klimper</h1>
         <p className='klimper-welcome-tagline'>Clap and Pay</p>
         <p className='klimper-welcome-text'>
+          {/* Sage's own sentence, so every catalog already has it (a missing string shows
+              as a message id in a release build). */}
           <Trans>
-            Your money on your phone. Your keys stay with you: no account, no
-            sign-up.
+            There aren&apos;t any wallets to log into yet. To get started,
+            create a new wallet or import an existing one.
           </Trans>
         </p>
         <div className='klimper-welcome-actions'>

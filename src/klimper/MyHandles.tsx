@@ -70,7 +70,7 @@ function HandleChip({ handle }: { readonly handle: OwnedHandle }) {
   return (
     <button
       type='button'
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-3.5 py-1.5 text-left transition-colors hover:bg-muted ${
+      className={`inline-flex min-h-11 items-center gap-2 rounded-sm border px-3.5 py-1.5 text-left transition-colors hover:bg-muted ${
         expired ? 'border-dashed opacity-70' : 'border-border bg-card'
       }`}
       onClick={() =>

@@ -43,7 +43,7 @@ mark appears once per screen.
 | Hairline    | `#DDD6C8` | `#2A3127` | card borders, table lines (Beidwerk `rule-soft`)               |
 | Rule        | `#8C867A` | `#6B665D` | input and outline-button borders, scrollbars (Beidwerk `rule`) |
 | Stage       | `#0E130C` | same      | the home card, the sidebar, the welcome screen (`buehne`)      |
-| Stage gold  | `#C69C66` | same      | hairlines and units on the stage; never body text (`gold`)     |
+| Stage gold  | `#C69C66` | same      | hairlines on the stage; never text (`gold`)                    |
 | Paper gold  | `#8C6B3A` | same      | the rule along the top of a receipt                            |
 | Coin blue   | `#3B5BA9` | same      | the primary action, the current tab, links; white text         |
 | Coin yellow | `#E9B23A` | same      | the second action (Receive); ink text                          |
@@ -56,7 +56,8 @@ Rules:
 - **One red per screen,** and it marks: the logo's spark, or the receipt's ring. Never red as
   decoration or as a surface.
 - **Blue is the one loud action.** Text on blue is white; text on yellow is ink.
-- **Gold is matter:** hairlines, units and the receipt's rule. Never a gradient, never body text.
+- **Gold is matter:** hairlines and the receipt's rule. Never a gradient, never text (canon). Text on
+  the picture is stage ink: only it keeps AA contrast over the lit linen.
 - No decorative gradient, no neon, no purple, no glass. (A flat stage-coloured veil over a picture,
   for contrast, is allowed: it is one colour.)
 
@@ -131,7 +132,7 @@ The two themes are named `light` and `dark` and so replace Sage's core Light and
 | Xchonnect screens                                                             | `src/klimper/xchonnect/xchonnect.css`                                       |
 | Fonts (Archivo, IBM Plex Mono, SIL OFL)                                       | `src/klimper/fonts/` (from `beidwerk-studio/fonts`)                         |
 | Stage picture                                                                 | `src/klimper/art/` (from the studio, `look-klimper` p001)                   |
-| Transparent mark (home card, welcome, sidebar)                                | `src/klimper/mark-stage.svg`                                                |
+| Transparent mark (welcome, sidebar and menu via CSS `content`)                | `src/klimper/mark-stage.svg`                                                |
 | Welcome screen, tab bar                                                       | `src/klimper/KlimperWelcome.tsx`, `src/klimper/KlimperTabBar.tsx`           |
 | Default theme, once per install by system appearance                          | `src/lib/klimperTheme.ts`                                                   |
 | App icons                                                                     | `src/icon-{dark,light}.png`, every app icon from `scripts/update-logo.sh`   |

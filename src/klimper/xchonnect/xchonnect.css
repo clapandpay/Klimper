@@ -692,7 +692,7 @@
 }
 
 .xc-leg-new {
-  border-radius: 9999px;
+  border-radius: 2px;
   padding: 0 0.375rem;
   font-weight: 600;
   color: var(--foreground);
@@ -894,9 +894,7 @@
   inset: 4px;
   border-radius: 2px;
   background: rgb(59 91 169 / 0.14);
-  clip-path: inset(
-    0 calc((1 - var(--p)) * var(--travel, 100%)) 0 0 round 9999px
-  );
+  clip-path: inset(0 calc((1 - var(--p)) * var(--travel, 100%)) 0 0 round 2px);
   transition:
     clip-path 320ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 200ms;

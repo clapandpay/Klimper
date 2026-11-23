@@ -53,7 +53,7 @@ export function AddressText({
   return (
     <span className='inline-flex max-w-full min-w-0 items-center gap-1.5 align-middle'>
       {badge && (
-        <span className='shrink-0 rounded-full bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground'>
+        <span className='shrink-0 rounded-sm bg-muted px-2 py-0.5 text-[0.6875rem] font-semibold text-muted-foreground'>
           {badge}
         </span>
       )}
@@ -86,7 +86,7 @@ export function AddressText({
       {copy && (
         <button
           type='button'
-          className='-m-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground'
+          className='-m-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground'
           onClick={(event) => {
             event.stopPropagation();
             onCopy();

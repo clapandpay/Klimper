@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="192 204 636 590" width="636" height="590">
   <!-- The Klimper mark for dark grounds, without a canvas: branding/klimper-logo-mark.svg with the
-       ink coin in cream, as the dark logo has it, cropped to the coins. Used by the home card's
-       backdrop and by the wallet switcher in the (always dark) sidebar and menu sheet. -->
+       ink coin in cream, as the dark logo has it, cropped to the coins. Used by the welcome screen and,
+       through klimper.css, by the wallet switcher in the (always dark) sidebar and menu. -->
   <defs>
     <clipPath id="cut"><path clip-rule="evenodd" d="M0 0H1024V1024H0ZM510 470.5A72 72 0 0 1 438 542.5A72 72 0 0 1 510 614.5A72 72 0 0 1 582 542.5A72 72 0 0 1 510 470.5Z"/></clipPath>
   </defs>

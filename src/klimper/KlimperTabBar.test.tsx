@@ -28,6 +28,12 @@ function tabs() {
 it('shows Wallet, Scan, Transactions and Settings in that order', () => {
   renderScreen(<KlimperTabBar />, { path: '*', route: '/wallet' });
   expect(tabs()).toEqual(['Wallet', 'Scan', 'Transactions', 'Settings']);
+  expect(
+    screen.getAllByRole('link').map((link) => link.getAttribute('href')),
+  ).toEqual(['/wallet', '/scanner', '/transactions', '/settings']);
+  expect(
+    screen.getByRole('navigation', { name: 'Main navigation' }),
+  ).toBeTruthy();
 });
 
 it('marks the current place, including its sub-pages', () => {

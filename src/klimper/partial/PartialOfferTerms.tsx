@@ -74,7 +74,7 @@ export function FilledBar({ view }: { view: PartialOfferView }) {
   const filled = percent(initial - left, initial);
   return (
     <div
-      className='h-2 w-full overflow-hidden rounded-full bg-muted'
+      className='h-2 w-full overflow-hidden rounded-sm bg-muted'
       role='progressbar'
       aria-valuemin={0}
       aria-valuemax={100}

@@ -359,7 +359,7 @@ export function XchonnectApprovalDetail({
         <div className='flex gap-2'>
           <Button
             variant='outline'
-            className='flex-1 rounded-full'
+            className='flex-1 rounded-sm'
             onClick={() => answer(false)}
             disabled={disabled}
           >
@@ -369,7 +369,7 @@ export function XchonnectApprovalDetail({
           {onCancel && (
             <Button
               variant='ghost'
-              className='rounded-full'
+              className='rounded-sm'
               disabled={disabled}
               onClick={() => once(onCancel)}
               title={t`Withdraw it without answering. The website is told it was cancelled.`}

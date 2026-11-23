@@ -268,8 +268,10 @@
    fill, so with a transparent theme background the Dark tile's light text sat on paper. */
 /* applyThemeIsolated swaps the tile's classes for theme-<name>, so the tile is found by the
    theme variables it carries inline. It also writes background-color: transparent and, for a
-   theme without a backdrop, background-image: url("undefined") inline, hence !important. */
-:root:is(.theme-light, .theme-dark) :not(html)[style*='--card-foreground:'] {
+   theme without a backdrop, background-image: url("undefined") inline, hence !important. Only
+   those tiles: a theme with a backdrop (Glass, XCH) keeps its preview picture. */
+:root:is(.theme-light, .theme-dark)
+  :not(html)[style*='--card-foreground:'][style*='url("undefined")'] {
   background-color: var(--card) !important;
   background-image: none !important;
 }
@@ -392,7 +394,10 @@
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--stage-muted, #a9a397);
+  /* On the picture only the stage ink keeps AA contrast over the lit linen (measured at the
+     50% and 58% veils); the label is set apart by size and mono capitals, not by a dimmer
+     colour. The same holds for the unit and the welcome tagline. */
+  color: var(--stage-ink, #efeae1);
   opacity: 1;
 }
 
@@ -400,7 +405,7 @@
   font-size: 0.5em;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: var(--stage-gold, #c69c66);
+  color: var(--stage-ink, #efeae1);
 }
 
 .klimper-total-actions {
@@ -586,7 +591,7 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--stage-gold, #c69c66);
+  color: var(--stage-ink, #efeae1);
 }
 
 .klimper-welcome-text {
@@ -650,6 +655,15 @@
 }
 
 /* The dialog is position: fixed, which anchors the stamp already; the approval panel needs it. */
+@media (max-width: 639px) {
+  :root:is(.theme-light, .theme-dark) [role='dialog'].md\:h-\[80vh\]::after {
+    /* On a phone the dialog fills the screen and its header starts 3rem down (mt-12), clear of
+       the status bar; the stamp sits beside the title, not under the status bar. */
+    top: 4.25rem;
+    right: 1.25rem;
+  }
+}
+
 :root:is(.theme-light, .theme-dark) .xc-approval {
   position: relative;
 }
@@ -677,7 +691,7 @@
 :root:is(.theme-light, .theme-dark)
   section.divide-y.bg-card
   > div.p-3:first-child
-  > h3 {
+  > h3:not(.text-destructive) {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
@@ -710,13 +724,6 @@
   border-color: var(--stage-gold, #c69c66);
 }
 
-:root:is(.theme-light, .theme-dark)
-  .bg-card:has(.font-mono.sm\:text-4xl)
-  .font-mono.sm\:text-4xl
-  + * {
-  color: #a9a397;
-}
-
 /* Motion (canon v2: things meet and move, then settle). The home card's figure settles when
    the balance changes: it drops in, touches and comes to rest. Once, never looping; the
    reduced-motion rule above turns it off. */
@@ -735,8 +742,10 @@
   }
 }
 
-.klimper-total-amount {
-  animation: klimper-settle 360ms cubic-bezier(0.2, 0, 0, 1) both;
+@media (prefers-reduced-motion: no-preference) {
+  .klimper-total-amount {
+    animation: klimper-settle 360ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
 }
 
 /* The phone's tab bar (KlimperTabBar.tsx): paper with a hairline on top, four equal tabs; the
@@ -798,4 +807,15 @@
 
 .klimper-tab:active {
   background: var(--accent);
+}
+
+/* The wallet switcher's logo in the sidebar and the phone menu: Sage shows the opaque app icon;
+   on the Klimper themes the sidebar is always the stage, so the transparent mark for dark
+   grounds replaces it. Done here rather than in WalletSwitcher.tsx, so Sage's light-sidebar
+   themes keep their own icon and the shared file stays unchanged. */
+:root:is(.theme-light, .theme-dark)
+  :not(html)[style*='--sidebar-background']
+  img.h-6.w-6 {
+  content: url('./klimper/mark-stage.svg');
+  object-fit: contain;
 }
