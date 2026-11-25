@@ -29,8 +29,8 @@ drop shadows, Archivo and IBM Plex Mono instead of the rounded system face, the 
 receipt.** The coin colours stay, with coin blue as Klimper's accent: the studio's Klimper theme
 proposes brass (`tokens/themes/klimper.json`, marked "proposal, confirm with the director"), and
 the owner's 2026-10-12 choice of the logo's colours stands until the director decides otherwise.
-Revisit when that proposal is confirmed or dropped. The corner backdrop of the logo is gone: the
-mark appears once per screen.
+Revisit when that proposal is confirmed or dropped. The old full-page logo backdrop is gone: the
+mark appears once per screen (on phones, faintly on the home card's stage).
 
 ## 1. Colour
 
@@ -114,7 +114,8 @@ Canon: pair, contact, trace, settle.
 - anything that makes it look like Sage again: grey sidebars, black primary buttons, pills, soft
   shadows, rounded tiles
 - more than one red on a screen
-- the logo twice on a screen, or as a backdrop behind content
+- the logo twice on a screen, or as a backdrop behind content (the faint mark on the phone's home
+  card is the one exception: it sits on the stage, not behind data)
 - decoration on a receipt, or behind forms, tables or transaction data
 - glassmorphism, neon, purple gradients, rainbow charts
 - text, numbers or logos inside a picture
