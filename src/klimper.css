@@ -356,7 +356,7 @@
 
 /* The wallet's home card on top of the token list, on the Beidwerk stage (canon v2: headers
    live on the stage): night with a green cast, a gold hairline, and the three coins as a faint
-   backdrop bleeding off the corner (a vector, sharp at any size; the only mark on the screen).
+   backdrop bleeding off the corner (a vector, sharp at any size; phones only, see below).
    The amount is the record: IBM Plex Mono. Square corners, no shadow. */
 .klimper-total {
   position: relative;
@@ -382,6 +382,14 @@
   background: url('./klimper/mark-stage.svg') center / contain no-repeat;
   opacity: 0.14;
   pointer-events: none;
+}
+
+/* From the md breakpoint the sidebar carries the mark, so the card drops its own: one mark per
+   screen (canon). */
+@media (min-width: 768px) {
+  .klimper-total::after {
+    content: none;
+  }
 }
 
 .klimper-total > :first-child {
@@ -744,6 +752,14 @@
   flex-shrink: 0;
   border-top: 1px solid var(--border);
   background: var(--card);
+}
+
+/* Phones only: this file loads after Tailwind's utilities, so the display above would beat the
+   component's md:hidden. From md the sidebar carries the same links. */
+@media (min-width: 768px) {
+  .klimper-tabbar {
+    display: none;
+  }
 }
 
 .klimper-tab {

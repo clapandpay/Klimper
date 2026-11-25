@@ -65,9 +65,9 @@ The contrast is the brand (canon principle 6).
 
 - **The stage** is night with a green cast. Headers and first steps live there: the home card on
   top of the assets, the token page's balance card, the welcome screen, the sidebar and the phone's
-  menu. The home card carries the three coins as a faint backdrop bleeding off its corner (the
-  vector mark, 14% opacity); the welcome screen shows the mark once, in full. No photographs for
-  now: the studio's Klimper still (`look-klimper` p001) is 1536px, too low for a phone screen
+  menu. On phones the home card carries the three coins as a faint backdrop bleeding off its
+  corner (the vector mark, 14% opacity); the welcome screen shows the mark once, in full. No
+  photographs for now: the studio's Klimper still (`look-klimper` p001) is 1536px, too low for a phone screen
   (owner, 2026-11-23). Revisit with a higher-resolution still.
 - **The receipt** is the moment someone confirms, signs or pays: Sage's confirmation dialog (every
   spend) and the Xchonnect approval. It is paper in both themes, ink text, mono numbers, a 3px paper
@@ -82,9 +82,11 @@ The contrast is the brand (canon principle 6).
   **Outline:** surface with a 1px rule.
 - **Inputs:** at least 44px high, surface fill, 1px rule, blue focus ring. A copy box's button is
   44px square and joins its field with a hairline.
-- **Home card** (`WalletTotal.tsx`): the stage with the faint mark and a gold hairline, a mono caps
-  label, the balance in IBM Plex Mono with its unit in gold, a gold rule, then Send (blue), Receive
-  (yellow) and Scan (outline on the stage).
+- **Home card** (`WalletTotal.tsx`): the stage with a gold hairline, a mono caps label, the
+  balance in IBM Plex Mono with its unit in the muted stage colour (gold is never text), a gold
+  rule, then Send (blue), Receive (yellow) and Scan (outline on the stage). On phones the faint
+  mark bleeds off its corner; from the md breakpoint the sidebar carries the mark and the card
+  drops it, so a screen never shows it twice.
 - **Labels:** section titles, table headers and the home card's label are small mono capitals in
   the muted colour.
 - **Tab bar** (phones): Wallet, Scan, Transactions, Settings on paper with a top hairline; the
