@@ -99,7 +99,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:158
 msgid "{answered} has your answer. You can go back to it now."
-msgstr ""
+msgstr "{answered} hat Ihre Antwort. Sie können jetzt dorthin zurück."
 
 #: src/components/confirmations/TokenConfirmation.tsx:330
 msgid "{coinCount, plural, one {# claimed coin} other {# claimed coins}}"
@@ -135,7 +135,7 @@ msgstr ""
 
 #: src/klimper/pouch/CoinPouch.tsx:493
 msgid "{coinCount} coins"
-msgstr ""
+msgstr "{coinCount} Coins"
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:274
 msgid "{collateral} claimed back by <0/> (option expired {date})"
@@ -171,11 +171,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:116
 msgid "{count} requests waiting · {time}"
-msgstr ""
+msgstr "{count} Anfragen warten · {time}"
 
 #: src/klimper/xchonnect/XchonnectSettings.tsx:41
 msgid "{count} websites can ask you to sign"
-msgstr ""
+msgstr "{count} Websites können Sie um eine Signatur bitten"
 
 #: src/components/dialogs/OfferCreationProgressDialog.tsx:399
 msgid "{createdOfferCount} offers have been created and imported successfully and uploaded to the selected marketplaces. You will now be redirected to the offers page where you can view the details of each offer."
@@ -199,11 +199,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:192
 msgid "{dapp} ended the connection."
-msgstr ""
+msgstr "{dapp} hat die Verbindung beendet."
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:259
 msgid "{dapp} has your approval."
-msgstr ""
+msgstr "{dapp} hat Ihre Zustimmung."
 
 #: src/components/ExpirationInput.tsx:211
 msgid "{days}d {hours}h {minutes}m from now"
@@ -219,7 +219,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:543
 msgid "{endingDomain} can no longer ask you to sign. To use it again you connect it anew."
-msgstr ""
+msgstr "{endingDomain} kann Sie dann nicht mehr um eine Signatur bitten. Um die Website wieder zu nutzen, verbinden Sie sie neu."
 
 #: src/klimper/partial/PartialOfferTerms.tsx:145
 msgid "{filled}% filled"
@@ -283,7 +283,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:209
 msgid "{limits, plural, one {# limit} other {# limits}}"
-msgstr ""
+msgstr "{limits, plural, one {# Limit} other {# Limits}}"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:206
 #~ msgid "{limits} set"
@@ -295,7 +295,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:195
 msgid "{methodCount, plural, one {# permission} other {# permissions}}"
-msgstr ""
+msgstr "{methodCount, plural, one {# Berechtigung} other {# Berechtigungen}}"
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:51
 msgid "{mojos} mojos"
@@ -324,7 +324,7 @@ msgstr ""
 
 #: src/components/Nav.tsx:181
 msgid "{peerCount, plural, one {# peer synced} other {# peers synced}}"
-msgstr ""
+msgstr "{peerCount, plural, one {# Peer synchronisiert} other {# Peers synchronisiert}}"
 
 #: src/components/Layout.tsx:83
 #: src/components/Header.tsx:131
@@ -353,7 +353,7 @@ msgstr "{peersToDeleteCount, plural, one {Verhindert vorübergehend die Verbindu
 
 #: src/klimper/pouch/CoinPouch.tsx:484
 msgid "{pickedCount} selected"
-msgstr ""
+msgstr "{pickedCount} ausgewählt"
 
 #: src/components/ClawbackCoinsCard.tsx:399
 msgid "{selectedCoinCount} {selectedCoinLabel} selected"
@@ -365,7 +365,7 @@ msgstr ""
 
 #: src/components/OwnedCoinsCard.tsx:562
 msgid "{selectedCoinCount} {selectedCoinLabel} selected ({selectedCoinsTotal} {ticker})"
-msgstr ""
+msgstr "{selectedCoinCount} {selectedCoinLabel} ausgewählt ({selectedCoinsTotal} {ticker})"
 
 #: src/components/MultiSelectActionBar.tsx:48
 msgid "{selectedCount} selected"
@@ -417,7 +417,7 @@ msgstr ""
 
 #: src/klimper/KlimperNavLinks.tsx:84
 msgid "{waiting, plural, one {# request waiting} other {# requests waiting}}"
-msgstr ""
+msgstr "{waiting, plural, one {# Anfrage wartet} other {# Anfragen warten}}"
 
 #: src/klimper/XchonnectApprovalDetail.tsx:174
 #~ msgid "{waiting} more waiting"
@@ -425,7 +425,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:451
 msgid "{waiting} requests are waiting for you"
-msgstr ""
+msgstr "{waiting} Anfragen warten auf Sie"
 
 #: src/components/OfferHandleNftWarning.tsx:60
 msgid "@{handle} couldn't be checked for a pending transfer. Try again later."
@@ -485,7 +485,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:114
 msgid "1 request waiting · {time}"
-msgstr ""
+msgstr "1 Anfrage wartet · {time}"
 
 #: src/klimper/ClapAndPayConnect.tsx:207
 #~ msgid "1. Open {pageHost}"
@@ -525,11 +525,11 @@ msgstr ""
 
 #: src/klimper/KlimperSettings.tsx:74
 msgid "A coin rings when coins arrive."
-msgstr ""
+msgstr "Eine Münze klingt, wenn Coins ankommen."
 
 #: src/klimper/KlimperSettings.tsx:68
 msgid "A coin rings when coins arrive. Shake or tilt the phone and you hear and feel the coins on the open page: the more they are worth, the heavier. Silent mode mutes the sound."
-msgstr ""
+msgstr "Eine Münze klingt, wenn Coins ankommen. Schütteln oder neigen Sie das Telefon, dann hören und spüren Sie die Coins der offenen Seite: je mehr sie wert sind, desto schwerer. Der Stummmodus schaltet den Ton aus."
 
 #: src/klimper/sound/KlimperSoundSettings.tsx:29
 #~ msgid "A coin rings when coins arrive. Shake the phone and the coins on the open page rattle in your hand for as long as you shake: the more they are worth, the heavier it sounds and feels. Silent mode mutes the sound. Off means no sound and no vibration."
@@ -537,11 +537,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:479
 msgid "A connected website can ask you to sign — and you decide every time. Open the website, press its connect button, and scan or paste the code it shows."
-msgstr ""
+msgstr "Eine verbundene Website kann Sie um eine Signatur bitten — und Sie entscheiden jedes Mal. Öffnen Sie die Website, drücken Sie dort auf Verbinden und scannen Sie den angezeigten Code oder fügen Sie ihn ein."
 
 #: src/klimper/xchonnect/XchonnectSettings.tsx:45
 msgid "A connected website can ask you to sign; you decide every time, and you can cut one off here."
-msgstr ""
+msgstr "Eine verbundene Website kann Sie um eine Signatur bitten; Sie entscheiden jedes Mal und können sie hier trennen."
 
 #: src/components/HandleResolution.tsx:20
 #~ msgid "A handle is 3 to 63 letters and digits"
@@ -549,15 +549,15 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:303
 msgid "A limit has to be a plain amount, like 1.5."
-msgstr ""
+msgstr "Ein Limit muss ein einfacher Betrag sein, etwa 1.5."
 
 #: src/pages/settings/NetworkSettings.tsx:185
 msgid "A more lightweight sync that only checks unseen blocks"
-msgstr ""
+msgstr "Eine leichtere Synchronisierung, die nur neue Blöcke prüft"
 
 #: src/pages/settings/WalletSettings.tsx:425
 msgid "A more lightweight sync that only checks unseen blocks. Takes effect the next time you open the wallet."
-msgstr ""
+msgstr "Eine leichtere Synchronisierung, die nur neue Blöcke prüft. Gilt ab dem nächsten Öffnen der Wallet."
 
 #: src/klimper/partial/MakePartialOffer.tsx:196
 msgid "A network fee the taker pays on every fill, so fills confirm quickly."
@@ -585,7 +585,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:445
 msgid "A request over a limit is refused before it reaches you — you will not see a signing prompt for it."
-msgstr ""
+msgstr "Eine Anfrage über einem Limit wird abgelehnt, bevor sie Sie erreicht — Sie sehen dafür keine Signaturanfrage."
 
 #: src/klimper/XchonnectDappSettings.tsx:468
 #~ msgid "A request over a limit is refused before it reaches you — you will not see a signing prompt for it. Leave a field empty for no limit."
@@ -597,7 +597,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:662
 msgid "A signature this website asks for could then be reused in a completely different spend, including one that takes everything. Almost nothing needs this."
-msgstr ""
+msgstr "Eine Signatur, um die diese Website bittet, könnte dann in einer ganz anderen Ausgabe wiederverwendet werden, auch in einer, die alles nimmt. Fast nichts braucht das."
 
 #: src/klimper/XchonnectDappSettings.tsx:473
 #~ msgid "A token with no limit here is not limited, and NFTs never are. A day is a UTC day."
@@ -617,23 +617,23 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:176
 msgid "A website asked for your signature, but nothing has arrived yet. Klimper is checking its mailbox; if nothing appears, ask the website to try again."
-msgstr ""
+msgstr "Eine Website hat um Ihre Signatur gebeten, aber noch ist nichts angekommen. Klimper prüft das Postfach; wenn nichts erscheint, bitten Sie die Website, es erneut zu versuchen."
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:298
 msgid "A website asks you to sign"
-msgstr ""
+msgstr "Eine Website bittet Sie um eine Signatur"
 
 #: src/pages/Settings.tsx:132
 msgid "About"
-msgstr ""
+msgstr "Über"
 
 #: src/klimper/TestnetFaucet.tsx:52
 msgid "About the faucet"
-msgstr ""
+msgstr "Über den Faucet"
 
 #: src/klimper/pouch/CoinPouch.tsx:496
 msgid "About your coins"
-msgstr ""
+msgstr "Über Ihre Coins"
 
 #: src/pages/Themes.tsx:170
 msgid "Accent"
@@ -672,7 +672,7 @@ msgstr ""
 #: src/components/dialogs/AddKeyDialog.tsx:98
 #: src/pages/settings/SecuritySettings.tsx:147
 msgid "Add"
-msgstr ""
+msgstr "Hinzufügen"
 
 #: src/components/OptionCard.tsx:133
 #~ msgid "Add {0} to offer"
@@ -803,7 +803,7 @@ msgstr ""
 
 #: src/pages/Addresses.tsx:88
 msgid "Address belongs to your wallet"
-msgstr ""
+msgstr "Die Adresse gehört zu Ihrer Wallet"
 
 #: src/components/contacts/ContactStatusBadge.tsx:34
 msgid "Address changed"
@@ -823,11 +823,11 @@ msgstr ""
 
 #: src/klimper/TestnetFaucet.tsx:37
 msgid "Address copied. Paste it into the faucet."
-msgstr ""
+msgstr "Adresse kopiert. Fügen Sie sie im Faucet ein."
 
 #: src/pages/Addresses.tsx:208
 msgid "Address is invalid"
-msgstr ""
+msgstr "Die Adresse ist ungültig"
 
 #: src/components/contacts/ContactDialog.tsx:73
 #: src/components/TransferDialog.tsx:55
@@ -836,11 +836,11 @@ msgstr "Adresse ist erforderlich"
 
 #: src/pages/Addresses.tsx:207
 msgid "Address is valid"
-msgstr ""
+msgstr "Die Adresse ist gültig"
 
 #: src/pages/Addresses.tsx:90
 msgid "Address not found in your wallet"
-msgstr ""
+msgstr "Die Adresse ist nicht in Ihrer Wallet"
 
 #: src/components/contacts/ContactDialog.tsx:190
 msgid "Address or Handle"
@@ -848,7 +848,7 @@ msgstr ""
 
 #: src/pages/Addresses.tsx:177
 msgid "Address to check"
-msgstr ""
+msgstr "Zu prüfende Adresse"
 
 #: src/components/ImportWatchWalletForm.tsx:114
 #: src/components/Nav.tsx:111
@@ -899,7 +899,7 @@ msgstr "Alle Adressen"
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:600
 msgid "All are off for every new website. Turn one on only if you know exactly why this one needs it."
-msgstr ""
+msgstr "Für jede neue Website ist alles aus. Schalten Sie etwas nur ein, wenn Sie genau wissen, warum diese Website es braucht."
 
 #: src/pages/settings/AboutSettings.tsx:406
 msgid "All Levels"
@@ -923,7 +923,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:228
 msgid "All requests"
-msgstr ""
+msgstr "Alle Anfragen"
 
 #: src/pages/settings/AboutSettings.tsx:438
 msgid "All Sources"
@@ -931,7 +931,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:629
 msgid "Allow contracts Klimper cannot read"
-msgstr ""
+msgstr "Verträge erlauben, die Klimper nicht lesen kann"
 
 #: src/klimper/partial/PartialFillsOption.tsx:23
 msgid "Allow partial fills"
@@ -939,19 +939,19 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:657
 msgid "Allow unreadable contracts?"
-msgstr ""
+msgstr "Unlesbare Verträge erlauben?"
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:611
 msgid "Allow unsafe signatures"
-msgstr ""
+msgstr "Unsichere Signaturen erlauben"
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:655
 msgid "Allow unsafe signatures?"
-msgstr ""
+msgstr "Unsichere Signaturen erlauben?"
 
 #: src/pages/settings/TransactionSettings.tsx:261
 msgid "Allow Unsigned Transactions"
-msgstr ""
+msgstr "Unsignierte Transaktionen erlauben"
 
 #: src/components/WalletCard.tsx:435
 msgid "Also remove its keys from the keychain"
@@ -959,7 +959,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:412
 msgid "always allowed"
-msgstr ""
+msgstr "immer erlaubt"
 
 #: src/components/CoinList.tsx:143
 #: src/components/confirmations/TokenConfirmation.tsx:206
@@ -992,7 +992,7 @@ msgstr ""
 
 #: src/klimper/WalletTotal.tsx:53
 msgid "An estimate from current prices. It does not account for liquidity."
-msgstr ""
+msgstr "Eine Schätzung nach aktuellen Preisen. Die Liquidität ist nicht berücksichtigt."
 
 #: src/components/OfferHandleNftWarning.tsx:88
 msgid "An NFT in this offer is named @{handle}, but the XCHandles registry doesn't list it as the owner of that handle. Buying it won't give you the handle."
@@ -1000,15 +1000,15 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:324
 msgid "An option limit has to be a whole number, like 2."
-msgstr ""
+msgstr "Ein Options-Limit muss eine ganze Zahl sein, etwa 2."
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:614
 msgid "An unsafe signature is valid in any spend, not just the one you were shown."
-msgstr ""
+msgstr "Eine unsichere Signatur gilt in jeder Ausgabe, nicht nur in der, die Ihnen gezeigt wurde."
 
 #: src/pages/settings/WalletSettings.tsx:719
 msgid "Analyze Duration"
-msgstr ""
+msgstr "Dauer der Analyse"
 
 #: src/klimper/xchonnect/XchonnectTrade.tsx:328
 msgid "and {hidden} more"
@@ -1020,7 +1020,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:155
 msgid "Answered"
-msgstr ""
+msgstr "Beantwortet"
 
 #: src/components/OfferOptions.tsx:111
 msgid "Any side"
@@ -1028,15 +1028,15 @@ msgstr ""
 
 #: src/klimper/WalletTotal.tsx:132
 msgid "Anyone can pay you with this address. It is safe to share."
-msgstr ""
+msgstr "Mit dieser Adresse kann Ihnen jeder bezahlen. Sie können sie bedenkenlos weitergeben."
 
 #: src/pages/Settings.tsx:160
 msgid "App"
-msgstr ""
+msgstr "App"
 
 #: src/pages/Settings.tsx:70
 msgid "Appearance"
-msgstr ""
+msgstr "Darstellung"
 
 #: src/pages/settings/AboutSettings.tsx:131
 msgid "Application"
@@ -1057,7 +1057,7 @@ msgstr ""
 
 #: src/components/Nav.tsx:126
 msgid "Apps"
-msgstr ""
+msgstr "Apps"
 
 #: src/components/ThemeCard.tsx:204
 #~ msgid "Are you sure you want to delete the theme \"{0}\"?"
@@ -1069,11 +1069,11 @@ msgstr ""
 
 #: src/pages/settings/SecuritySettings.tsx:236
 msgid "Are you sure you want to delete this key? Its secret key will be removed from this device, so make sure you have a backup. This cannot be undone."
-msgstr ""
+msgstr "Möchten Sie diesen Schlüssel wirklich löschen? Sein geheimer Schlüssel wird von diesem Gerät entfernt, sorgen Sie also für eine Sicherung. Das lässt sich nicht rückgängig machen."
 
 #: src/pages/settings/SecuritySettings.tsx:242
 msgid "Are you sure you want to delete this key? This cannot be undone."
-msgstr ""
+msgstr "Möchten Sie diesen Schlüssel wirklich löschen? Das lässt sich nicht rückgängig machen."
 
 #: src/components/WalletCard.tsx:412
 msgid "Are you sure you want to delete this wallet? Its addresses and their funds aren't affected, and you can watch them again later."
@@ -1121,7 +1121,7 @@ msgstr "Asset"
 
 #: src/components/TokenColumns.tsx:87
 msgid "Asset can be revoked by the issuer"
-msgstr ""
+msgstr "Der Herausgeber kann das Asset widerrufen"
 
 #: src/components/TransactionColumns.tsx:76
 #~ msgid "Asset Icon"
@@ -1137,7 +1137,7 @@ msgstr ""
 #: src/components/TokenGridView.tsx:82
 #: src/pages/Token.tsx:219
 msgid "Asset ID copied to clipboard"
-msgstr ""
+msgstr "Asset-ID in die Zwischenablage kopiert"
 
 #: src/components/TokenListView.tsx:24
 msgid "assets"
@@ -1187,11 +1187,11 @@ msgstr ""
 #: src/klimper/auctions/AuctionsPage.tsx:40
 #: src/klimper/KlimperNavLinks.tsx:48
 msgid "Auctions"
-msgstr ""
+msgstr "Auktionen"
 
 #: src/pages/settings/SecuritySettings.tsx:53
 msgid "Authentication"
-msgstr ""
+msgstr "Authentifizierung"
 
 #: src/components/OwnedCoinsCard.tsx:610
 #~ msgid "Auto Combine {0}"
@@ -1199,7 +1199,7 @@ msgstr ""
 
 #: src/components/OwnedCoinsCard.tsx:694
 msgid "Auto Combine {ticker}"
-msgstr ""
+msgstr "{ticker} automatisch zusammenführen"
 
 #: src/pages/PeerList.tsx:101
 #: src/pages/PeerList.tsx:247
@@ -1213,7 +1213,7 @@ msgstr ""
 
 #: src/pages/settings/NetworkSettings.tsx:102
 msgid "Automatically discover and connect to peers"
-msgstr ""
+msgstr "Peers automatisch finden und verbinden"
 
 #: src/pages/Settings.tsx:628
 #~ msgid "Automatically generate new addresses as needed"
@@ -1240,7 +1240,7 @@ msgstr ""
 #: src/klimper/KlimperErrorBoundary.tsx:59
 #: src/klimper/xchonnect/XchonnectDapps.tsx:441
 msgid "Back to my wallet"
-msgstr ""
+msgstr "Zurück zu meiner Wallet"
 
 #: src/klimper/partial/MakePartialOffer.tsx:55
 msgid "Back to the offer"
@@ -1252,7 +1252,7 @@ msgstr ""
 
 #: src/components/TokenColumns.tsx:109
 msgid "Balance"
-msgstr ""
+msgstr "Guthaben"
 
 #: src/components/TokenColumns.tsx:119
 #~ msgid "Balance (USD)"
@@ -1261,7 +1261,7 @@ msgstr ""
 #: src/components/TokenColumns.tsx:203
 #: src/components/TokenGridView.tsx:93
 msgid "Balance copied to clipboard"
-msgstr ""
+msgstr "Guthaben in die Zwischenablage kopiert"
 
 #: src/pages/CollectionMetaData.tsx:180
 msgid "Banner for {collectionName}"
@@ -1294,7 +1294,7 @@ msgstr ""
 
 #: src/pages/settings/SecuritySettings.tsx:55
 msgid "Biometric Authentication"
-msgstr ""
+msgstr "Biometrische Authentifizierung"
 
 #: src/hooks/useOfferProcessor.ts:67
 msgid "Biometric authentication failed or was cancelled"
@@ -1302,7 +1302,7 @@ msgstr ""
 
 #: src/pages/Settings.tsx:79
 msgid "Biometrics and keychain"
-msgstr ""
+msgstr "Biometrie und Schlüsselbund"
 
 #: src/components/TransactionColumns.tsx:35
 #~ msgid "Block #"
@@ -1407,7 +1407,7 @@ msgstr "Profil verbrennen"
 
 #: src/klimper/CoinAddress.tsx:17
 msgid "Burned"
-msgstr ""
+msgstr "Verbrannt"
 
 #: src/pages/Themes.tsx:228
 msgid "Buttons"
@@ -1423,11 +1423,11 @@ msgstr "Wenn Sie diese Funktion deaktivieren, erstellen Sie ein Cold Wallet, in 
 
 #: src/klimper/QrCamera.tsx:157
 msgid "Camera view"
-msgstr ""
+msgstr "Kameraansicht"
 
 #: src/klimper/xchonnect/XchonnectUi.tsx:237
 msgid "Can see my receive addresses"
-msgstr ""
+msgstr "Darf meine Empfangsadressen sehen"
 
 #: src/components/AssignNftDialog.tsx:145
 #: src/components/ConfirmationDialog.tsx:614
@@ -1578,7 +1578,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:146
 msgid "Cannot send change to external address. Setting not updated."
-msgstr ""
+msgstr "Wechselgeld kann nicht an eine externe Adresse gehen. Die Einstellung wurde nicht geändert."
 
 #: src/pages/Themes.tsx:210
 msgid "Card Component"
@@ -1599,7 +1599,7 @@ msgstr "Ändern"
 
 #: src/pages/settings/WalletSettings.tsx:270
 msgid "Change Address"
-msgstr ""
+msgstr "Wechselgeld-Adresse"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:490
 msgid "Change back to you:"
@@ -1616,15 +1616,15 @@ msgstr ""
 #: src/klimper/xchonnect/XchonnectConnect.tsx:425
 #: src/klimper/xchonnect/XchonnectUi.tsx:45
 msgid "Check"
-msgstr ""
+msgstr "Prüfen"
 
 #: src/pages/Addresses.tsx:205
 msgid "Check address"
-msgstr ""
+msgstr "Adresse prüfen"
 
 #: src/pages/Addresses.tsx:168
 msgid "Check Address"
-msgstr ""
+msgstr "Adresse prüfen"
 
 #: src/pages/settings/AboutSettings.tsx:99
 msgid "Check for Updates"
@@ -1632,7 +1632,7 @@ msgstr ""
 
 #: src/pages/Addresses.tsx:171
 msgid "Check if an address is owned by this wallet."
-msgstr ""
+msgstr "Prüfen Sie, ob eine Adresse zu dieser Wallet gehört."
 
 #: src/pages/settings/AboutSettings.tsx:117
 msgid "Check Now"
@@ -1644,7 +1644,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDomain.tsx:72
 msgid "Check this domain carefully ({warning})."
-msgstr ""
+msgstr "Prüfen Sie diese Domain sorgfältig ({warning})."
 
 #: src/klimper/XchonnectConnect.tsx:396
 #~ msgid "Check this website"
@@ -1665,7 +1665,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:437
 msgid "Checking the website…"
-msgstr ""
+msgstr "Website wird geprüft…"
 
 #: src/components/dialogs/MakeOfferConfirmationDialog.tsx:271
 msgid "Chia"
@@ -1687,11 +1687,11 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:202
 msgid "Choose emoji"
-msgstr ""
+msgstr "Emoji wählen"
 
 #: src/pages/settings/NetworkSettings.tsx:60
 msgid "Choose the network to connect to"
-msgstr ""
+msgstr "Wählen Sie das Netzwerk, mit dem verbunden wird"
 
 #: src/components/selectors/AssetSelector.tsx:464
 msgid "Choose token"
@@ -1699,11 +1699,11 @@ msgstr ""
 
 #: src/pages/settings/GeneralSettings.tsx:28
 msgid "Choose your preferred language"
-msgstr ""
+msgstr "Wählen Sie Ihre Sprache"
 
 #: src/pages/settings/AppearanceSettings.tsx:17
 msgid "Choose your preferred theme"
-msgstr ""
+msgstr "Wählen Sie Ihr Design"
 
 #: src/pages/Themes.tsx:125
 msgid "Choose Your Theme"
@@ -1734,7 +1734,7 @@ msgstr ""
 #: src/components/ClawbackCoinsCard.tsx:447
 #: src/pages/Token.tsx:184
 msgid "Claim Clawback Details"
-msgstr ""
+msgstr "Details zum Clawback-Einlösen"
 
 #: src/components/ClawbackCoinsCard.tsx:364
 #: src/components/ClawbackCoinsCard.tsx:417
@@ -1757,7 +1757,7 @@ msgstr ""
 #: src/components/ClawbackCoinsCard.tsx:413
 #: src/pages/Token.tsx:160
 msgid "Claw Back Details"
-msgstr ""
+msgstr "Clawback-Details"
 
 #: src/components/ClawbackCoinsCard.tsx:330
 msgid "Clawback Coins"
@@ -1765,7 +1765,7 @@ msgstr ""
 
 #: src/components/CoinList.tsx:244
 msgid "Clawback Expiration"
-msgstr ""
+msgstr "Clawback-Ablauf"
 
 #: src/pages/Send.tsx:561
 msgid "Clawback until {date}"
@@ -1773,7 +1773,7 @@ msgstr ""
 
 #: src/components/CoinList.tsx:283
 msgid "Clawback Version"
-msgstr ""
+msgstr "Clawback-Version"
 
 #: src/pages/Offers.tsx:347
 msgid "Clear filters"
@@ -1798,7 +1798,7 @@ msgstr ""
 #: src/components/MultiSelectActionBar.tsx:91
 #: src/components/OwnedCoinsCard.tsx:558
 msgid "Clear Selection"
-msgstr ""
+msgstr "Auswahl aufheben"
 
 #: src/components/NftCard.tsx:528
 #: src/components/OptionCard.tsx:149
@@ -1811,13 +1811,13 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:754
 msgid "Close"
-msgstr ""
+msgstr "Schließen"
 
 #: src/components/ClawbackCoinsCard.tsx:319
 #: src/components/CoinList.tsx:624
 #: src/components/OwnedCoinsCard.tsx:471
 msgid "coin"
-msgstr ""
+msgstr "Coin"
 
 #: src/klimper/partial/PartialOfferTerms.tsx:217
 msgid "Coin"
@@ -1833,7 +1833,7 @@ msgstr "Coin"
 #: src/pages/Nft.tsx:643
 #: src/pages/Option.tsx:285
 msgid "Coin ID"
-msgstr ""
+msgstr "Coin-ID"
 
 #: src/components/AssetCoin.tsx:131
 #: src/components/ConfirmationDialog.tsx:420
@@ -1848,7 +1848,7 @@ msgstr ""
 #: src/components/CoinList.tsx:625
 #: src/components/OwnedCoinsCard.tsx:471
 msgid "coins"
-msgstr ""
+msgstr "Coins"
 
 #: src/components/CoinsCard.tsx:361
 #~ msgid "Coins"
@@ -1884,7 +1884,7 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:259
 msgid "Cold Wallets"
-msgstr ""
+msgstr "Cold Wallets"
 
 #: src/components/ReadOnlyButton.tsx:49
 msgid "Cold wallets cannot sign offers"
@@ -1898,7 +1898,7 @@ msgstr ""
 #: src/components/Layout.tsx:128
 #: src/components/Layout.tsx:139
 msgid "Collapse sidebar"
-msgstr ""
+msgstr "Seitenleiste einklappen"
 
 #: src/pages/Nft.tsx:301
 msgid "Collection"
@@ -1958,7 +1958,7 @@ msgstr "{ticker} zusammenfügen"
 #: src/components/confirmations/TokenConfirmation.tsx:71
 #: src/pages/Token.tsx:148
 msgid "Combine Coins"
-msgstr ""
+msgstr "Coins zusammenführen"
 
 #: src/klimper/OfferCoinsWarning.tsx:87
 msgid "Combine coins locked in an offer?"
@@ -1967,7 +1967,7 @@ msgstr ""
 #: src/components/OwnedCoinsCard.tsx:336
 #: src/components/OwnedCoinsCard.tsx:453
 msgid "Combine Details"
-msgstr ""
+msgstr "Details zum Zusammenführen"
 
 #: src/pages/Swap.tsx:241
 #~ msgid "Combined Swap"
@@ -1979,15 +1979,15 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:545
 msgid "Compactable Pages"
-msgstr ""
+msgstr "Verdichtbare Seiten"
 
 #: src/pages/settings/WalletSettings.tsx:528
 msgid "Compactable Space"
-msgstr ""
+msgstr "Verdichtbarer Speicher"
 
 #: src/klimper/xchonnect/XchonnectUi.tsx:47
 msgid "Compare"
-msgstr ""
+msgstr "Vergleichen"
 
 #: src/components/OfferOptions.tsx:69
 #: src/components/OfferStatusBadge.tsx:21
@@ -2051,7 +2051,7 @@ msgstr "Verbinden"
 #: src/klimper/xchonnect/XchonnectDapps.tsx:488
 #: src/klimper/xchonnect/XchonnectSettings.tsx:64
 msgid "Connect a website"
-msgstr ""
+msgstr "Website verbinden"
 
 #: src/pages/Settings.tsx:212
 #~ msgid "Connect Wallet"
@@ -2063,15 +2063,15 @@ msgstr ""
 
 #: src/pages/Settings.tsx:102
 msgid "Connected Apps"
-msgstr ""
+msgstr "Verbundene Apps"
 
 #: src/pages/settings/NetworkSettings.tsx:143
 msgid "Connected Peers"
-msgstr ""
+msgstr "Verbundene Peers"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:428
 msgid "Connected to {freshDomain}"
-msgstr ""
+msgstr "Mit {freshDomain} verbunden"
 
 #: src/components/Layout.tsx:119
 #~ msgid "Connected to {peerCount}"
@@ -2086,7 +2086,7 @@ msgstr "Verbunden mit {totalPeersCount} Peers"
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:262
 #: src/klimper/xchonnect/XchonnectSettings.tsx:32
 msgid "Connected websites"
-msgstr ""
+msgstr "Verbundene Websites"
 
 #: src/components/Nav.tsx:207
 msgid "connecting..."
@@ -2095,7 +2095,7 @@ msgstr "verbinden..."
 #: src/components/Nav.tsx:187
 #: src/pages/settings/ConnectionSettings.tsx:99
 msgid "Connecting..."
-msgstr ""
+msgstr "Verbinde..."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:219
 #~ msgid "Connection keys"
@@ -2103,11 +2103,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:517
 msgid "Connection keys live in the system keychain under {keyringService}, separate from the keys that sign your money."
-msgstr ""
+msgstr "Verbindungsschlüssel liegen im Schlüsselbund des Systems unter {keyringService}, getrennt von den Schlüsseln, die Ihr Geld signieren."
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:315
 msgid "Connection stopped"
-msgstr ""
+msgstr "Verbindung angehalten"
 
 #: src/components/contacts/ContactDialog.tsx:177
 msgid "Contact name"
@@ -2130,7 +2130,7 @@ msgstr ""
 #: src/pages/Addresses.tsx:100
 #: src/pages/Addresses.tsx:127
 msgid "Contacts"
-msgstr ""
+msgstr "Kontakte"
 
 #: src/components/contacts/ContactsView.tsx:215
 msgid "Contacts exported"
@@ -2155,17 +2155,17 @@ msgstr ""
 #: src/components/ConfirmationDialog.tsx:571
 #: src/klimper/AddressText.tsx:94
 msgid "Copied"
-msgstr ""
+msgstr "Kopiert"
 
 #: src/klimper/MyHandles.tsx:84
 msgid "Copied {name}"
-msgstr ""
+msgstr "{name} kopiert"
 
 #: src/components/CopyButton.tsx:36
 #: src/components/CopyButton.tsx:37
 #: src/components/QRCodeDialog.tsx:65
 msgid "Copied!"
-msgstr ""
+msgstr "Kopiert!"
 
 #: src/components/dialogs/ImportSpendBundleDialog.tsx:306
 #: src/components/OfferRowCard.tsx:74
@@ -2183,7 +2183,7 @@ msgstr ""
 
 #: src/components/CopyBox.tsx:123
 msgid "Copy {copyValue}"
-msgstr ""
+msgstr "{copyValue} kopieren"
 
 #: src/components/AddressItem.tsx:55
 msgid "Copy {label}: {address}"
@@ -2191,7 +2191,7 @@ msgstr ""
 
 #: src/klimper/MyHandles.tsx:84
 msgid "Copy {name}"
-msgstr ""
+msgstr "{name} kopieren"
 
 #: src/components/CopyButton.tsx:36
 #: src/components/CopyButton.tsx:37
@@ -2202,7 +2202,7 @@ msgstr ""
 #: src/components/contacts/ResolvedHandlesView.tsx:225
 #: src/klimper/AddressText.tsx:94
 msgid "Copy address"
-msgstr ""
+msgstr "Adresse kopieren"
 
 #: src/components/TransactionColumns.tsx:187
 #: src/components/WalletCard.tsx:290
@@ -2220,12 +2220,12 @@ msgstr ""
 #: src/components/TokenColumns.tsx:195
 #: src/components/TokenGridView.tsx:85
 msgid "Copy Asset ID"
-msgstr ""
+msgstr "Asset-ID kopieren"
 
 #: src/components/TokenColumns.tsx:207
 #: src/components/TokenGridView.tsx:96
 msgid "Copy Balance"
-msgstr ""
+msgstr "Guthaben kopieren"
 
 #: src/components/NftCard.tsx:598
 #: src/components/NftGroupCard.tsx:402
@@ -2258,7 +2258,7 @@ msgstr ""
 
 #: src/klimper/TestnetFaucet.tsx:39
 msgid "Copy your receive address and paste it into the faucet."
-msgstr ""
+msgstr "Kopieren Sie Ihre Empfangsadresse und fügen Sie sie im Faucet ein."
 
 #: src/components/selectors/OfferAssetRow.tsx:104
 msgid "Couldn't find this NFT. Check the ID, or try again once you're connected to a peer."
@@ -2353,7 +2353,7 @@ msgstr ""
 #: src/pages/settings/GeneralSettings.tsx:57
 #: src/pages/settings/GeneralSettings.tsx:65
 msgid "Currency"
-msgstr ""
+msgstr "Währung"
 
 #: src/pages/IssueToken.tsx:103
 msgid "Currency Symbol"
@@ -2361,7 +2361,7 @@ msgstr "Währungssymbol"
 
 #: src/pages/settings/WalletSettings.tsx:479
 msgid "Current database statistics and health information"
-msgstr ""
+msgstr "Aktuelle Statistik und Zustand der Datenbank"
 
 #: src/components/Pagination.tsx:76
 msgid "Current page {page} of {totalPages}"
@@ -2381,11 +2381,11 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:573
 msgid "Danger Zone"
-msgstr ""
+msgstr "Gefahrenbereich"
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:598
 msgid "Dangerous permissions"
-msgstr ""
+msgstr "Gefährliche Berechtigungen"
 
 #: src/pages/Settings.tsx:287
 #~ msgid "Dark Mode"
@@ -2421,11 +2421,11 @@ msgstr "Daten URLs"
 
 #: src/pages/settings/WalletSettings.tsx:476
 msgid "Database"
-msgstr ""
+msgstr "Datenbank"
 
 #: src/pages/settings/WalletSettings.tsx:692
 msgid "Database Maintenance Complete"
-msgstr ""
+msgstr "Datenbankwartung abgeschlossen"
 
 #: src/components/dialogs/MigrationDialog.tsx:35
 msgid "Database Migration Required"
@@ -2433,15 +2433,15 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:695
 msgid "Database optimization has completed successfully."
-msgstr ""
+msgstr "Die Datenbank wurde erfolgreich optimiert."
 
 #: src/pages/settings/WalletSettings.tsx:520
 msgid "Database Size"
-msgstr ""
+msgstr "Datenbankgröße"
 
 #: src/pages/settings/WalletSettings.tsx:478
 msgid "Database Stats"
-msgstr ""
+msgstr "Datenbankstatistik"
 
 #: src/components/ExpirationInput.tsx:136
 msgid "Date & time"
@@ -2456,32 +2456,32 @@ msgstr "Tage"
 
 #: src/pages/settings/WalletSettings.tsx:442
 msgid "Default"
-msgstr ""
+msgstr "Standard"
 
 #: src/pages/settings/WalletSettings.tsx:445
 msgid "Default (Off)"
-msgstr ""
+msgstr "Standard (Aus)"
 
 #: src/pages/settings/WalletSettings.tsx:444
 msgid "Default (On)"
-msgstr ""
+msgstr "Standard (Ein)"
 
 #: src/pages/settings/TransactionSettings.tsx:103
 msgid "Default Clawback"
-msgstr ""
+msgstr "Standard-Clawback"
 
 #: src/pages/settings/TransactionSettings.tsx:92
 msgid "Default Fee"
-msgstr ""
+msgstr "Standardgebühr"
 
 #: src/pages/settings/NetworkSettings.tsx:59
 #: src/pages/settings/NetworkSettings.tsx:82
 msgid "Default Network"
-msgstr ""
+msgstr "Standardnetzwerk"
 
 #: src/pages/settings/TransactionSettings.tsx:141
 msgid "Default Offer Expiry"
-msgstr ""
+msgstr "Standardablauf für Offers"
 
 #: src/components/ThemeSelector.tsx:85
 msgid "Default Themes"
@@ -2489,7 +2489,7 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:90
 msgid "Defaults"
-msgstr ""
+msgstr "Standardwerte"
 
 #: src/components/contacts/ContactsView.tsx:449
 #: src/components/contacts/ContactsView.tsx:544
@@ -2530,7 +2530,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:576
 msgid "Delete and redownload coin data from the network"
-msgstr ""
+msgstr "Coin-Daten löschen und neu aus dem Netzwerk laden"
 
 #: src/components/dialogs/ResyncDialog.tsx:59
 msgid "Delete coin data"
@@ -2550,7 +2550,7 @@ msgstr ""
 
 #: src/pages/settings/SecuritySettings.tsx:232
 msgid "Delete Key"
-msgstr ""
+msgstr "Schlüssel löschen"
 
 #: src/components/dialogs/DeleteOfferDialog.tsx:35
 msgid "Delete offer record?"
@@ -2594,11 +2594,11 @@ msgstr ""
 #: src/pages/settings/WalletSettings.tsx:424
 #: src/pages/settings/WalletSettings.tsx:436
 msgid "Delta Sync"
-msgstr ""
+msgstr "Delta-Sync"
 
 #: src/pages/Settings.tsx:122
 msgid "Delta sync, derivation index, database and resync"
-msgstr ""
+msgstr "Delta-Sync, Ableitungsindex, Datenbank und Neusynchronisierung"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:304
 msgid "Depends on {payments} payments to you"
@@ -2610,12 +2610,12 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:617
 msgid "Derivation index"
-msgstr ""
+msgstr "Ableitungsindex"
 
 #: src/pages/settings/WalletSettings.tsx:458
 #: src/pages/settings/WalletSettings.tsx:611
 msgid "Derivation Index"
-msgstr ""
+msgstr "Ableitungsindex"
 
 #: src/pages/Addresses.tsx:238
 #~ msgid "Derivation index: {derivationIndex}"
@@ -2663,11 +2663,11 @@ msgstr "Details"
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:503
 msgid "Developer mode: this code uses a local relay without encryption in transit. Never for real money."
-msgstr ""
+msgstr "Entwicklermodus: Dieser Code nutzt ein lokales Relay ohne Transportverschlüsselung. Nie für echtes Geld."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:524
 msgid "Development build: local relays without encryption in transit are accepted."
-msgstr ""
+msgstr "Entwicklungs-Build: Lokale Relays ohne Transportverschlüsselung werden akzeptiert."
 
 #: src/pages/Nft.tsx:512
 #: src/pages/Nft.tsx:564
@@ -2706,7 +2706,7 @@ msgstr "Haben Sie Ihre Mnemonic gespeichert?"
 
 #: src/pages/settings/NetworkSettings.tsx:101
 msgid "Discover Peers"
-msgstr ""
+msgstr "Peers finden"
 
 #: src/pages/Settings.tsx:241
 #~ msgid "Discover peers automatically"
@@ -2723,7 +2723,7 @@ msgstr "Display Name"
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:453
 msgid "Domain verified"
-msgstr ""
+msgstr "Domain bestätigt"
 
 #: src/components/dialogs/OfferCreationProgressDialog.tsx:434
 #: src/components/dialogs/SignMessageDialog.tsx:217
@@ -2736,7 +2736,7 @@ msgstr "Fertig"
 
 #: src/components/Nav.tsx:191
 msgid "Downloading {checkedFiles} / {totalFiles}"
-msgstr ""
+msgstr "Lade {checkedFiles} / {totalFiles}"
 
 #: src/components/ExpirationInput.tsx:133
 msgid "Duration"
@@ -2769,7 +2769,7 @@ msgstr ""
 
 #: src/klimper/pouch/CoinPouch.tsx:497
 msgid "Each coin is one disc: the bigger, the more it holds. A payment spends whole coins and gives change back as a new coin. Tilt the phone to move them, tap coins to select them, then split or combine them below. A coin with a lock is in an offer: combining or splitting it cancels the offer. A faded coin is being spent."
-msgstr ""
+msgstr "Jeder Coin ist eine Scheibe: je größer, desto mehr enthält er. Eine Zahlung gibt ganze Coins aus und gibt das Wechselgeld als neuen Coin zurück. Neigen Sie das Telefon, um sie zu bewegen, tippen Sie Coins an, um sie auszuwählen, und teilen oder führen Sie sie unten zusammen. Ein Coin mit Schloss steckt in einem Offer: Zusammenführen oder Teilen bricht das Offer ab. Ein blasser Coin wird gerade ausgegeben."
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:622
 msgid "Each fill pays a network fee of {feePerFill}."
@@ -2842,7 +2842,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:197
 msgid "Emoji"
-msgstr ""
+msgstr "Emoji"
 
 #: src/pages/Send.tsx:531
 msgid "Enable clawback"
@@ -2850,7 +2850,7 @@ msgstr ""
 
 #: src/klimper/KlimperSettings.tsx:65
 msgid "Enable coins sound and feel"
-msgstr ""
+msgstr "Klang und Gefühl der Coins"
 
 #: src/pages/Settings.tsx:1226
 #~ msgid "Enable Delta Sync"
@@ -2859,7 +2859,7 @@ msgstr ""
 #: src/klimper/xchonnect/XchonnectDapps.tsx:341
 #: src/klimper/xchonnect/XchonnectDapps.tsx:561
 msgid "End connection"
-msgstr ""
+msgstr "Verbindung beenden"
 
 #: src/klimper/auctions/AuctionPage.tsx:369
 msgid "End the auction"
@@ -2871,7 +2871,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:540
 msgid "End this connection?"
-msgstr ""
+msgstr "Diese Verbindung beenden?"
 
 #: src/klimper/auctions/AuctionPage.tsx:53
 msgid "Ended without a bid"
@@ -2915,7 +2915,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:276
 msgid "Enter change address"
-msgstr ""
+msgstr "Wechselgeld-Adresse eingeben"
 
 #: src/pages/MintNft.tsx:222
 #: src/pages/MintNft.tsx:244
@@ -2929,7 +2929,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:616
 msgid "Enter derivation index"
-msgstr ""
+msgstr "Ableitungsindex eingeben"
 
 #: src/components/TransferDialog.tsx:101
 #~ msgid "Enter fee amount"
@@ -3049,7 +3049,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:116
 msgid "Every request still asks you first."
-msgstr ""
+msgstr "Jede Anfrage fragt Sie trotzdem zuerst."
 
 #: src/klimper/XchonnectPromptView.tsx:709
 #~ msgid "Everything Klimper computed"
@@ -3073,7 +3073,7 @@ msgstr ""
 #: src/components/Layout.tsx:128
 #: src/components/Layout.tsx:139
 msgid "Expand sidebar"
-msgstr ""
+msgstr "Seitenleiste ausklappen"
 
 #: src/components/Layout.tsx:119
 #: src/components/Layout.tsx:128
@@ -3128,11 +3128,11 @@ msgstr "Abgelaufen"
 
 #: src/klimper/MyHandles.tsx:65
 msgid "Expired {date}"
-msgstr ""
+msgstr "Abgelaufen {date}"
 
 #: src/components/Assets.tsx:225
 msgid "Expired at:"
-msgstr ""
+msgstr "Abgelaufen am:"
 
 #: src/components/OfferCard.tsx:169
 #: src/klimper/partial/PartialOfferTerms.tsx:192
@@ -3155,7 +3155,7 @@ msgstr ""
 
 #: src/components/Assets.tsx:226
 msgid "Expires:"
-msgstr ""
+msgstr "Läuft ab:"
 
 #: src/pages/MakeOffer.tsx:202
 #~ msgid "Expiring offer"
@@ -3252,7 +3252,7 @@ msgstr ""
 #: src/components/TokenCard.tsx:194
 #: src/components/TokenColumns.tsx:178
 msgid "Failed to open dexie.space: {error}"
-msgstr ""
+msgstr "dexie.space konnte nicht geöffnet werden: {error}"
 
 #: src/lib/pendingOfferUploads.ts:164
 msgid "Failed to upload offer to {marketplaceName}: {message}"
@@ -3311,7 +3311,7 @@ msgstr ""
 
 #: src/pages/Settings.tsx:87
 msgid "Fees, clawback, expiration and cold wallets"
-msgstr ""
+msgstr "Gebühren, Clawback, Ablauf und Cold Wallets"
 
 #: src/lib/exportNfts.ts:51
 msgid "Fetching NFTs..."
@@ -3366,7 +3366,7 @@ msgstr ""
 #: src/components/ClawbackCoinsCard.tsx:428
 #: src/pages/Token.tsx:172
 msgid "Finalize Clawback Details"
-msgstr ""
+msgstr "Details zum Abschließen des Clawbacks"
 
 #: src/components/dialogs/KeyDetailsDialog.tsx:73
 msgid "Fingerprint"
@@ -3394,11 +3394,11 @@ msgstr ""
 
 #: src/pages/Settings.tsx:62
 msgid "General"
-msgstr ""
+msgstr "Allgemein"
 
 #: src/pages/settings/WalletSettings.tsx:671
 msgid "Generate"
-msgstr ""
+msgstr "Erzeugen"
 
 #: src/pages/Settings.tsx:627
 #~ msgid "Generate Addresses"
@@ -3410,11 +3410,11 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:669
 msgid "Generating"
-msgstr ""
+msgstr "Wird erzeugt"
 
 #: src/klimper/TestnetFaucet.tsx:50
 msgid "Get test XCH"
-msgstr ""
+msgstr "Test-XCH holen"
 
 #: src/pages/Themes.tsx:241
 msgid "Ghost"
@@ -3422,7 +3422,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:167
 msgid "Give your wallet a memorable name"
-msgstr ""
+msgstr "Geben Sie Ihrer Wallet einen einprägsamen Namen"
 
 #: src/pages/Settings.tsx:72
 #~ msgid "Global"
@@ -3434,7 +3434,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:431
 msgid "Go back to the website and carry on there. When it asks for something, Klimper shows you the request. Your wallet works as usual in the meantime."
-msgstr ""
+msgstr "Gehen Sie zurück zur Website und machen Sie dort weiter. Wenn sie etwas möchte, zeigt Klimper Ihnen die Anfrage. Ihre Wallet funktioniert in der Zwischenzeit wie gewohnt."
 
 #: src/components/Pagination.tsx:115
 msgid "Go to next page"
@@ -3523,7 +3523,7 @@ msgstr ""
 #: src/pages/ImportWallet.tsx:270
 #: src/pages/settings/WalletSettings.tsx:644
 msgid "Hardened Keys"
-msgstr ""
+msgstr "Gehärtete Schlüssel"
 
 #: src/pages/Themes.tsx:182
 #~ msgid "Heading Font"
@@ -3552,7 +3552,7 @@ msgstr ""
 
 #: src/klimper/privacy.tsx:37
 msgid "Hidden"
-msgstr ""
+msgstr "Ausgeblendet"
 
 #: src/components/NftCard.tsx:583
 #: src/components/NftGroupCard.tsx:354
@@ -3604,7 +3604,7 @@ msgstr ""
 
 #: src/components/CoinList.tsx:381
 msgid "Hide spent coins"
-msgstr ""
+msgstr "Ausgegebene Coins ausblenden"
 
 #: src/components/TokenOptions.tsx:150
 msgid "Hide Zero Balance Tokens"
@@ -3617,7 +3617,7 @@ msgstr ""
 
 #: src/klimper/KlimperSettings.tsx:87
 msgid "Hides amounts and keeps the coins quiet and still. Confirmations still show amounts."
-msgstr ""
+msgstr "Blendet Beträge aus und hält die Coins still und leise. Bestätigungen zeigen weiterhin Beträge."
 
 #: src/components/ConfirmationDialog.tsx:199
 msgid "High Transaction Fee"
@@ -3656,7 +3656,7 @@ msgstr "Stunden"
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:531
 msgid "How many options may leave your wallet: sent to anyone else or offered. Using an option yourself does not count. Leave a field empty for no limit."
-msgstr ""
+msgstr "Wie viele Options Ihre Wallet verlassen dürfen: an jemand anderen gesendet oder angeboten. Eine Option selbst auszuüben zählt nicht. Lassen Sie ein Feld leer für kein Limit."
 
 #: src/pages/settings/AboutSettings.tsx:44
 msgid "How much detail is written to the logs. More detail helps when reporting a problem."
@@ -3664,7 +3664,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:436
 msgid "How much it may cost"
-msgstr ""
+msgstr "Wie viel es kosten darf"
 
 #: src/klimper/xchonnect/XchonnectApprovalDetail.tsx:432
 msgid "I accept the unknown contract"
@@ -3676,7 +3676,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:681
 msgid "I understand, turn it on"
-msgstr ""
+msgstr "Verstanden, einschalten"
 
 #: src/components/HandleChangeDialog.tsx:85
 msgid "I want to send to the new addresses"
@@ -3708,7 +3708,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:543
 msgid "If they are different, somebody is in the middle."
-msgstr ""
+msgstr "Wenn sie sich unterscheiden, sitzt jemand dazwischen."
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:385
 msgid "If they repay {repay} by then, they get it back"
@@ -3797,15 +3797,15 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:468
 msgid "Increase"
-msgstr ""
+msgstr "Erhöhen"
 
 #: src/pages/settings/WalletSettings.tsx:593
 msgid "Increase Derivation Index"
-msgstr ""
+msgstr "Ableitungsindex erhöhen"
 
 #: src/pages/settings/WalletSettings.tsx:596
 msgid "Increase the derivation index to generate new addresses. Setting this too high can cause issues, and it can't be reversed without resyncing the wallet."
-msgstr ""
+msgstr "Erhöhen Sie den Ableitungsindex, um neue Adressen zu erzeugen. Ein zu hoher Wert kann Probleme machen und lässt sich nur durch eine Neusynchronisierung der Wallet zurücknehmen."
 
 #: src/components/AddressList.tsx:13
 msgid "Index"
@@ -3883,7 +3883,7 @@ msgstr "Token ausgeben"
 
 #: src/klimper/xchonnect/XchonnectDomain.tsx:120
 msgid "It calls itself"
-msgstr ""
+msgstr "Sie nennt sich"
 
 #: src/klimper/XchonnectDappSettings.tsx:668
 #~ msgid "It can then see every coin at those addresses, and connect them to you. Every request still needs your approval."
@@ -3899,15 +3899,15 @@ msgstr ""
 
 #: src/klimper/Scanner.tsx:161
 msgid "It is not a connect code, an offer or an address. Here is what it says."
-msgstr ""
+msgstr "Es ist kein Verbindungscode, kein Offer und keine Adresse. Hier steht, was er enthält."
 
 #: src/klimper/Scanner.tsx:157
 msgid "It is not something this version of Klimper can open."
-msgstr ""
+msgstr "Diese Version von Klimper kann ihn nicht öffnen."
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:459
 msgid "It may ask for"
-msgstr ""
+msgstr "Sie darf bitten um"
 
 #: src/klimper/XchonnectConnect.tsx:440
 #~ msgid "It owns the key that signed the code. Only the domain is verified — the name is what it claims."
@@ -3923,7 +3923,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:268
 msgid "Its stored state was lost or restored from a backup. Klimper will not reuse it. Connect to the website again."
-msgstr ""
+msgstr "Ihr gespeicherter Zustand ging verloren oder stammt aus einer Sicherung. Klimper verwendet sie nicht wieder. Verbinden Sie die Website erneut."
 
 #: src/components/ConfirmationDialog.tsx:184
 msgid "JSON"
@@ -3935,7 +3935,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:551
 msgid "Keep it"
-msgstr ""
+msgstr "Behalten"
 
 #: src/klimper/OfferCoinsWarning.tsx:107
 msgid "Keep the offers"
@@ -3951,7 +3951,7 @@ msgstr ""
 
 #: src/pages/settings/SecuritySettings.tsx:180
 msgid "Key actions"
-msgstr ""
+msgstr "Schlüsselaktionen"
 
 #: src/components/dialogs/KeyDetailsDialog.tsx:66
 msgid "Key Details"
@@ -3960,23 +3960,23 @@ msgstr ""
 #: src/pages/Settings.tsx:79
 #: src/pages/settings/SecuritySettings.tsx:138
 msgid "Keychain"
-msgstr ""
+msgstr "Schlüsselbund"
 
 #: src/pages/settings/SecuritySettings.tsx:136
 msgid "Keys"
-msgstr ""
+msgstr "Schlüssel"
 
 #: src/pages/settings/SecuritySettings.tsx:139
 msgid "Keys are added and removed along with their wallets. Keys that aren't wallets can be managed here."
-msgstr ""
+msgstr "Schlüssel werden mit ihren Wallets hinzugefügt und entfernt. Schlüssel ohne Wallet verwalten Sie hier."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:224
 msgid "keys being renewed"
-msgstr ""
+msgstr "Schlüssel werden erneuert"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:226
 msgid "keys renewed {epoch} times"
-msgstr ""
+msgstr "Schlüssel {epoch}-mal erneuert"
 
 #: src/components/confirmations/AddUrlConfirmation.tsx:69
 #: src/components/NftCard.tsx:668
@@ -4009,7 +4009,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:632
 msgid "Klimper can still show you the net effect, but not what the contract does afterwards."
-msgstr ""
+msgstr "Klimper kann Ihnen noch die Gesamtwirkung zeigen, aber nicht, was der Vertrag danach tut."
 
 #: src/klimper/xchonnect/XchonnectApprovalDetail.tsx:351
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1133
@@ -4026,7 +4026,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:264
 msgid "Klimper could not read the clipboard."
-msgstr ""
+msgstr "Klimper konnte die Zwischenablage nicht lesen."
 
 #: src/klimper/xchonnect/XchonnectTrade.tsx:431
 msgid "Klimper counted the offers in the offer itself: groups of coins that are not tied to each other, each asking for its own payment. They are taken in one transaction: either every one of them goes through, or none does and you pay nothing."
@@ -4038,7 +4038,7 @@ msgstr ""
 
 #: src/klimper/Scanner.tsx:153
 msgid "Klimper does not know this code"
-msgstr ""
+msgstr "Klimper kennt diesen Code nicht"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:892
 msgid "Klimper does not recognise this contract. Nobody can tell you what it does with your coins."
@@ -4046,11 +4046,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:235
 msgid "Klimper ended this connection"
-msgstr ""
+msgstr "Klimper hat diese Verbindung beendet"
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:439
 msgid "Klimper is asking the domain to prove it signed this code."
-msgstr ""
+msgstr "Klimper bittet die Domain zu beweisen, dass sie diesen Code signiert hat."
 
 #: src/klimper/PasskeyGate.tsx:89
 #: src/klimper/PasskeyGate.tsx:96
@@ -4059,23 +4059,23 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:254
 msgid "Klimper is on {walletChainId} now. The website sees which network Klimper is on, and can ask nothing else until you switch back. To use it on {walletChainId}, connect again."
-msgstr ""
+msgstr "Klimper ist jetzt auf {walletChainId}. Die Website sieht, in welchem Netzwerk Klimper ist, und kann nichts anderes anfragen, bis Sie zurückwechseln. Um sie auf {walletChainId} zu nutzen, verbinden Sie sie erneut."
 
 #: src/klimper/QrCamera.tsx:41
 msgid "Klimper may not use the camera. Allow it in the system settings, or paste the code instead."
-msgstr ""
+msgstr "Klimper darf die Kamera nicht verwenden. Erlauben Sie es in den Systemeinstellungen oder fügen Sie den Code stattdessen ein."
 
 #: src/klimper/Scanner.tsx:70
 msgid "Klimper may not use the camera. Allow it in the system settings, then try again."
-msgstr ""
+msgstr "Klimper darf die Kamera nicht verwenden. Erlauben Sie es in den Systemeinstellungen und versuchen Sie es erneut."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:414
 msgid "Klimper only sees a request from a website while it is open. To be told when one arrives, turn notifications on for Klimper in your phone's settings. Notifications never show amounts or addresses."
-msgstr ""
+msgstr "Klimper sieht die Anfrage einer Website nur, solange es geöffnet ist. Um benachrichtigt zu werden, schalten Sie in den Einstellungen Ihres Telefons Mitteilungen für Klimper ein. Mitteilungen zeigen nie Beträge oder Adressen."
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:142
 msgid "Klimper sent the transaction for {dapp}."
-msgstr ""
+msgstr "Klimper hat die Transaktion für {dapp} gesendet."
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:406
 msgid "Klimper signs a loan request. Nothing moves until a lender takes it."
@@ -4095,7 +4095,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:668
 msgid "Klimper will stop refusing spends whose contract it cannot read. Nobody can tell you what such a contract does with your coins."
-msgstr ""
+msgstr "Klimper lehnt dann Ausgaben mit Verträgen, die es nicht lesen kann, nicht mehr ab. Niemand kann Ihnen sagen, was ein solcher Vertrag mit Ihren Coins tut."
 
 #: src/components/AddressHandles.tsx:134
 msgid "Known handle for this address"
@@ -4113,7 +4113,7 @@ msgstr "Sprache"
 
 #: src/pages/Settings.tsx:63
 msgid "Language, currency and price lookups"
-msgstr ""
+msgstr "Sprache, Währung und Preisabfragen"
 
 #: src/components/NftOptions.tsx:192
 #: src/components/OfferOptions.tsx:270
@@ -4163,7 +4163,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:312
 msgid "Later"
-msgstr ""
+msgstr "Später"
 
 #: src/pages/settings/AboutSettings.tsx:104
 msgid "Latest Version"
@@ -4171,7 +4171,7 @@ msgstr ""
 
 #: src/klimper/CoinAddress.tsx:21
 msgid "Launcher"
-msgstr ""
+msgstr "Launcher"
 
 #: src/components/confirmations/AddUrlConfirmation.tsx:54
 #: src/components/confirmations/NftConfirmation.tsx:127
@@ -4194,7 +4194,7 @@ msgstr ""
 
 #: src/components/TokenCard.tsx:221
 msgid "Learn more"
-msgstr ""
+msgstr "Mehr erfahren"
 
 #: src/klimper/auctions/StartAuction.tsx:111
 msgid "Least bid"
@@ -4210,11 +4210,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:438
 msgid "Leave a field empty for no limit. A token with no limit here is not limited, and NFTs never are. A day is a UTC day."
-msgstr ""
+msgstr "Lassen Sie ein Feld leer für kein Limit. Ein Token ohne Limit hier ist nicht begrenzt, NFTs sind es nie. Ein Tag ist ein UTC-Tag."
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:678
 msgid "Leave it off"
-msgstr ""
+msgstr "Aus lassen"
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:353
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1179
@@ -4231,7 +4231,7 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:262
 msgid "Let cold wallets build transactions and export the unsigned spend bundle to sign elsewhere"
-msgstr ""
+msgstr "Cold Wallets Transaktionen bauen lassen und das unsignierte Spend Bundle zum Signieren woanders exportieren"
 
 #: src/klimper/xchonnect/XchonnectApprovalDetail.tsx:344
 msgid "Let go to approve"
@@ -4247,7 +4247,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectUi.tsx:204
 msgid "Let this website ask to write, use, claim back or send option contracts, and to request or take loans. Each one still asks you first; they lock funds until a date."
-msgstr ""
+msgstr "Diese Website darf bitten, Option-Verträge zu schreiben, auszuüben, zurückzufordern oder zu senden und Kredite anzufragen oder aufzunehmen. Jede Anfrage fragt Sie trotzdem zuerst; sie sperren Geld bis zu einem Datum."
 
 #: src/components/NftCard.tsx:687
 msgid "License"
@@ -4285,11 +4285,11 @@ msgstr ""
 #: src/klimper/xchonnect/XchonnectUi.tsx:155
 #: src/klimper/xchonnect/XchonnectUi.tsx:167
 msgid "listening for requests"
-msgstr ""
+msgstr "wartet auf Anfragen"
 
 #: src/pages/settings/AppearanceSettings.tsx:31
 msgid "Lists"
-msgstr ""
+msgstr "Listen"
 
 #: src/components/dialogs/ImportSpendBundleDialog.tsx:351
 #: src/components/ui/loading-button.tsx:26
@@ -4342,7 +4342,7 @@ msgstr ""
 #: src/components/TransactionListView.tsx:220
 #: src/pages/Transactions.tsx:222
 msgid "Loading transactions..."
-msgstr ""
+msgstr "Lade Transaktionen..."
 
 #: src/components/dialogs/MakeOfferConfirmationDialog.tsx:188
 #~ msgid "Loading XCH details..."
@@ -4350,7 +4350,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:507
 msgid "Loading..."
-msgstr ""
+msgstr "Lade..."
 
 #: src/components/selectors/MultiAssetPicker.tsx:168
 msgid "Loading…"
@@ -4380,11 +4380,11 @@ msgstr ""
 
 #: src/components/CoinList.tsx:402
 msgid "Locked"
-msgstr ""
+msgstr "Gesperrt"
 
 #: src/components/CoinList.tsx:401
 msgid "Locked in offer"
-msgstr ""
+msgstr "In einem Offer gesperrt"
 
 #: src/klimper/auctions/AuctionPage.tsx:317
 msgid "Locks up {costText}: the bid, the NFT’s royalty ({royaltyPercent}) and the buyer’s premium ({premiumPercent}). If someone bids higher, all of it comes back."
@@ -4420,11 +4420,11 @@ msgstr ""
 
 #: src/pages/settings/NetworkSettings.tsx:199
 msgid "Look up pending transactions with Coinset, so they show before they're confirmed, even after a resync."
-msgstr ""
+msgstr "Ausstehende Transaktionen über Coinset abfragen, damit sie schon vor der Bestätigung erscheinen, auch nach einer Neusynchronisierung."
 
 #: src/pages/settings/GeneralSettings.tsx:48
 msgid "Look up token prices with CoinGecko and Dexie to show what your balances are worth"
-msgstr ""
+msgstr "Token-Preise bei CoinGecko und Dexie abfragen, um den Wert Ihrer Guthaben zu zeigen"
 
 #: src/components/HandleResolution.tsx:74
 #~ msgid "Looking up handle…"
@@ -4440,12 +4440,12 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:252
 msgid "Made on {sessionChain}"
-msgstr ""
+msgstr "Erstellt auf {sessionChain}"
 
 #: src/components/Nav.tsx:53
 #: src/klimper/KlimperTabBar.tsx:58
 msgid "Main navigation"
-msgstr ""
+msgstr "Hauptnavigation"
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:574
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1173
@@ -4483,7 +4483,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectSettings.tsx:57
 msgid "Manage"
-msgstr ""
+msgstr "Verwalten"
 
 #: src/pages/Offers.tsx:249
 #~ msgid "Manage offers"
@@ -4505,19 +4505,19 @@ msgstr ""
 
 #: src/components/OwnedCoinsCard.tsx:744
 msgid "Maximum Coin Amount"
-msgstr ""
+msgstr "Höchster Coin-Betrag"
 
 #: src/components/OwnedCoinsCard.tsx:729
 msgid "Maximum Number of Coins"
-msgstr ""
+msgstr "Höchste Anzahl Coins"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:110
 msgid "May ask for option contracts and loans."
-msgstr ""
+msgstr "Darf um Option-Verträge und Kredite bitten."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:97
 msgid "May call"
-msgstr ""
+msgstr "Darf aufrufen"
 
 #: src/pages/Send.tsx:472
 msgid "Memo (optional)"
@@ -4529,7 +4529,7 @@ msgstr ""
 
 #: src/pages/settings/NetworkSettings.tsx:198
 msgid "Mempool Discovery"
-msgstr ""
+msgstr "Mempool-Abfrage"
 
 #: src/components/dialogs/SignMessageDialog.tsx:159
 msgid "Message"
@@ -4649,7 +4649,7 @@ msgstr ""
 
 #: src/klimper/Hint.tsx:34
 msgid "More about this"
-msgstr ""
+msgstr "Mehr dazu"
 
 #: src/components/contacts/ContactsView.tsx:333
 msgid "More address book actions"
@@ -4657,7 +4657,7 @@ msgstr ""
 
 #: src/components/TokenCard.tsx:166
 msgid "More options"
-msgstr ""
+msgstr "Weitere Optionen"
 
 #: src/components/selectors/AssetSelector.tsx:284
 msgid "More than your spendable balance"
@@ -4673,7 +4673,7 @@ msgstr ""
 
 #: src/pages/settings/AppearanceSettings.tsx:24
 msgid "More Themes..."
-msgstr ""
+msgstr "Weitere Designs..."
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1047
 msgid "moves no money"
@@ -4689,7 +4689,7 @@ msgstr ""
 
 #: src/pages/Addresses.tsx:124
 msgid "My Addresses"
-msgstr ""
+msgstr "Meine Adressen"
 
 #: src/components/WalletAddressPicker.tsx:76
 msgid "My wallets"
@@ -4718,7 +4718,7 @@ msgstr ""
 
 #: src/components/TokenCard.tsx:251
 msgid "Name of this token"
-msgstr ""
+msgstr "Name dieses Tokens"
 
 #: src/components/WalletCard.tsx:479
 msgid "Name of your wallet"
@@ -4726,7 +4726,7 @@ msgstr "Name Ihres Wallets"
 
 #: src/pages/Settings.tsx:113
 msgid "Name, emoji, network override and change address"
-msgstr ""
+msgstr "Name, Emoji, Netzwerk und Wechselgeld-Adresse"
 
 #: src/components/LabeledItem.tsx:74
 #~ msgid "Navigate to: {0}"
@@ -4756,7 +4756,7 @@ msgstr "Netzwerk"
 
 #: src/pages/Settings.tsx:94
 msgid "Network & Sync"
-msgstr ""
+msgstr "Netzwerk & Sync"
 
 #: src/klimper/auctions/AuctionPage.tsx:307
 #: src/klimper/auctions/AuctionPage.tsx:348
@@ -4819,7 +4819,7 @@ msgstr ""
 
 #: src/pages/Settings.tsx:95
 msgid "Network, peers and syncing"
-msgstr ""
+msgstr "Netzwerk, Peers und Synchronisierung"
 
 #: src/klimper/partial/PartialOfferTerms.tsx:196
 msgid "Never"
@@ -4978,11 +4978,11 @@ msgstr ""
 
 #: src/klimper/Scanner.tsx:75
 msgid "No camera could be opened."
-msgstr ""
+msgstr "Es konnte keine Kamera geöffnet werden."
 
 #: src/klimper/QrCamera.tsx:46
 msgid "No camera could be opened. Paste the code or choose a picture of it."
-msgstr ""
+msgstr "Es konnte keine Kamera geöffnet werden. Fügen Sie den Code ein oder wählen Sie ein Bild davon."
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:151
 msgid "No change"
@@ -4998,7 +4998,7 @@ msgstr ""
 
 #: src/klimper/pouch/CoinPouch.tsx:477
 msgid "No coins yet"
-msgstr ""
+msgstr "Noch keine Coins"
 
 #: src/components/NftCard.tsx:411
 #: src/components/NftCard.tsx:415
@@ -5037,7 +5037,7 @@ msgstr ""
 #: src/components/CoinList.tsx:299
 #: src/components/CoinList.tsx:304
 msgid "No expiration"
-msgstr ""
+msgstr "Kein Ablauf"
 
 #: src/components/NftOptions.tsx:291
 #: src/components/NftOptions.tsx:295
@@ -5058,7 +5058,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:207
 msgid "no limits"
-msgstr ""
+msgstr "keine Limits"
 
 #: src/pages/settings/AboutSettings.tsx:457
 msgid "No matching log entries found"
@@ -5098,7 +5098,7 @@ msgstr "Keine Offers vorhanden"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:112
 msgid "No option contracts or loans."
-msgstr ""
+msgstr "Keine Option-Verträge oder Kredite."
 
 #: src/components/selectors/OptionPicker.tsx:52
 #: src/pages/OptionList.tsx:174
@@ -5145,7 +5145,7 @@ msgstr ""
 #: src/klimper/xchonnect/XchonnectDapps.tsx:476
 #: src/klimper/xchonnect/XchonnectSettings.tsx:39
 msgid "No websites are connected"
-msgstr ""
+msgstr "Keine Websites verbunden"
 
 #: src/klimper/auctions/AuctionPage.tsx:496
 msgid "Nobody bid: the NFT goes back to the seller. Network fee: {feeText}."
@@ -5223,11 +5223,11 @@ msgstr ""
 
 #: src/klimper/MyHandles.tsx:68
 msgid "Not checked"
-msgstr ""
+msgstr "Nicht geprüft"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:279
 msgid "Not confirmed"
-msgstr ""
+msgstr "Nicht bestätigt"
 
 #: src/components/AssignNftDialog.tsx:59
 #: src/components/dialogs/CancelOffersFlow.tsx:43
@@ -5248,7 +5248,7 @@ msgstr ""
 #: src/klimper/xchonnect/XchonnectUi.tsx:157
 #: src/klimper/xchonnect/XchonnectUi.tsx:169
 msgid "not listening"
-msgstr ""
+msgstr "wartet nicht"
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:110
 msgid "not named by this request"
@@ -5261,7 +5261,7 @@ msgstr ""
 #: src/components/dialogs/KeyDetailsDialog.tsx:84
 #: src/pages/settings/SecuritySettings.tsx:168
 msgid "Not used by a wallet"
-msgstr ""
+msgstr "Von keiner Wallet verwendet"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:211
 msgid "Not valid before {when}"
@@ -5295,11 +5295,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:525
 msgid "Nothing is signed automatically. Every request still asks you, and you can change what this website may do at any time."
-msgstr ""
+msgstr "Nichts wird automatisch signiert. Jede Anfrage fragt Sie trotzdem, und Sie können jederzeit ändern, was diese Website darf."
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:172
 msgid "Nothing is waiting for you"
-msgstr ""
+msgstr "Nichts wartet auf Sie"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:409
 msgid "Nothing leaves your wallet except the network fee."
@@ -5315,11 +5315,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:247
 msgid "Nothing was signed. Approve again to confirm with Face ID."
-msgstr ""
+msgstr "Es wurde nichts signiert. Stimmen Sie erneut zu, um mit Face ID zu bestätigen."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:411
 msgid "Notifications are off"
-msgstr ""
+msgstr "Mitteilungen sind aus"
 
 #: src/pages/Settings.tsx:649
 #~ msgid "Number of addresses to generate at once"
@@ -5327,7 +5327,7 @@ msgstr ""
 
 #: src/pages/settings/NetworkSettings.tsx:117
 msgid "Number of peers to maintain connections with"
-msgstr ""
+msgstr "Anzahl der Peers, mit denen Verbindungen gehalten werden"
 
 #: src/klimper/partial/PartialOfferTerms.tsx:126
 msgid "of {initialOffered}"
@@ -5339,12 +5339,12 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:448
 msgid "Off"
-msgstr ""
+msgstr "Aus"
 
 #: src/components/OfferCard.tsx:62
 #: src/klimper/CoinAddress.tsx:19
 msgid "Offer"
-msgstr ""
+msgstr "Offer"
 
 #: src/components/confirmations/CancelOfferConfirmation.tsx:69
 #~ msgid "Offer {0}"
@@ -5439,11 +5439,11 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:447
 msgid "On"
-msgstr ""
+msgstr "Ein"
 
 #: src/klimper/xchonnect/XchonnectUi.tsx:240
 msgid "On: it can show your coins and build transfers and offers from them. Off: it sees one address of its own. Every request still needs your approval."
-msgstr ""
+msgstr "Ein: Sie kann Ihre Coins zeigen und daraus Überweisungen und Offers bauen. Aus: Sie sieht eine eigene Adresse. Jede Anfrage braucht trotzdem Ihre Zustimmung."
 
 #: src/components/confirmations/TokenConfirmation.tsx:346
 msgid "Once issued, this token will appear in your wallet. You can then send it to other addresses or create offers to trade it."
@@ -5488,7 +5488,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:483
 msgid "Only the domain is verified — the name is what it claims."
-msgstr ""
+msgstr "Nur die Domain ist bestätigt — der Name ist ihre eigene Angabe."
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:407
 msgid "Only to your own addresses"
@@ -5508,7 +5508,7 @@ msgstr ""
 #: src/components/TokenGridView.tsx:45
 #: src/components/TransactionColumns.tsx:164
 msgid "Open actions menu"
-msgstr ""
+msgstr "Aktionsmenü öffnen"
 
 #: src/components/AddressContacts.tsx:131
 msgid "Open Contacts"
@@ -5520,14 +5520,14 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:325
 msgid "Open in requests"
-msgstr ""
+msgstr "In Anfragen öffnen"
 
 #: src/components/OptionColumns.tsx:187
 #: src/components/TokenColumns.tsx:141
 #: src/components/TokenGridView.tsx:48
 #: src/components/TransactionColumns.tsx:166
 msgid "Open menu"
-msgstr ""
+msgstr "Menü öffnen"
 
 #: src/klimper/partial/PartialOfferQr.tsx:74
 msgid "Open Scan in Klimper on the other device and point it at this code."
@@ -5535,19 +5535,19 @@ msgstr ""
 
 #: src/klimper/QrCamera.tsx:165
 msgid "Opening the camera…"
-msgstr ""
+msgstr "Kamera wird geöffnet…"
 
 #: src/klimper/TestnetFaucet.tsx:53
 msgid "Opens Chia's testnet faucet in your browser with your address copied. Test XCH has no value. Coins arrive after a short queue."
-msgstr ""
+msgstr "Öffnet den Testnet-Faucet von Chia im Browser, Ihre Adresse ist kopiert. Test-XCH hat keinen Wert. Die Coins kommen nach einer kurzen Warteschlange an."
 
 #: src/pages/settings/WalletSettings.tsx:494
 msgid "Optimize"
-msgstr ""
+msgstr "Optimieren"
 
 #: src/pages/settings/WalletSettings.tsx:492
 msgid "Optimizing..."
-msgstr ""
+msgstr "Optimiere..."
 
 #: src/components/OptionListView.tsx:28
 #: src/klimper/xchonnect/XchonnectTrade.tsx:214
@@ -5584,7 +5584,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectUi.tsx:201
 msgid "Option contracts"
-msgstr ""
+msgstr "Option-Verträge"
 
 #: src/pages/OptionList.tsx:105
 msgid "Option Contracts"
@@ -5649,7 +5649,7 @@ msgstr ""
 #: src/components/Nav.tsx:92
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:529
 msgid "Options"
-msgstr ""
+msgstr "Options"
 
 #: src/lib/exportOptions.ts:77
 msgid "Options exported successfully"
@@ -5665,11 +5665,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:561
 msgid "Options per day"
-msgstr ""
+msgstr "Options pro Tag"
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:540
 msgid "Options per request"
-msgstr ""
+msgstr "Options pro Anfrage"
 
 #: src/pages/Offers.tsx:306
 msgid "or paste an offer with"
@@ -5681,7 +5681,7 @@ msgstr ""
 
 #: src/klimper/CoinAddress.tsx:23
 msgid "Other"
-msgstr ""
+msgstr "Sonstiges"
 
 #: src/klimper/XchonnectDappSettings.tsx:594
 #~ msgid "Otherwise it sees one address of its own. Websites that build trades from your coins, like Pengui, need this."
@@ -5714,11 +5714,11 @@ msgstr "Output Anzahl"
 
 #: src/pages/settings/WalletSettings.tsx:222
 msgid "Override Network"
-msgstr ""
+msgstr "Netzwerk festlegen"
 
 #: src/pages/settings/WalletSettings.tsx:225
 msgid "Override the default network for this wallet"
-msgstr ""
+msgstr "Für diese Wallet ein anderes Netzwerk als das Standardnetzwerk verwenden"
 
 #: src/pages/Settings.tsx:1210
 #~ msgid "Override the default of whether to sync old blocks"
@@ -5730,7 +5730,7 @@ msgstr ""
 
 #: src/components/OwnedCoinsCard.tsx:491
 msgid "Owned Coins"
-msgstr ""
+msgstr "Eigene Coins"
 
 #: src/pages/Nft.tsx:431
 msgid "Owner DID"
@@ -5771,11 +5771,11 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:553
 msgid "Page Size"
-msgstr ""
+msgstr "Seitengröße"
 
 #: src/pages/settings/WalletSettings.tsx:711
 msgid "Pages Vacuumed"
-msgstr ""
+msgstr "Bereinigte Seiten"
 
 #: src/components/Pagination.tsx:48
 msgid "Pagination"
@@ -5795,7 +5795,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:413
 msgid "Pairing code"
-msgstr ""
+msgstr "Kopplungscode"
 
 #: src/klimper/partial/MakePartialOffer.tsx:46
 #: src/klimper/partial/MakePartialOffer.tsx:245
@@ -5823,7 +5823,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:384
 msgid "Paste"
-msgstr ""
+msgstr "Einfügen"
 
 #: src/components/dialogs/ImportSpendBundleDialog.tsx:222
 msgid "Paste a JSON spend bundle with coin spends and an aggregated signature to review, sign, or submit it."
@@ -5879,7 +5879,7 @@ msgstr ""
 
 #: src/components/Nav.tsx:202
 msgid "peer"
-msgstr ""
+msgstr "Peer"
 
 #: src/pages/PeerList.tsx:408
 msgid "Peer List"
@@ -5887,11 +5887,11 @@ msgstr "Peer Liste"
 
 #: src/components/Nav.tsx:202
 msgid "peers"
-msgstr ""
+msgstr "Peers"
 
 #: src/pages/settings/NetworkSettings.tsx:99
 msgid "Peers"
-msgstr ""
+msgstr "Peers"
 
 #: src/components/CoinList.tsx:312
 #: src/components/OptionColumns.tsx:160
@@ -5912,12 +5912,12 @@ msgstr "Ausstehend..."
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:461
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:503
 msgid "Per day"
-msgstr ""
+msgstr "Pro Tag"
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:458
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:479
 msgid "Per request"
-msgstr ""
+msgstr "Pro Anfrage"
 
 #: src/components/AdvancedTransactionSummary.tsx:331
 #: src/components/ConfirmationDialog.tsx:348
@@ -5935,11 +5935,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:391
 msgid "Picture"
-msgstr ""
+msgstr "Bild"
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:398
 msgid "Picture of the pairing code"
-msgstr ""
+msgstr "Bild des Kopplungscodes"
 
 #: src/components/dialogs/NfcScanDialog.tsx:22
 msgid "Place the NFC tag near your device to scan it."
@@ -5987,11 +5987,11 @@ msgstr ""
 
 #: src/klimper/Scanner.tsx:139
 msgid "Point the camera at a website's connect code, an offer or an address."
-msgstr ""
+msgstr "Richten Sie die Kamera auf den Verbindungscode einer Website, ein Offer oder eine Adresse."
 
 #: src/klimper/Scanner.tsx:144
 msgid "Point the camera at an offer or an address."
-msgstr ""
+msgstr "Richten Sie die Kamera auf ein Offer oder eine Adresse."
 
 #: src/pages/PeerList.tsx:135
 #: src/pages/settings/ConnectionSettings.tsx:235
@@ -6016,11 +6016,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:346
 msgid "Press connect on the website. It shows a QR code: point the camera at it, or paste the code under it."
-msgstr ""
+msgstr "Drücken Sie auf der Website auf Verbinden. Sie zeigt einen QR-Code: Richten Sie die Kamera darauf oder fügen Sie den Code darunter ein."
 
 #: src/pages/Addresses.tsx:221
 msgid "Press Enter to check the address after typing"
-msgstr ""
+msgstr "Drücken Sie nach der Eingabe Enter, um die Adresse zu prüfen"
 
 #: src/pages/PeerList.tsx:396
 #~ msgid "Prevents the peer from being banned."
@@ -6048,7 +6048,7 @@ msgstr "Vorherige Seite"
 #: src/klimper/partial/PartialOfferTerms.tsx:157
 #: src/klimper/xchonnect/XchonnectTrade.tsx:359
 msgid "Price"
-msgstr ""
+msgstr "Preis"
 
 #: src/components/TokenColumns.tsx:138
 #~ msgid "Price (USD)"
@@ -6056,15 +6056,15 @@ msgstr ""
 
 #: src/pages/settings/GeneralSettings.tsx:47
 msgid "Price Lookups"
-msgstr ""
+msgstr "Preisabfragen"
 
 #: src/components/TokenColumns.tsx:245
 msgid "Price per token: "
-msgstr ""
+msgstr "Preis pro Token: "
 
 #: src/pages/settings/GeneralSettings.tsx:45
 msgid "Prices"
-msgstr ""
+msgstr "Preise"
 
 #: src/pages/Themes.tsx:158
 #: src/pages/Themes.tsx:232
@@ -6073,7 +6073,7 @@ msgstr ""
 
 #: src/klimper/KlimperSettings.tsx:85
 msgid "Privacy mode"
-msgstr ""
+msgstr "Privatsphäre-Modus"
 
 #: src/pages/Offer.tsx:65
 msgid "Processing offer data..."
@@ -6136,7 +6136,7 @@ msgstr ""
 #: src/components/AddressList.tsx:40
 #: src/components/dialogs/SignMessageDialog.tsx:131
 msgid "Public key"
-msgstr ""
+msgstr "Öffentlicher Schlüssel"
 
 #: src/components/AddressList.tsx:33
 #: src/components/dialogs/KeyDetailsDialog.tsx:89
@@ -6166,15 +6166,15 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:330
 msgid "Read another code"
-msgstr ""
+msgstr "Anderen Code lesen"
 
 #: src/components/Layout.tsx:64
 msgid "Read-only wallet"
-msgstr ""
+msgstr "Schreibgeschützte Wallet"
 
 #: src/components/Layout.tsx:63
 msgid "Read-only wallet — transactions require private keys"
-msgstr ""
+msgstr "Schreibgeschützte Wallet — Transaktionen brauchen private Schlüssel"
 
 #: src/components/dialogs/SignMessageDialog.tsx:227
 msgid "Read-only wallets cannot sign"
@@ -6182,7 +6182,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDomain.tsx:111
 msgid "Really this domain"
-msgstr ""
+msgstr "Wirklich diese Domain"
 
 #: src/components/NftCard.tsx:268
 #~ msgid "Reassign Profile"
@@ -6249,7 +6249,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:509
 msgid "Refresh"
-msgstr ""
+msgstr "Aktualisieren"
 
 #: src/components/TokenCard.tsx:177
 #: src/components/TokenColumns.tsx:156
@@ -6279,7 +6279,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:462
 msgid "Relay"
-msgstr ""
+msgstr "Relay"
 
 #: src/klimper/KlimperErrorBoundary.tsx:66
 msgid "Reload"
@@ -6287,7 +6287,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:341
 msgid "Remove"
-msgstr ""
+msgstr "Entfernen"
 
 #: src/components/WalletCard.tsx:327
 msgid "Remove Emoji"
@@ -6333,7 +6333,7 @@ msgstr "Wallet umbenennen"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:333
 msgid "Renew keys"
-msgstr ""
+msgstr "Schlüssel erneuern"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:223
 #~ msgid "renewed {epoch} times"
@@ -6377,20 +6377,20 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:139
 msgid "Requests"
-msgstr ""
+msgstr "Anfragen"
 
 #: src/pages/settings/SecuritySettings.tsx:56
 msgid "Require biometrics for sensitive actions"
-msgstr ""
+msgstr "Biometrie für sensible Aktionen verlangen"
 
 #: src/contexts/WalletConnectContext.tsx:514
 #: src/pages/settings/AppearanceSettings.tsx:44
 msgid "Reset"
-msgstr ""
+msgstr "Zurücksetzen"
 
 #: src/pages/settings/AppearanceSettings.tsx:34
 msgid "Reset sorting, filters, page sizes, card sizes and view modes to their defaults"
-msgstr ""
+msgstr "Sortierung, Filter, Seiten- und Kartengrößen sowie Ansichten auf die Standardwerte zurücksetzen"
 
 #: src/components/contacts/ContactPicker.tsx:208
 msgid "Resolved handles"
@@ -6399,7 +6399,7 @@ msgstr ""
 #: src/pages/Addresses.tsx:102
 #: src/pages/Addresses.tsx:131
 msgid "Resolved Handles"
-msgstr ""
+msgstr "Aufgelöste Handles"
 
 #: src/components/HandleResolution.tsx:99
 msgid "Resolves to (verified recently, offline)"
@@ -6467,16 +6467,16 @@ msgstr ""
 #: src/components/Assets.tsx:76
 #: src/components/confirmations/TokenConfirmation.tsx:221
 msgid "Revocable"
-msgstr ""
+msgstr "Widerrufbar"
 
 #: src/components/Assets.tsx:131
 msgid "Revocable by"
-msgstr ""
+msgstr "Widerrufbar durch"
 
 #: src/components/TokenCard.tsx:211
 #: src/pages/IssueToken.tsx:166
 msgid "Revocable CAT"
-msgstr ""
+msgstr "Widerrufbarer CAT"
 
 #: src/components/confirmations/TokenConfirmation.tsx:166
 #: src/pages/IssueToken.tsx:190
@@ -6532,7 +6532,7 @@ msgstr ""
 #: src/components/Nav.tsx:236
 #: src/pages/Login.tsx:134
 msgid "Sage {updateVersion} is available. Open its release page to download it."
-msgstr ""
+msgstr "Sage {updateVersion} ist verfügbar. Öffnen Sie die Release-Seite, um es zu laden."
 
 #: src/components/StartupError.tsx:43
 msgid "Sage could not start"
@@ -6548,7 +6548,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:540
 msgid "Same digits on the website?"
-msgstr ""
+msgstr "Dieselben Ziffern auf der Website?"
 
 #: src/klimper/ClapAndPayConnect.tsx:239
 #~ msgid "Same number"
@@ -6561,7 +6561,7 @@ msgstr ""
 #: src/components/contacts/ContactDialog.tsx:248
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:580
 msgid "Save"
-msgstr ""
+msgstr "Speichern"
 
 #: src/components/contacts/ContactDialog.tsx:157
 msgid "Save an address or an @handle under a name. Handles are verified again every time you send to them."
@@ -6609,7 +6609,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:587
 msgid "Saved. It applies to the next request."
-msgstr ""
+msgstr "Gespeichert. Gilt ab der nächsten Anfrage."
 
 #: src/pages/Nft.tsx:264
 msgid "Saving..."
@@ -6622,7 +6622,7 @@ msgstr ""
 #: src/klimper/xchonnect/XchonnectConnect.tsx:379
 #: src/klimper/xchonnect/XchonnectUi.tsx:43
 msgid "Scan"
-msgstr ""
+msgstr "Scannen"
 
 #: src/pages/Offers.tsx:265
 msgid "Scan an offer from an NFC tag"
@@ -6638,7 +6638,7 @@ msgstr ""
 
 #: src/klimper/Scanner.tsx:181
 msgid "Scan another code"
-msgstr ""
+msgstr "Anderen Code scannen"
 
 #: src/pages/QrScanner.tsx:105
 msgid "Scan QR Code"
@@ -6654,7 +6654,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:344
 msgid "Scan the website's code"
-msgstr ""
+msgstr "Code der Website scannen"
 
 #: src/klimper/partial/MakePartialOffer.tsx:239
 msgid "Scan this code with Klimper, or share the text. It is listed under Offers, where you can follow its fills and cancel it."
@@ -6674,7 +6674,7 @@ msgstr ""
 
 #: src/klimper/Scanner.tsx:170
 msgid "Scanned text"
-msgstr ""
+msgstr "Gescannter Text"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:705
 msgid "Sealed by Klimper"
@@ -6781,7 +6781,7 @@ msgstr ""
 
 #: src/components/Nav.tsx:172
 msgid "Secondary navigation"
-msgstr ""
+msgstr "Weitere Navigation"
 
 #: src/components/dialogs/KeyDetailsDialog.tsx:98
 #: src/components/dialogs/KeyDetailsDialog.tsx:111
@@ -6791,23 +6791,23 @@ msgstr "Secret Key"
 
 #: src/pages/Settings.tsx:78
 msgid "Security"
-msgstr ""
+msgstr "Sicherheit"
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:323
 msgid "See all {total} requests"
-msgstr ""
+msgstr "Alle {total} Anfragen ansehen"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:456
 msgid "See what is asked"
-msgstr ""
+msgstr "Ansehen, worum gebeten wird"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:107
 msgid "Sees one address of its own."
-msgstr ""
+msgstr "Sieht eine eigene Adresse."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:105
 msgid "Sees your receive addresses."
-msgstr ""
+msgstr "Sieht Ihre Empfangsadressen."
 
 #: src/components/MultiSelectActionBar.tsx:59
 msgid "Select"
@@ -6819,7 +6819,7 @@ msgstr ""
 
 #: src/klimper/pouch/CoinPouch.tsx:517
 msgid "Select {dustCount} tiny coins"
-msgstr ""
+msgstr "{dustCount} winzige Coins auswählen"
 
 #: src/components/MultiSelectActionBar.tsx:72
 #: src/pages/PeerList.tsx:66
@@ -7028,15 +7028,15 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:104
 msgid "Set a default clawback time for transactions"
-msgstr ""
+msgstr "Standard-Clawback-Zeit für Transaktionen festlegen"
 
 #: src/pages/settings/TransactionSettings.tsx:142
 msgid "Set a default expiration time for new offers"
-msgstr ""
+msgstr "Standardablauf für neue Offers festlegen"
 
 #: src/pages/settings/WalletSettings.tsx:271
 msgid "Set a specific address to send change to"
-msgstr ""
+msgstr "Eine feste Adresse für das Wechselgeld festlegen"
 
 #: src/klimper/PasskeySettings.tsx:94
 #~ msgid "Set up passkey"
@@ -7051,7 +7051,7 @@ msgstr "Einstellungen"
 
 #: src/pages/Settings.tsx:210
 msgid "Settings sections"
-msgstr ""
+msgstr "Bereiche der Einstellungen"
 
 #: src/klimper/auctions/AuctionPage.tsx:442
 #: src/klimper/partial/PartialOfferPage.tsx:97
@@ -7128,7 +7128,7 @@ msgstr ""
 
 #: src/pages/Addresses.tsx:238
 msgid "Show hardened addresses"
-msgstr ""
+msgstr "Gehärtete Adressen zeigen"
 
 #: src/components/NftOptions.tsx:208
 msgid "Show hidden items"
@@ -7158,7 +7158,7 @@ msgstr ""
 
 #: src/components/CoinList.tsx:381
 msgid "Show spent coins"
-msgstr ""
+msgstr "Ausgegebene Coins zeigen"
 
 #: src/klimper/xchonnect/XchonnectTrade.tsx:369
 msgid "Show the price the other way round"
@@ -7203,11 +7203,11 @@ msgstr ""
 
 #: src/components/AddressList.tsx:128
 msgid "Showing {shownDerivations} of {totalDerivations} addresses"
-msgstr ""
+msgstr "{shownDerivations} von {totalDerivations} Adressen"
 
 #: src/pages/settings/WalletSettings.tsx:198
 msgid "Shown next to the wallet's name"
-msgstr ""
+msgstr "Wird neben dem Namen der Wallet gezeigt"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1062
 msgid "shown shortened"
@@ -7215,7 +7215,7 @@ msgstr ""
 
 #: src/components/Layout.tsx:114
 msgid "Sidebar navigation"
-msgstr ""
+msgstr "Navigation der Seitenleiste"
 
 #: src/components/dialogs/ImportSpendBundleDialog.tsx:328
 #: src/components/dialogs/SignMessageDialog.tsx:241
@@ -7240,16 +7240,16 @@ msgstr ""
 
 #: src/components/AddressList.tsx:61
 msgid "Sign message"
-msgstr ""
+msgstr "Nachricht signieren"
 
 #: src/components/dialogs/SignMessageDialog.tsx:119
 #: src/pages/Addresses.tsx:111
 msgid "Sign Message"
-msgstr ""
+msgstr "Nachricht signieren"
 
 #: src/components/AddressList.tsx:60
 msgid "Sign message with this address"
-msgstr ""
+msgstr "Nachricht mit dieser Adresse signieren"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1165
 msgid "Sign one half of a trade"
@@ -7304,7 +7304,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:214
 msgid "since {connected}"
-msgstr ""
+msgstr "seit {connected}"
 
 #: src/klimper/xchonnect/XchonnectApprovalDetail.tsx:337
 msgid "Slide to approve"
@@ -7424,11 +7424,11 @@ msgstr ""
 
 #: src/components/TokenCard.tsx:125
 msgid "spendable"
-msgstr ""
+msgstr "verfügbar"
 
 #: src/klimper/WalletTotal.tsx:60
 msgid "Spendable balance"
-msgstr ""
+msgstr "Verfügbares Guthaben"
 
 #: src/pages/Send.tsx:310
 msgid "Spendable Balance"
@@ -7459,7 +7459,7 @@ msgstr "{ticker} splitten"
 #: src/components/confirmations/TokenConfirmation.tsx:55
 #: src/pages/Token.tsx:135
 msgid "Split Coins"
-msgstr ""
+msgstr "Coins teilen"
 
 #: src/pages/MakeOffer.tsx:278
 msgid "Split coins first"
@@ -7467,7 +7467,7 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:178
 msgid "Split Coins for Offers"
-msgstr ""
+msgstr "Coins für Offers teilen"
 
 #: src/klimper/OfferCoinsWarning.tsx:89
 msgid "Split coins locked in an offer?"
@@ -7475,11 +7475,11 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:179
 msgid "Split coins to the exact amounts before making an offer, so the rest of your balance stays spendable. This can still be changed for each offer."
-msgstr ""
+msgstr "Coins vor einem Offer auf die genauen Beträge teilen, damit der Rest Ihres Guthabens verfügbar bleibt. Das lässt sich für jedes Offer noch ändern."
 
 #: src/components/OwnedCoinsCard.tsx:389
 msgid "Split Details"
-msgstr ""
+msgstr "Details zum Teilen"
 
 #: src/pages/MakeOffer.tsx:302
 #: src/pages/MakeOffer.tsx:306
@@ -7531,7 +7531,7 @@ msgstr ""
 #: src/klimper/xchonnect/XchonnectConnect.tsx:374
 #: src/pages/settings/ConnectionSettings.tsx:181
 msgid "Stop"
-msgstr ""
+msgstr "Stopp"
 
 #: src/klimper/XchonnectConnect.tsx:346
 #~ msgid "Stop the camera"
@@ -7555,7 +7555,7 @@ msgstr ""
 #: src/pages/MintOption.tsx:209
 #: src/pages/Option.tsx:204
 msgid "Strike Asset"
-msgstr ""
+msgstr "Strike-Asset"
 
 #: src/components/OptionCard.tsx:273
 msgid "Strike Price"
@@ -7607,7 +7607,7 @@ msgstr ""
 
 #: src/components/OwnedCoinsCard.tsx:546
 msgid "Sweep"
-msgstr ""
+msgstr "Zusammenkehren"
 
 #: src/pages/Settings.tsx:288
 #~ msgid "Switch between light and dark theme"
@@ -7648,11 +7648,11 @@ msgstr ""
 
 #: src/components/TokenColumns.tsx:98
 msgid "Symbol"
-msgstr ""
+msgstr "Symbol"
 
 #: src/pages/Settings.tsx:121
 msgid "Sync & Storage"
-msgstr ""
+msgstr "Sync & Speicher"
 
 #: src/pages/PeerList.tsx:561
 msgid "Sync Status"
@@ -7660,12 +7660,12 @@ msgstr ""
 
 #: src/components/Nav.tsx:205
 msgid "synced to peak {peerMaxHeight}"
-msgstr ""
+msgstr "synchronisiert bis Höhe {peerMaxHeight}"
 
 #: src/pages/settings/NetworkSettings.tsx:182
 #: src/pages/settings/WalletSettings.tsx:422
 msgid "Syncing"
-msgstr ""
+msgstr "Synchronisiere"
 
 #: src/components/Nav.tsx:195
 msgid "Syncing {syncedCoins} / {totalCoins}"
@@ -7731,7 +7731,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:386
 msgid "Taking a method away means the website is refused when it tries. Nothing here is approved automatically."
-msgstr ""
+msgstr "Nehmen Sie eine Methode weg, wird die Website beim Versuch abgewiesen. Hier wird nichts automatisch genehmigt."
 
 #: src/klimper/auctions/AuctionPage.tsx:47
 msgid "Taking bids"
@@ -7768,7 +7768,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:257
 msgid "That connection no longer exists"
-msgstr ""
+msgstr "Diese Verbindung gibt es nicht mehr"
 
 #: src/hooks/useScannerOrClipboard.ts:45
 msgid "That file could not be read as an image."
@@ -7788,27 +7788,27 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:95
 msgid "That is not an Xchonnect pairing code."
-msgstr ""
+msgstr "Das ist kein Xchonnect-Kopplungscode."
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:86
 msgid "That is too long to be a pairing code."
-msgstr ""
+msgstr "Das ist zu lang für einen Kopplungscode."
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:90
 msgid "That Klimper link is not a pairing or request link."
-msgstr ""
+msgstr "Dieser Klimper-Link ist kein Kopplungs- oder Anfrage-Link."
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:302
 msgid "That limit is too large for Klimper to store exactly. Use a smaller one."
-msgstr ""
+msgstr "Dieses Limit ist zu groß, um es genau zu speichern. Verwenden Sie ein kleineres."
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:88
 msgid "That link does not belong to Klimper."
-msgstr ""
+msgstr "Dieser Link gehört nicht zu Klimper."
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:92
 msgid "That pairing link is missing its code."
-msgstr ""
+msgstr "Diesem Kopplungs-Link fehlt der Code."
 
 #: src/components/OfferCard.tsx:235
 msgid "The assets being given to the taker in the offer."
@@ -7848,7 +7848,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:262
 msgid "The clipboard is empty."
-msgstr ""
+msgstr "Die Zwischenablage ist leer."
 
 #: src/components/OfferCard.tsx:258
 msgid "The coins for this offer are still being split, so marketplaces won't accept it yet. If you chose to upload it when you made it, that will happen once the split is confirmed."
@@ -7856,11 +7856,11 @@ msgstr ""
 
 #: src/pages/settings/GeneralSettings.tsx:58
 msgid "The currency that values and prices are shown in"
-msgstr ""
+msgstr "Die Währung für Werte und Preise"
 
 #: src/pages/settings/TransactionSettings.tsx:93
 msgid "The default fee to use for transactions"
-msgstr ""
+msgstr "Die Standardgebühr für Transaktionen"
 
 #: src/klimper/auctions/AuctionPage.tsx:327
 msgid "The end time has passed: a bid now must come within the grace period of the last one."
@@ -7868,15 +7868,15 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:242
 msgid "The expiration must be at least 5 minutes"
-msgstr ""
+msgstr "Der Ablauf muss mindestens 5 Minuten betragen"
 
 #: src/klimper/TestnetFaucet.tsx:42
 msgid "The faucet could not be opened."
-msgstr ""
+msgstr "Der Faucet konnte nicht geöffnet werden."
 
 #: src/pages/Addresses.tsx:148
 msgid "The first address this wallet watches. Funds sent here can't be spent from Sage."
-msgstr ""
+msgstr "Die erste Adresse, die diese Wallet beobachtet. Hierher gesendetes Geld kann nicht aus Sage ausgegeben werden."
 
 #: src/pages/ImportWallet.tsx:238
 msgid "The initial derivation index to sync to (both hardened and unhardened keys). This is primarily applicable to legacy wallets with either hardened keys or gaps in addresses used."
@@ -7892,7 +7892,7 @@ msgstr ""
 
 #: src/pages/settings/SecuritySettings.tsx:154
 msgid "The keychain is empty."
-msgstr ""
+msgstr "Der Schlüsselbund ist leer."
 
 #: src/klimper/XchonnectPromptView.tsx:526
 #~ msgid "The label is the website’s own. Each line with a tick is checked by Klimper, and there are no other payments to anyone else."
@@ -7940,7 +7940,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:459
 msgid "The number of addresses managed by this wallet"
-msgstr ""
+msgstr "Die Anzahl der Adressen, die diese Wallet verwaltet"
 
 #: src/pages/MakeOffer.tsx:210
 msgid "The offer closes automatically once the time runs out."
@@ -7996,7 +7996,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:253
 msgid "The request from {dapp} was no longer waiting. Nothing was signed."
-msgstr ""
+msgstr "Die Anfrage von {dapp} wartete nicht mehr. Es wurde nichts signiert."
 
 #: src/klimper/auctions/AuctionPage.tsx:511
 msgid "The royalty, {royaltyAmountText}, goes to {royaltyAddress}."
@@ -8024,7 +8024,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:281
 msgid "The six digits were never confirmed, so this connection cannot be used."
-msgstr ""
+msgstr "Die sechs Ziffern wurden nie bestätigt, daher kann diese Verbindung nicht genutzt werden."
 
 #: src/klimper/xchonnect/XchonnectApprovalDetail.tsx:156
 msgid "The suggested fee could not be afforded; your default is used"
@@ -8056,7 +8056,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:208
 msgid "The website did not answer in time."
-msgstr ""
+msgstr "Die Website hat nicht rechtzeitig geantwortet."
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:745
 msgid "The website named what this request does, and Klimper checked in its own simulation that it does exactly that."
@@ -8064,7 +8064,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:187
 msgid "The website never answered."
-msgstr ""
+msgstr "Die Website hat nie geantwortet."
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:754
 msgid "The website says"
@@ -8088,16 +8088,16 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:237
 msgid "The website withdrew the key this connection was made with, which is what a website does when that key may have been stolen. Nothing can be asked through it any more. Connect again if you still use the website."
-msgstr ""
+msgstr "Die Website hat den Schlüssel dieser Verbindung zurückgezogen, das tut eine Website, wenn der Schlüssel gestohlen sein könnte. Über diese Verbindung kann nichts mehr angefragt werden. Verbinden Sie sich erneut, wenn Sie die Website weiter nutzen."
 
 #: src/components/NftCard.tsx:384
 #: src/pages/settings/AppearanceSettings.tsx:16
 msgid "Theme"
-msgstr ""
+msgstr "Design"
 
 #: src/pages/Settings.tsx:71
 msgid "Theme and list views"
-msgstr ""
+msgstr "Design und Listenansichten"
 
 #: src/components/ThemeCard.tsx:55
 msgid "Theme deleted successfully"
@@ -8125,11 +8125,11 @@ msgstr "Es gibt noch keine Wallets, in die Sie sich einloggen können. Um loszul
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:323
 msgid "There is no way to continue past this. Ask the website for a new code."
-msgstr ""
+msgstr "Hier geht es nicht weiter. Bitten Sie die Website um einen neuen Code."
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:84
 msgid "There was nothing to read."
-msgstr ""
+msgstr "Es gab nichts zu lesen."
 
 #: src/components/HandleChangeDialog.tsx:43
 msgid "These handles resolve to a different address than when you last used them. They may have changed hands. Only continue if you trust the new addresses."
@@ -8177,7 +8177,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:558
 msgid "They are different"
-msgstr ""
+msgstr "Sie sind verschieden"
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:376
 msgid "They lock {collateral} until {until}"
@@ -8185,11 +8185,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:551
 msgid "They match"
-msgstr ""
+msgstr "Sie stimmen überein"
 
 #: src/components/TokenCard.tsx:214
 msgid "This asset can be revoked by its issuer."
-msgstr ""
+msgstr "Der Herausgeber kann dieses Asset widerrufen."
 
 #: src/klimper/auctions/AuctionPage.tsx:222
 msgid "This auction is not on the chain yet. An auction just started appears once the network confirms it, usually within a minute or two. This page looks again by itself."
@@ -8201,15 +8201,15 @@ msgstr ""
 
 #: src/components/Assets.tsx:98
 msgid "This CAT can be revoked by the issuer"
-msgstr ""
+msgstr "Der Herausgeber kann diesen CAT widerrufen"
 
 #: src/components/Assets.tsx:94
 msgid "This CAT is already in your wallet"
-msgstr ""
+msgstr "Dieser CAT ist schon in Ihrer Wallet"
 
 #: src/components/Assets.tsx:102
 msgid "This CAT is not in your wallet yet"
-msgstr ""
+msgstr "Dieser CAT ist noch nicht in Ihrer Wallet"
 
 #: src/pages/CollectionMetaData.tsx:152
 msgid "This collection ID does not exist."
@@ -8217,15 +8217,15 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:266
 msgid "This connection cannot be used"
-msgstr ""
+msgstr "Diese Verbindung kann nicht genutzt werden"
 
 #: src/klimper/Scanner.tsx:72
 msgid "This device cannot share its camera with Klimper."
-msgstr ""
+msgstr "Dieses Gerät kann seine Kamera nicht mit Klimper teilen."
 
 #: src/klimper/QrCamera.tsx:43
 msgid "This device cannot share its camera with Klimper. Paste the code or choose a picture of it."
-msgstr ""
+msgstr "Dieses Gerät kann seine Kamera nicht mit Klimper teilen. Fügen Sie den Code ein oder wählen Sie ein Bild davon."
 
 #: src/pages/ViewOffer.tsx:90
 #~ msgid "This does not include a fee of {makerFee} which was already added by the maker."
@@ -8233,7 +8233,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDomain.tsx:66
 msgid "This domain mixes alphabets, which is how look-alike domains are built. Check it carefully."
-msgstr ""
+msgstr "Diese Domain mischt Alphabete, so werden täuschend ähnliche Domains gebaut. Prüfen Sie sie sorgfältig."
 
 #: src/klimper/XchonnectConnect.tsx:427
 #~ msgid "This domain proved it owns the key that signed the code. Only the domain is verified — the name below is what it claims."
@@ -8245,7 +8245,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDomain.tsx:61
 msgid "This domain uses letters outside the English alphabet. Check it character by character."
-msgstr ""
+msgstr "Diese Domain nutzt Buchstaben außerhalb des englischen Alphabets. Prüfen Sie sie Zeichen für Zeichen."
 
 #: src/klimper/PasskeyGate.tsx:122
 #~ msgid "This erases the keys on this phone. Your money stays on the chain: restore each wallet afterwards with its recovery words. Without them it is gone."
@@ -8575,7 +8575,7 @@ msgstr "Dadurch werden alle ausgewählten Coins zu einem einzigen kombiniert."
 
 #: src/components/OwnedCoinsCard.tsx:697
 msgid "This will combine small enough coins automatically, so you don't have to manually select them."
-msgstr ""
+msgstr "Führt kleine Coins automatisch zusammen, damit Sie sie nicht von Hand auswählen müssen."
 
 #: src/components/ClawbackCoinsCard.tsx:434
 msgid "This will complete the clawback for all of the selected coins, and send the funds to the original recipient (even if the recipient wallet does not support clawbacks)."
@@ -8653,7 +8653,7 @@ msgstr "Ticker"
 
 #: src/components/TokenCard.tsx:270
 msgid "Ticker for this token"
-msgstr ""
+msgstr "Ticker dieses Tokens"
 
 #: src/pages/IssueToken.tsx:41
 msgid "Ticker is required"
@@ -8714,7 +8714,7 @@ msgstr ""
 
 #: src/components/TokenColumns.tsx:45
 msgid "Token Icon"
-msgstr ""
+msgstr "Token-Symbol"
 
 #: src/components/confirmations/TokenConfirmation.tsx:82
 msgid "Token Issuance"
@@ -8760,11 +8760,11 @@ msgstr ""
 
 #: src/klimper/WalletTotal.tsx:51
 msgid "Total balance"
-msgstr ""
+msgstr "Gesamtguthaben"
 
 #: src/pages/settings/WalletSettings.tsx:703
 msgid "Total Duration"
-msgstr ""
+msgstr "Gesamtdauer"
 
 #: src/pages/TokenList.tsx:248
 #~ msgid "Total Estimated Balance"
@@ -8780,7 +8780,7 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:537
 msgid "Total Pages"
-msgstr ""
+msgstr "Seiten gesamt"
 
 #: src/components/ConfirmationDialog.tsx:304
 msgid "Total:"
@@ -8817,7 +8817,7 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:189
 msgid "Transaction Expiration"
-msgstr ""
+msgstr "Ablauf von Transaktionen"
 
 #: src/hooks/useTransactionFailures.ts:26
 #~ msgid "Transaction failed: {0}..."
@@ -8878,7 +8878,7 @@ msgstr ""
 
 #: src/pages/settings/TransactionSettings.tsx:190
 msgid "Transactions that aren't confirmed in time are dropped. This doesn't apply to offers."
-msgstr ""
+msgstr "Transaktionen, die nicht rechtzeitig bestätigt werden, verfallen. Für Offers gilt das nicht."
 
 #: src/components/AssignNftDialog.tsx:148
 #: src/components/FeeOnlyDialog.tsx:42
@@ -8944,7 +8944,7 @@ msgstr ""
 
 #: src/klimper/Scanner.tsx:183
 msgid "Try again"
-msgstr ""
+msgstr "Erneut versuchen"
 
 #: src/klimper/xchonnect/XchonnectTrade.tsx:270
 msgid "Two tokens in your wallet use the ticker {ticker}. Check the id."
@@ -8960,7 +8960,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:409
 msgid "Type the code"
-msgstr ""
+msgstr "Code eingeben"
 
 #: src/pages/Themes.tsx:178
 #~ msgid "Typography"
@@ -8986,7 +8986,7 @@ msgstr ""
 #: src/pages/MintOption.tsx:158
 #: src/pages/Option.tsx:196
 msgid "Underlying Asset"
-msgstr ""
+msgstr "Basis-Asset"
 
 #: src/components/confirmations/MintOptionConfirmation.tsx.tsx:69
 msgid "Underlying Asset (Locked)"
@@ -8995,7 +8995,7 @@ msgstr ""
 #: src/pages/ImportWallet.tsx:256
 #: src/pages/settings/WalletSettings.tsx:630
 msgid "Unhardened Keys"
-msgstr ""
+msgstr "Nicht gehärtete Schlüssel"
 
 #: src/components/AdvancedTransactionSummary.tsx:273
 #: src/components/AdvancedTransactionSummary.tsx:287
@@ -9103,7 +9103,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:300
 msgid "Unreadable contracts allowed"
-msgstr ""
+msgstr "Unlesbare Verträge erlaubt"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1152
 msgid "Unreadable request"
@@ -9115,11 +9115,11 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:298
 msgid "Unsafe signatures allowed"
-msgstr ""
+msgstr "Unsichere Signaturen erlaubt"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:294
 msgid "Unsafe signatures and unreadable contracts allowed"
-msgstr ""
+msgstr "Unsichere Signaturen und unlesbare Verträge erlaubt"
 
 #: src/components/dialogs/ImportSpendBundleDialog.tsx:236
 msgid "Unsigned"
@@ -9133,7 +9133,7 @@ msgstr ""
 
 #: src/klimper/MyHandles.tsx:67
 msgid "Until {until}"
-msgstr ""
+msgstr "Bis {until}"
 
 #: src/klimper/OfferCoinsWarning.tsx:98
 msgid "Until this transaction confirms, someone could still take an offer; then this transaction fails and nothing is lost. Your coins stay yours either way."
@@ -9165,7 +9165,7 @@ msgstr "Unbenanntes Profil"
 #: src/components/Nav.tsx:234
 #: src/pages/Login.tsx:140
 msgid "Update Available"
-msgstr ""
+msgstr "Update verfügbar"
 
 #: src/pages/settings/AboutSettings.tsx:97
 msgid "Updates"
@@ -9294,7 +9294,7 @@ msgstr ""
 
 #: src/components/QRCodeDialog.tsx:101
 msgid "Use this address to receive {name}"
-msgstr ""
+msgstr "Mit dieser Adresse {name} empfangen"
 
 #: src/pages/IssueToken.tsx:169
 msgid "Use this wallet's change address as the token's revocation address."
@@ -9302,11 +9302,11 @@ msgstr ""
 
 #: src/pages/settings/SecuritySettings.tsx:168
 msgid "Used by {walletName}"
-msgstr ""
+msgstr "Verwendet von {walletName}"
 
 #: src/pages/settings/WalletSettings.tsx:226
 msgid "Using the default network ({defaultNetwork})"
-msgstr ""
+msgstr "Verwendet das Standardnetzwerk ({defaultNetwork})"
 
 #: src/pages/Send.tsx:521
 msgid "UTF-8 string"
@@ -9314,15 +9314,15 @@ msgstr ""
 
 #: src/pages/settings/WalletSettings.tsx:743
 msgid "Vacuum Duration"
-msgstr ""
+msgstr "Dauer der Bereinigung"
 
 #: src/components/TokenColumns.tsx:220
 msgid "Value"
-msgstr ""
+msgstr "Wert"
 
 #: src/components/TokenColumns.tsx:227
 msgid "Value in {currency}: "
-msgstr ""
+msgstr "Wert in {currency}: "
 
 #: src/components/contacts/ContactStatusBadge.tsx:38
 msgid "Verification failed"
@@ -9372,7 +9372,7 @@ msgstr ""
 
 #: src/pages/Settings.tsx:133
 msgid "Version, updates, log level and logs"
-msgstr ""
+msgstr "Version, Updates, Log-Level und Logs"
 
 #: src/components/TokenColumns.tsx:71
 #~ msgid "View {0} token details"
@@ -9389,11 +9389,11 @@ msgstr ""
 
 #: src/components/TokenColumns.tsx:68
 msgid "View {name} token details"
-msgstr ""
+msgstr "Details zum Token {name}"
 
 #: src/pages/settings/NetworkSettings.tsx:144
 msgid "View and manage the peers you're connected to"
-msgstr ""
+msgstr "Verbundene Peers ansehen und verwalten"
 
 #: src/components/TokenColumns.tsx:70
 #~ msgid "View Chia token details"
@@ -9405,7 +9405,7 @@ msgstr ""
 
 #: src/components/CoinList.tsx:103
 msgid "View coin {coinId} on mempoolxch.space"
-msgstr ""
+msgstr "Coin {coinId} auf mempoolxch.space ansehen"
 
 #: src/components/CoinList.tsx:102
 #~ msgid "View coin {coinId} on Spacescan.io"
@@ -9449,14 +9449,14 @@ msgstr ""
 #: src/components/TokenCard.tsx:199
 #: src/components/TokenColumns.tsx:183
 msgid "View on dexie"
-msgstr ""
+msgstr "Auf Dexie ansehen"
 
 #: src/klimper/TransactionExplorer.tsx:63
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:150
 #: src/pages/Nft.tsx:356
 #: src/pages/Transaction.tsx:102
 msgid "View on mempoolxch.space"
-msgstr ""
+msgstr "Auf mempoolxch.space ansehen"
 
 #: src/components/NftGroupCard.tsx:334
 #: src/components/NftGroupCard.tsx:380
@@ -9485,15 +9485,15 @@ msgstr ""
 
 #: src/pages/settings/NetworkSettings.tsx:148
 msgid "View Peers"
-msgstr ""
+msgstr "Peers ansehen"
 
 #: src/pages/settings/AppearanceSettings.tsx:33
 msgid "View Preferences"
-msgstr ""
+msgstr "Ansichtseinstellungen"
 
 #: src/pages/settings/AppearanceSettings.tsx:41
 msgid "View preferences reset"
-msgstr ""
+msgstr "Ansichtseinstellungen zurückgesetzt"
 
 #: src/pages/settings/AboutSettings.tsx:109
 msgid "View Release"
@@ -9517,27 +9517,27 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectConnect.tsx:563
 msgid "Waiting for the website… {remaining}s"
-msgstr ""
+msgstr "Warte auf die Website… {remaining} s"
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:202
 msgid "Waiting for you"
-msgstr ""
+msgstr "Wartet auf Sie"
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:205
 msgid "Waiting for you · {count}"
-msgstr ""
+msgstr "Wartet auf Sie · {count}"
 
 #: src/pages/settings/WalletSettings.tsx:727
 msgid "WAL Checkpoint Duration"
-msgstr ""
+msgstr "Dauer des WAL-Checkpoints"
 
 #: src/pages/settings/WalletSettings.tsx:561
 msgid "WAL Pages"
-msgstr ""
+msgstr "WAL-Seiten"
 
 #: src/pages/settings/WalletSettings.tsx:735
 msgid "WAL Pages Checkpointed"
-msgstr ""
+msgstr "WAL-Seiten übernommen"
 
 #: src/components/dialogs/KeyDetailsDialog.tsx:81
 #: src/components/Nav.tsx:60
@@ -9591,7 +9591,7 @@ msgstr "WalletConnect"
 
 #: src/pages/Settings.tsx:105
 msgid "WalletConnect and RPC server"
-msgstr ""
+msgstr "WalletConnect und RPC-Server"
 
 #: src/pages/settings/ConnectionSettings.tsx:90
 msgid "WalletConnect URI"
@@ -9621,11 +9621,11 @@ msgstr ""
 
 #: src/components/Layout.tsx:55
 msgid "Watch-only wallet"
-msgstr ""
+msgstr "Beobachtungs-Wallet"
 
 #: src/components/Layout.tsx:54
 msgid "Watch-only wallet — these addresses can't be spent from here"
-msgstr ""
+msgstr "Beobachtungs-Wallet — von diesen Adressen kann hier nichts ausgegeben werden"
 
 #: src/components/WalletCard.tsx:541
 #: src/components/WatchedAddressesCard.tsx:79
@@ -9634,7 +9634,7 @@ msgstr ""
 
 #: src/klimper/KlimperNavLinks.tsx:69
 msgid "Websites"
-msgstr ""
+msgstr "Websites"
 
 #: src/klimper/XchonnectDappSettings.tsx:197
 #~ msgid "What does the website see?"
@@ -9646,22 +9646,22 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:384
 msgid "What it may ask for"
-msgstr ""
+msgstr "Worum sie bitten darf"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:323
 msgid "What it may do"
-msgstr ""
+msgstr "Was sie darf"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:200
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:238
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:250
 #: src/klimper/xchonnect/XchonnectDappSettings.tsx:355
 msgid "What this website may do"
-msgstr ""
+msgstr "Was diese Website darf"
 
 #: src/klimper/xchonnect/XchonnectApproval.tsx:182
 msgid "When a connected website asks you to sign something, it appears here."
-msgstr ""
+msgstr "Wenn eine verbundene Website Sie um eine Signatur bittet, erscheint das hier."
 
 #: src/pages/Settings.tsx:1086
 #~ msgid "When enabled, cold wallets can build transactions and export the unsigned spend bundle for external signing, instead of being blocked from transacting entirely."
@@ -9693,7 +9693,7 @@ msgstr ""
 
 #: src/components/Nav.tsx:210
 msgid "with {syncedCoins} / {totalCoins} coins synced"
-msgstr ""
+msgstr "mit {syncedCoins} / {totalCoins} synchronisierten Coins"
 
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1070
 msgid "With this key"
@@ -9761,15 +9761,15 @@ msgstr "Sie"
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:312
 msgid "You allowed this website contracts Klimper cannot read."
-msgstr ""
+msgstr "Sie haben dieser Website Verträge erlaubt, die Klimper nicht lesen kann."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:305
 msgid "You allowed this website unsafe signatures and contracts Klimper cannot read."
-msgstr ""
+msgstr "Sie haben dieser Website unsichere Signaturen und Verträge erlaubt, die Klimper nicht lesen kann."
 
 #: src/klimper/xchonnect/XchonnectDapps.tsx:310
 msgid "You allowed this website unsafe signatures."
-msgstr ""
+msgstr "Sie haben dieser Website unsichere Signaturen erlaubt."
 
 #: src/components/confirmations/TokenConfirmation.tsx:133
 msgid "You are about to claim coins from a v1 clawback. This will send the funds to your wallet, and the original sender will no longer be able to claw it back."
@@ -9866,7 +9866,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:271
 msgid "You cancelled the request from {dapp}."
-msgstr ""
+msgstr "Sie haben die Anfrage von {dapp} abgebrochen."
 
 #: src/klimper/auctions/AuctionPage.tsx:279
 msgid "You cannot bid: {cannotBidReason}."
@@ -9936,7 +9936,7 @@ msgstr ""
 
 #: src/klimper/xchonnect/XchonnectApprovalHost.tsx:261
 msgid "You rejected the request from {dapp}."
-msgstr ""
+msgstr "Sie haben die Anfrage von {dapp} abgelehnt."
 
 #: src/pages/MakeOffer.tsx:159
 msgid "You request"
@@ -9968,7 +9968,7 @@ msgstr ""
 
 #: src/klimper/pouch/CoinPouch.tsx:468
 msgid "Your coins"
-msgstr ""
+msgstr "Ihre Coins"
 
 #: src/klimper/xchonnect/XchonnectApprovalDetail.tsx:146
 msgid "Your default {ownDefault} {xchLabel}"
@@ -9976,7 +9976,7 @@ msgstr "Ihre Standardgebühr {ownDefault} {xchLabel}"
 
 #: src/klimper/MyHandles.tsx:41
 msgid "Your handles"
-msgstr ""
+msgstr "Ihre Handles"
 
 #: src/klimper/PasskeySettings.tsx:51
 #~ msgid "Your keys are protected by a passkey"
@@ -10033,4 +10033,4 @@ msgstr ""
 #: src/klimper/CoinAddress.tsx:15
 #: src/klimper/partial/PartialOfferTerms.tsx:111
 msgid "Yours"
-msgstr ""
+msgstr "Ihrer"
