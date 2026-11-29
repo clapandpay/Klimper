@@ -31,7 +31,7 @@ if [ -z "$device" ]; then
   list="$(mktemp)"
   xcrun devicectl list devices --json-output "$list" >/dev/null
   devices="$(node -e '
-    const d = require(process.argv[1]).result.devices;
+    const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).result.devices;
     for (const x of d) {
       if (x.hardwareProperties?.reality === "physical" && x.connectionProperties?.tunnelState !== "unavailable"
           && x.connectionProperties?.pairingState === "paired") console.log(x.identifier);
