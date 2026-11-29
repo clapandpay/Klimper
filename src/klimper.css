@@ -31,7 +31,8 @@
   --sun: var(--coin-blue);
   --on-sun: #ffffff;
   --nav-active-background: rgb(59 91 169 / 0.16);
-  /* Beidwerk stage tokens (canon v2): the home card and the sidebar stand on it. */
+  /* Beidwerk stage tokens (canon v2): the home card and the sidebar stand on it. Night on the
+     dark theme; on the light theme the stage is paper (below), so light looks light. */
   --stage: #0e130c;
   --stage-ink: #efeae1;
   --stage-muted: #a9a397;
@@ -44,6 +45,11 @@
 
 :root.theme-light {
   --canvas: #f4f0e8;
+  /* The light stage (owner, 2026-11-29: "on light it looks light"): paper with the gold
+     hairline; the night stage stays on the dark theme and the welcome screen. */
+  --stage: #fbf8f2;
+  --stage-ink: #1c1b19;
+  --stage-muted: #5e5a52;
 }
 
 :root.theme-dark {
@@ -89,9 +95,9 @@
   background: rgb(233 178 58 / 0.4);
 }
 
-/* Sidebar: ink in both themes, so the wallet frame reads as Klimper at a glance. The element is
+/* Sidebar: night on the dark theme; paper on the light one (its theme.json). The element is
    found by the variable Sage's layout sets on it, which does not change with the language. */
-:root:is(.theme-light, .theme-dark) :not(html)[style*='--sidebar-background'] {
+:root.theme-dark :not(html)[style*='--sidebar-background'] {
   --foreground: #efeae1;
   --muted-foreground: #a9a397;
   --primary: #ffffff;
@@ -381,6 +387,11 @@
   height: 12rem;
   background: url('./klimper/mark-stage.svg') center / contain no-repeat;
   opacity: 0.14;
+}
+
+:root.theme-light .klimper-total::after {
+  background-image: url('./klimper/mark-light.svg');
+  opacity: 0.1;
   pointer-events: none;
 }
 
@@ -467,7 +478,8 @@
 .klimper-action-scan {
   background: transparent;
   color: var(--stage-ink, #efeae1);
-  box-shadow: inset 0 0 0 1px rgb(239 234 225 / 0.45);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--stage-ink, #efeae1) 45%, transparent);
 }
 
 .klimper-action-send:hover {
@@ -479,7 +491,7 @@
 }
 
 .klimper-action-scan:hover {
-  background: rgb(239 234 225 / 0.08);
+  background: color-mix(in srgb, var(--stage-ink, #efeae1) 8%, transparent);
 }
 
 .klimper-total :focus-visible {
@@ -557,6 +569,11 @@
 /* The welcome screen (KlimperWelcome.tsx): the whole screen is the stage, the words at the
    bottom where a thumb reaches the two actions. */
 .klimper-welcome {
+  /* Night on both themes: the first screen is the brand's, and its mark is the one for dark
+     grounds. */
+  --stage: #0e130c;
+  --stage-ink: #efeae1;
+  --stage-muted: #a9a397;
   position: fixed;
   inset: 0;
   /* Above the app chrome (title bar, headers), below toasts and the approval overlay (61). */
@@ -715,7 +732,11 @@
 /* The token page's balance card stands on the stage like the home card (without the mark: one
    home card carries it). Found by Sage's big mono balance.
    Its inputs and buttons read the stage through local variables. */
-:root:is(.theme-light, .theme-dark) .bg-card:has(.font-mono.sm\:text-4xl) {
+:root.theme-light .bg-card:has(.font-mono.sm\:text-4xl) {
+  border-color: var(--stage-gold, #c69c66);
+}
+
+:root.theme-dark .bg-card:has(.font-mono.sm\:text-4xl) {
   --foreground: #efeae1;
   --card-foreground: #efeae1;
   --muted-foreground: #a9a397;
@@ -825,14 +846,25 @@
 }
 
 /* The wallet switcher's logo in the sidebar and the phone menu: Sage shows the opaque app icon;
-   on the Klimper themes the sidebar is always the stage, so the transparent mark for dark
-   grounds replaces it. Done here rather than in WalletSwitcher.tsx, so Sage's light-sidebar
+   on the Klimper themes the transparent mark for the sidebar's ground replaces it. Done here rather than in WalletSwitcher.tsx, so Sage's light-sidebar
    themes keep their own icon and the shared file stays unchanged. */
 :root:is(.theme-light, .theme-dark)
   :not(html)[style*='--sidebar-background']
   img.h-6.w-6 {
   content: url('./klimper/mark-stage.svg');
   object-fit: contain;
+}
+
+:root.theme-light :not(html)[style*='--sidebar-background'] img.h-6.w-6 {
+  content: url('./klimper/mark-light.svg');
+}
+
+/* The phone menu (Sage's MobileNavSheet) pads its sheet by the safe areas, and the sheet's own
+   background showed there as bands above and below the sidebar's colour (2026-11-29). The
+   sheet takes the sidebar's colour, so the menu is one surface to the screen's edges. */
+:root:is(.theme-light, .theme-dark)
+  [role='dialog']:has(> [style*='--sidebar-background']) {
+  background: var(--sidebar-background);
 }
 
 /* Sage's page header (components/Header.tsx) on a phone. Styled from here so Header.tsx stays
