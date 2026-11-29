@@ -56,8 +56,8 @@ export function OfferSummaryCard({
             )}
           </div>
 
-          <AssetPreview label='Offered' assets={record.summary.maker} />
-          <AssetPreview label='Requested' assets={record.summary.taker} />
+          <AssetPreview label={t`Offered`} assets={record.summary.maker} />
+          <AssetPreview label={t`Requested`} assets={record.summary.taker} />
         </div>
 
         {content}

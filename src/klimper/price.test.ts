@@ -41,18 +41,60 @@ const dexie = {
 describe('prices on mainnet', () => {
   beforeEach(() => {
     resetPrices();
+    vi.restoreAllMocks();
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
 
-  it('come from nodexch, and nothing else is asked', async () => {
-    const { deps, calls } = answers({ 'nodexch.com': nodexch });
+  it("come from nodexch's gateway, and no CoinGecko is asked for dollars", async () => {
+    const { deps, calls } = answers({
+      'nodexch.com': nodexch,
+      'api.dexie.space': dexie,
+    });
     const prices = await fetchPrices(false, 'USD', deps);
+    expect(NODEXCH_PRICES_URL).toBe('https://api.nodexch.com/api/prices');
     expect(prices.source).toBe('nodexch');
     expect(prices.xchUsd).toBe(10);
     expect(prices.cats[CAT]).toEqual({ lastPrice: 0.5, askPrice: 0.6 });
-    expect(calls).toEqual([NODEXCH_PRICES_URL]);
+    expect(calls[0]).toBe(NODEXCH_PRICES_URL);
+    expect(calls.some((u) => u.includes('coingecko'))).toBe(false);
     expect(lastPrices()).toBe(prices);
     expect(console.warn).not.toHaveBeenCalled();
+  });
+
+  it('top up from dexie the CATs and asks nodexch lacks, never replacing its own', async () => {
+    const OTHER = 'b'.repeat(64);
+    const NO_ASK = 'c'.repeat(64);
+    const { deps } = answers({
+      'nodexch.com': {
+        ...nodexch,
+        cats: {
+          [CAT]: { xch: 0.5, usd: 5, ask: 0.6 },
+          [NO_ASK]: { xch: 0.1, usd: 1 },
+        },
+      },
+      'api.dexie.space': {
+        tickers: [
+          { base_currency: CAT, last_price: '0.25', ask: '0.3' },
+          { base_currency: OTHER, last_price: '2', ask: '2.5' },
+          { base_currency: NO_ASK, last_price: '0.09', ask: '0.12' },
+        ],
+      },
+    });
+    const prices = await fetchPrices(false, 'USD', deps);
+    expect(prices.source).toBe('nodexch');
+    expect(prices.cats[CAT]).toEqual({ lastPrice: 0.5, askPrice: 0.6 });
+    expect(prices.cats[OTHER]).toEqual({ lastPrice: 2, askPrice: 2.5 });
+    expect(prices.cats[NO_ASK]).toEqual({ lastPrice: 0.1, askPrice: 0.12 });
+  });
+
+  it("keep nodexch's prices alone when dexie does not answer", async () => {
+    const { deps } = answers({
+      'nodexch.com': nodexch,
+      'api.dexie.space': new Error('ECONNRESET'),
+    });
+    const prices = await fetchPrices(false, 'USD', deps);
+    expect(prices.source).toBe('nodexch');
+    expect(prices.cats).toEqual({ [CAT]: { lastPrice: 0.5, askPrice: 0.6 } });
   });
 
   it('fall back to CoinGecko and dexie while nodexch does not answer, warning once', async () => {
@@ -118,14 +160,15 @@ describe('prices on testnet', () => {
 describe('prices in the display currency', () => {
   beforeEach(() => {
     resetPrices();
+    vi.restoreAllMocks();
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
   });
 
-  it('take a currency nodexch quotes from nodexch alone', async () => {
+  it('take a currency nodexch quotes from nodexch, without CoinGecko', async () => {
     const { deps, calls } = answers({ 'nodexch.com': nodexch });
     const prices = await fetchPrices(false, 'EUR', deps);
     expect(prices).toMatchObject({ xchUsd: 10, xchFiat: 9, currency: 'EUR' });
-    expect(calls).toEqual([NODEXCH_PRICES_URL]);
+    expect(calls.some((u) => u.includes('coingecko'))).toBe(false);
   });
 
   it('ask CoinGecko for XCH in a currency nodexch lacks', async () => {
@@ -139,7 +182,9 @@ describe('prices in the display currency', () => {
       xchFiat: 1500,
       currency: 'JPY',
     });
-    expect(calls[1]).toContain('vs_currencies=jpy');
+    expect(calls.find((u) => u.includes('coingecko'))).toContain(
+      'vs_currencies=jpy',
+    );
   });
 
   it('fall back to CoinGecko for both dollars and the currency', async () => {

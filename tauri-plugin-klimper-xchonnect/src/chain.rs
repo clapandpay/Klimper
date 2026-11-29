@@ -57,7 +57,7 @@ impl KlimperChain {
 
     /// The wallet's database, taken under the Sage lock and used after letting go of it.
     async fn db(&self) -> Result<Database, ChainError> {
-        let sage = self.state.lock().await;
+        let sage = self.state.read().await;
         let wallet = sage.wallet().map_err(|_| ChainError::Unavailable)?;
         Ok(wallet.db.clone())
     }
@@ -316,7 +316,7 @@ impl ChainData for KlimperChain {
     fn send_transaction(&self, bundle: &SpendBundle) -> Result<TxStatus, ChainError> {
         Self::run(async {
             let (wallet, peer_state, commands) = {
-                let sage = self.state.lock().await;
+                let sage = self.state.read().await;
                 (
                     sage.wallet().map_err(unavailable)?,
                     sage.peer_state.clone(),
@@ -333,7 +333,7 @@ impl ChainData for KlimperChain {
                     // Recording it locks again, and only for the wallet it was sent from: if
                     // the user switched wallet or network meanwhile, the new wallet's database
                     // and subscriptions must not get the old one's coins.
-                    let sage = self.state.lock().await;
+                    let sage = self.state.read().await;
                     let same = sage.wallet().is_ok_and(|now| {
                         now.fingerprint == wallet.fingerprint
                             && now.genesis_challenge == wallet.genesis_challenge

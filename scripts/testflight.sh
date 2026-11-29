@@ -42,6 +42,13 @@ if [ -f .push-dev.env ]; then
   exit 1
 fi
 
+# TestFlight builds go to the App Store unchanged: production servers only (TASK-170). A staging
+# build is scripts/stage-device.sh, over USB.
+if [ -n "${VITE_KLIMPER_STAGE:-}" ]; then
+  echo "VITE_KLIMPER_STAGE is set: staging builds go over USB (scripts/stage-device.sh), never to TestFlight." >&2
+  exit 1
+fi
+
 env_file="$HOME/.appstoreconnect/klimper.env"
 if [ -z "${APPLE_API_KEY:-}" ] && [ -f "$env_file" ]; then
   # shellcheck disable=SC1090
@@ -100,6 +107,11 @@ pnpm tauri ios build --export-method app-store-connect --ci \
 
 ipa="$(ls -t src-tauri/gen/apple/build/arm64/*.ipa | head -1)"
 echo "Built $ipa (Klimper $version, build $build_number, $(git rev-parse --short HEAD))"
+# The frontend the IPA carries must not know the staging servers (src/klimper/serverEnv.ts).
+if grep -q "api.stage.nodexch.com" dist/assets/*.js; then
+  echo "This build talks to staging: it is not uploaded." >&2
+  exit 1
+fi
 [ "$upload" = 1 ] || exit 0
 
 xcrun altool --upload-app --type ios --file "$ipa" \

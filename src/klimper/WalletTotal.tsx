@@ -60,7 +60,13 @@ export function WalletTotal({
           <Trans>Spendable balance</Trans>
         )}
       </div>
-      <div className='klimper-total-amount'>
+      {/* Keyed by the XCH balance, so coins arriving or leaving remount it and it settles in
+          (klimper.css, "pair, contact, trace, settle"); a price refresh does not. Masked
+          amounts stay still. */}
+      <div
+        className='klimper-total-amount'
+        key={masked ? 'masked' : String(selectable_balance)}
+      >
         {priced ? (
           <NumberFormat
             value={value}
@@ -79,7 +85,7 @@ export function WalletTotal({
         )}
       </div>
       {inXch !== null && !masked && (
-        <div className='text-sm opacity-85 tabular-nums'>
+        <div className='text-sm tabular-nums'>
           ≈ <NumberFormat value={inXch} maximumFractionDigits={4} />{' '}
           {unit.ticker}
         </div>

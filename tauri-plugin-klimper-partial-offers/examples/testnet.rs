@@ -27,7 +27,7 @@ use tauri_plugin_klimper_partial_offers::{
     AppState, ops,
     records::{MakeRequest, PartialOfferView, Status},
 };
-use tokio::{sync::Mutex, time::sleep};
+use tokio::{sync::RwLock, time::sleep};
 
 const CAT_AMOUNT: u64 = 1_000; // 1.000 of the CAT
 const PRICE_MOJOS: u64 = 100_000_000; // 0.0001 TXCH for all of it
@@ -63,14 +63,14 @@ async fn open(dir: &Path) -> Result<AppState> {
         .fingerprint
     };
     sage.login(Login { fingerprint }).await?;
-    Ok(Arc::new(Mutex::new(sage)))
+    Ok(Arc::new(RwLock::new(sage)))
 }
 
 /// Waits for peers and a finished sync.
 async fn synced(name: &str, state: &AppState) -> Result<()> {
     for round in 0..120 {
         let (peers, status) = {
-            let sage = state.lock().await;
+            let sage = state.write().await;
             (
                 sage.get_peers(GetPeers {}).await?.peers.len(),
                 // Errors until the wallet has derived its first keys.
@@ -96,7 +96,7 @@ async fn synced(name: &str, state: &AppState) -> Result<()> {
 }
 
 async fn xch(state: &AppState) -> Result<u64> {
-    let sage = state.lock().await;
+    let sage = state.write().await;
     Ok(sage
         .get_sync_status(GetSyncStatus {})
         .await?
@@ -106,7 +106,7 @@ async fn xch(state: &AppState) -> Result<u64> {
 }
 
 async fn address(state: &AppState) -> Result<String> {
-    let sage = state.lock().await;
+    let sage = state.write().await;
     Ok(sage
         .get_sync_status(GetSyncStatus {})
         .await?
@@ -114,7 +114,7 @@ async fn address(state: &AppState) -> Result<String> {
 }
 
 async fn cat_balance(state: &AppState, asset_id: &str) -> Result<u64> {
-    let sage = state.lock().await;
+    let sage = state.write().await;
     Ok(sage
         .get_cats(GetCats {})
         .await?
@@ -140,11 +140,11 @@ async fn test_cat(maker: &AppState) -> Result<String> {
             })
             .and_then(|cat| cat.asset_id.clone())
     };
-    let cats = maker.lock().await.get_cats(GetCats {}).await?.cats;
+    let cats = maker.write().await.get_cats(GetCats {}).await?.cats;
     if held(&cats, false).is_none() {
         println!("maker: issuing a test CAT of {CAT_AMOUNT} mojos");
         maker
-            .lock()
+            .write()
             .await
             .issue_cat(IssueCat {
                 name: "Partial offer test".to_string(),
@@ -157,7 +157,7 @@ async fn test_cat(maker: &AppState) -> Result<String> {
             .await?;
     }
     for _ in 0..120 {
-        let cats = maker.lock().await.get_cats(GetCats {}).await?.cats;
+        let cats = maker.write().await.get_cats(GetCats {}).await?.cats;
         if let Some(asset_id) = held(&cats, true) {
             return Ok(asset_id);
         }

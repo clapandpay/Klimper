@@ -1,3 +1,4 @@
+// Modified by Klimper (2026): see docs/UPSTREAM.md
 import { WalletInfo } from '@/bindings';
 import {
   Tooltip,
@@ -18,6 +19,7 @@ import { useLocalStorage } from 'usehooks-ts';
 import { BottomNav, TopNav } from './Nav';
 import { Banner } from './Banner';
 import { WalletSwitcher } from './WalletSwitcher';
+import { KlimperTabBar } from '@/klimper/KlimperTabBar';
 
 function WalletTransitionWrapper({
   children,
@@ -169,6 +171,7 @@ export function FullLayout(props: LayoutProps) {
             }}
           />
           {props.children}
+          <KlimperTabBar />
         </WalletTransitionWrapper>
       </div>
     </TooltipProvider>

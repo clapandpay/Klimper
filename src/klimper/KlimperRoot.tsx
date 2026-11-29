@@ -11,6 +11,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { klimperCoinsEnabled } from '@/lib/features';
 import { KlimperErrorBoundary } from './KlimperErrorBoundary';
 import { XchonnectApprovalHost } from './xchonnect/XchonnectApprovalHost';
+import { stagingBuild } from './serverEnv';
 import { listenForXchonnectLinks } from './xchonnect/xchonnectDeepLink';
 import {
   goToXchonnectRoute,
@@ -88,6 +89,23 @@ export function KlimperRoot() {
       >
         <XchonnectApprovalHost />
       </KlimperErrorBoundary>
+      {stagingBuild && <StagingLabel />}
     </>
+  );
+}
+
+/**
+ * On every screen of a staging build (TASK-170), so a screenshot or a test of one is never
+ * taken for production. Not translated: it names the build, as a version number does.
+ */
+function StagingLabel() {
+  return (
+    <div
+      className='klimper-staging-label'
+      role='status'
+      aria-label='Staging build'
+    >
+      STAGING
+    </div>
   );
 }

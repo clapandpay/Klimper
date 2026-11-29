@@ -32,13 +32,16 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use chia_bls::{PublicKey, SecretKey, Signature};
 use sage::Sage;
 use sage_database::Derivation;
-use tokio::sync::Mutex;
+use tokio::sync::RwLock;
 use xchonnect_wallet_kit::{Network, Ownership, Signer, SignerError};
 
 use crate::error::{Error, Result};
 
 /// What `src-tauri` manages.
-pub type AppState = Arc<Mutex<Sage>>;
+/// Sage's own state, exactly as `src-tauri` manages it (`app_state.rs`). Tauri finds state by its
+/// type, so a different lock here panics at runtime; `src-tauri/src/klimper_state.rs` fails the
+/// build instead when the two drift apart.
+pub type AppState = Arc<RwLock<Sage>>;
 
 /// How many derivations are read per database page.
 const PAGE: u32 = 500;
@@ -162,8 +165,10 @@ async fn read_derivations(db: &sage_database::Database) -> Result<DerivationSet>
 pub async fn snapshot(state: &AppState) -> Result<WalletSnapshot> {
     // Take what is needed under the lock and let go of it: the database queries below
     // would otherwise hold up every other Sage command.
+    tracing::debug!("xchonnect snapshot: waiting for the Sage lock");
     let (wallet, network) = {
-        let sage = state.lock().await;
+        let sage = state.read().await;
+        tracing::debug!("xchonnect snapshot: has the Sage lock");
         let wallet = sage.wallet().map_err(|_| Error::NoWallet)?;
         (wallet, network_of(sage.network()))
     };
@@ -171,6 +176,7 @@ pub async fn snapshot(state: &AppState) -> Result<WalletSnapshot> {
     // Ownership is read fresh: it also holds non-derivation puzzles that can change on
     // their own.
     let p2_puzzle_hashes = wallet.db.custody_p2_puzzle_hashes().await?;
+    tracing::debug!("xchonnect snapshot: read the puzzle hashes");
     let key = DerivationKey {
         fingerprint: wallet.fingerprint,
         chain_id: network.chain_id().to_owned(),
@@ -186,7 +192,9 @@ pub async fn snapshot(state: &AppState) -> Result<WalletSnapshot> {
     let set = if let Some(set) = cached {
         set
     } else {
+        tracing::debug!("xchonnect snapshot: reading the derivations");
         let set = Arc::new(read_derivations(&wallet.db).await?);
+        tracing::debug!("xchonnect snapshot: read the derivations");
         if let Ok(mut guard) = DERIVATIONS.lock() {
             *guard = Some((key, set.clone()));
         }
@@ -275,7 +283,7 @@ impl Signer for KlimperSigner {
         let state = self.state.clone();
         let fingerprint = self.fingerprint;
         let secrets = tauri::async_runtime::block_on(async move {
-            let sage = state.lock().await;
+            let sage = state.read().await;
             let (_mnemonic, Some(master)) = sage.keychain.extract_secrets(fingerprint, b"")? else {
                 return Err(Error::NoSigningKey);
             };

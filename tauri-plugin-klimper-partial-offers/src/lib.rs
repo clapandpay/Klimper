@@ -22,7 +22,7 @@ use tauri::{
     AppHandle, Manager, Runtime, command,
     plugin::{Builder, TauriPlugin},
 };
-use tokio::sync::Mutex;
+use tokio::sync::RwLock;
 
 pub mod mine;
 mod partial;
@@ -45,7 +45,10 @@ use store::Store;
 use wallet::WalletCtx;
 
 /// Sage's state, as `src-tauri` manages it.
-pub type AppState = Arc<Mutex<Sage>>;
+/// Sage's own state, exactly as `src-tauri` manages it (`app_state.rs`). Tauri finds state by its
+/// type, so a different lock here panics at runtime; `src-tauri/src/klimper_state.rs` fails the
+/// build instead when the two drift apart.
+pub type AppState = Arc<RwLock<Sage>>;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -131,7 +134,7 @@ pub fn now() -> u64 {
 /// wallet, its peer, its sync, (for what signs) its key, and its partial offers file. Sage's
 /// lock is let go before any chain work.
 pub async fn sage_ctx(state: &AppState, signing: bool) -> Result<(WalletCtx, Store)> {
-    let sage = state.lock().await;
+    let sage = state.read().await;
     let wallet = sage.wallet().map_err(|_| Error::NoWallet)?;
     let master_sk = if signing {
         let (_mnemonic, master_sk) = sage

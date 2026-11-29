@@ -8,7 +8,12 @@
  * name; every rule is scoped to them, so any other Sage theme (Glass, XCH, …) stays unchanged,
  * and no shared component is edited. Selectors lean on structure and Sage's own class hooks, never
  * on translated text.
+ *
+ * Beidwerk canon v2 (beidwerk-studio): square corners, borders not shadows, no pills; Archivo for
+ * words and IBM Plex Mono for amounts, labels and addresses; the home card on the stage.
  */
+
+@import './klimper/fonts/fonts.css';
 
 :root:is(.theme-light, .theme-dark) {
   /* Klimper coins (docs/design-guide.md): the three coins of the logo in Beidwerk's colours, flat, no gradient. The old
@@ -26,6 +31,13 @@
   --sun: var(--coin-blue);
   --on-sun: #ffffff;
   --nav-active-background: rgb(59 91 169 / 0.16);
+  /* Beidwerk stage tokens (canon v2): the home card and the sidebar stand on it. Night on the
+     dark theme; on the light theme the stage is paper (below), so light looks light. */
+  --stage: #0e130c;
+  --stage-ink: #efeae1;
+  --stage-muted: #a9a397;
+  --stage-gold: #c69c66;
+  --rule: #8c867a;
 
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -33,10 +45,30 @@
 
 :root.theme-light {
   --canvas: #f4f0e8;
+  /* The light stage (owner, 2026-11-29: "on light it looks light"): paper with the gold
+     hairline; the night stage stays on the dark theme and the welcome screen. */
+  --stage: #fbf8f2;
+  --stage-ink: #1c1b19;
+  --stage-muted: #5e5a52;
 }
 
 :root.theme-dark {
   --canvas: #0e130c;
+  --rule: #6b665d;
+}
+
+/* Scrollbars in the theme's rule colour. theme-o-rama sets an inline color-scheme on <html>
+   (the opposite of the theme's mostLike), which would otherwise paint a white bar on the dark
+   theme; an inline !important cannot be overridden here, so the colour is set directly. */
+:root:is(.theme-light, .theme-dark) * {
+  scrollbar-color: var(--rule) transparent;
+}
+
+/* Square corners everywhere: the radii Tailwind maps to the theme's corners (sm to xl) are
+   already small; these are the ones written past the theme, in Klimper's and Sage's markup. */
+:root:is(.theme-light, .theme-dark)
+  :is(.rounded-2xl, .rounded-3xl, .rounded-\[20px\]) {
+  border-radius: var(--corner-xl, 4px);
 }
 
 :root:is(.theme-light, .theme-dark),
@@ -44,11 +76,11 @@
   background-color: var(--canvas);
 }
 
-/* Type: rounded, heavy display titles; the body stays plain. */
+/* Type: titles in Archivo 800, tight (until the Secession display face exists). */
 :root:is(.theme-light, .theme-dark) :is(h1, h2) {
   font-family: var(--font-heading);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 :root:is(.theme-light, .theme-dark) thead th {
@@ -63,9 +95,9 @@
   background: rgb(233 178 58 / 0.4);
 }
 
-/* Sidebar: ink in both themes, so the wallet frame reads as Klimper at a glance. The element is
+/* Sidebar: night on the dark theme; paper on the light one (its theme.json). The element is
    found by the variable Sage's layout sets on it, which does not change with the language. */
-:root:is(.theme-light, .theme-dark) [style*='--sidebar-background'] {
+:root.theme-dark :not(html)[style*='--sidebar-background'] {
   --foreground: #efeae1;
   --muted-foreground: #a9a397;
   --primary: #ffffff;
@@ -83,22 +115,19 @@
   color: var(--sun-orange);
 }
 
-/* Cards: white (or graphite) tiles with a hairline and a warm glow; linked cards lift. */
+/* Cards: paper tiles with a hairline, square, no shadow; a linked card's rule turns blue. */
 :root:is(.theme-light, .theme-dark) .bg-card.shadow-card {
   border: 1px solid var(--border);
 }
 
 :root:is(.theme-light, .theme-dark) a > .bg-card.shadow-card {
-  transition:
-    transform 200ms cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+  transition: border-color 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-:root:is(.theme-light, .theme-dark) a > .bg-card.shadow-card:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 1px 0 rgb(17 18 23 / 0.04),
-    0 18px 40px -14px rgb(59 91 169 / 0.32);
+@media (hover: hover) {
+  :root:is(.theme-light, .theme-dark) a > .bg-card.shadow-card:hover {
+    border-color: var(--primary);
+  }
 }
 
 /* Coins: an asset without its own icon is a sun coin; one with an icon gets a brass rim. */
@@ -113,9 +142,7 @@
   background: var(--sun);
   color: var(--on-sun);
   stroke-width: 1.75;
-  box-shadow:
-    inset 0 0 0 2px rgb(255 255 255 / 0.35),
-    0 4px 10px -4px rgb(59 91 169 / 0.5);
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.35);
 }
 
 :root:is(.theme-light, .theme-dark) .bg-card img[alt='Asset icon'] {
@@ -125,30 +152,32 @@
     0 0 0 4px var(--sun-yellow);
 }
 
+/* Amounts on cards are the record: IBM Plex Mono. */
 :root:is(.theme-light, .theme-dark) .bg-card .text-2xl {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-/* Buttons: pills. Primary is the sun with ink text, secondary teal, outline a white pill.
+/* Buttons: square, flat, no shadow (Beidwerk: no pills). Primary is the blue coin with white
+   text, secondary saffron with ink text, outline paper with a rule.
    (Sage applies a theme's button block only behind a buttonStyle flag, so they are set here.) */
 :root:is(.theme-light, .theme-dark)
   [class*='btn-variant-']:not(.btn-variant-ghost, .btn-variant-link) {
-  border-radius: 9999px;
+  border-radius: 2px;
+  box-shadow: none;
 }
 
 :root:is(.theme-light, .theme-dark) .btn-variant-default {
   border: 0;
   background: var(--sun);
   color: var(--on-sun);
-  box-shadow: 0 6px 16px -6px rgb(59 91 169 / 0.45);
 }
 
-:root:is(.theme-light, .theme-dark) .btn-variant-default:hover {
-  background: var(--sun);
-  filter: saturate(1.15) brightness(1.03);
-  box-shadow: 0 10px 22px -8px rgb(59 91 169 / 0.5);
+@media (hover: hover) {
+  :root:is(.theme-light, .theme-dark) .btn-variant-default:hover {
+    background: color-mix(in srgb, var(--sun) 86%, black);
+  }
 }
 
 :root:is(.theme-light, .theme-dark) .btn-variant-secondary {
@@ -156,25 +185,29 @@
   color: var(--on-teal);
 }
 
-:root:is(.theme-light, .theme-dark) .btn-variant-secondary:hover {
-  background: color-mix(in srgb, var(--teal) 85%, black);
+@media (hover: hover) {
+  :root:is(.theme-light, .theme-dark) .btn-variant-secondary:hover {
+    background: color-mix(in srgb, var(--teal) 85%, black);
+  }
 }
 
 :root:is(.theme-light, .theme-dark) .btn-variant-outline {
   background: var(--card);
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--rule);
 }
 
-:root:is(.theme-light, .theme-dark) .btn-variant-outline:hover {
-  border-color: var(--sun-orange);
+@media (hover: hover) {
+  :root:is(.theme-light, .theme-dark) .btn-variant-outline:hover {
+    border-color: var(--sun-orange);
+  }
 }
 
 /* The token page: the big balance in the display face, Send in sun and Receive in teal (they are
    the first two buttons in the balance card's action row, outline buttons upstream). */
 :root:is(.theme-light, .theme-dark) .bg-card .font-mono.sm\:text-4xl {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 :root:is(.theme-light, .theme-dark)
@@ -191,7 +224,6 @@
   > .btn-variant-outline:nth-child(1) {
   background: var(--sun);
   color: var(--on-sun);
-  box-shadow: 0 6px 16px -6px rgb(59 91 169 / 0.45);
 }
 
 :root:is(.theme-light, .theme-dark)
@@ -206,48 +238,28 @@
   color: var(--muted-foreground);
 }
 
-/* The backdrop stays a corner mark, clear of forms and lists: a quarter of the window high on a
-   desktop, smaller on a phone. theme-o-rama sets the size inline on <body>, hence !important. */
-:root:is(.theme-light, .theme-dark) body.has-background-image {
-  background-size: auto 26vh !important;
-}
+/* No page backdrop: the mark appears once per screen, in the home card (the themes have no
+   backgroundImage since the Beidwerk restyle). */
 
-@media (max-width: 767px) {
-  :root:is(.theme-light, .theme-dark) body.has-background-image {
-    background-size: auto 18vh !important;
-  }
-}
-
-/* theme-o-rama paints the backdrop into dialogs as well; the logo stays out of forms (design
-   guide, "never behind a form"), so dialogs are plain surfaces in the card colour (Sage's dialog sets a half-transparent colour inline over the image, hence !important).
-   `.bg-card` keeps the phone's navigation sheet, also a dialog, out of it. */
-:root:is(.theme-light, .theme-dark)
-  :is(
-    [role='dialog'],
-    [role='alertdialog']
-  ).bg-card[style*='background-image'] {
-  background-image: none !important;
-  background-color: var(--card) !important;
-  background-blend-mode: normal !important;
-}
-
-/* Issue Token under the home card is a rare action: an outline pill, so Send stays the one loud
-   thing on the screen. */
+/* Issue Token under the home card is a rare action: an outline button, so Send stays the one
+   loud thing on the screen. */
 :root:is(.theme-light, .theme-dark)
   [data-testid='wallet-total']
   ~ .btn-variant-default.mb-4 {
-  border: 1.5px solid var(--border);
+  /* Top-aligned, so it shares a line with Get test XCH (TestnetFaucet.tsx) on testnet. */
+  vertical-align: top;
+  border: 1px solid var(--rule);
   background: var(--card);
   color: var(--foreground);
   box-shadow: none;
 }
 
-/* Settings: each section's icon is a small coin, the group names small mono capitals. */
+/* Settings: each section's icon on a small square of blue wash, the group names mono capitals. */
 :root:is(.theme-light, .theme-dark)
   nav.flex-col.gap-6
   a
   > .rounded-md.bg-muted {
-  border-radius: 9999px;
+  border-radius: 2px;
   background: rgb(59 91 169 / 0.12);
   color: var(--primary);
 }
@@ -262,8 +274,40 @@
   nav.flex-col.gap-6
   > div
   > .rounded-md.border {
-  border-radius: 20px;
-  box-shadow: var(--shadow-card, none);
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+/* Appearance: each theme tile carries its own theme's variables (applyThemeIsolated) but no
+   fill, so with a transparent theme background the Dark tile's light text sat on paper. */
+/* applyThemeIsolated swaps the tile's classes for theme-<name>, so the tile is found by the
+   theme variables it carries inline. It also writes background-color: transparent and, for a
+   theme without a backdrop, background-image: url("undefined") inline, hence !important. Only
+   those tiles: a theme with a backdrop (Glass, XCH) keeps its preview picture. */
+:root:is(.theme-light, .theme-dark)
+  :not(html)[style*='--card-foreground:'][style*='url("undefined")'] {
+  background-color: var(--card) !important;
+  background-image: none !important;
+}
+
+/* Sage's CopyBox (an address with its copy button): the input is 44px (below), so the button
+   matches it, square, with the hairline between them that Sage's border-l-0 drops. */
+:root:is(.theme-light, .theme-dark)
+  div.flex
+  > input.\!rounded-r-none
+  + button.\!rounded-l-none {
+  height: auto;
+  min-height: 44px;
+  width: 44px;
+  align-self: stretch;
+  flex-shrink: 0;
+  margin-left: 0;
+  border-left-width: 1px !important;
+  border-color: var(--input);
+}
+
+:root:is(.theme-light, .theme-dark) div.flex > input.\!rounded-r-none {
+  border-right-width: 0 !important;
 }
 
 /* Focus: a 2px teal ring, offset from the control. */
@@ -311,7 +355,7 @@
   }
 }
 
-/* Klimper's own settings: a small sun coin behind each icon. */
+/* Klimper's own settings: a small blue square behind each icon. */
 .klimper-setting-icon {
   display: inline-flex;
   width: 2.25rem;
@@ -319,76 +363,93 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  border-radius: 9999px;
+  border-radius: 2px;
   color: var(--on-sun, var(--primary-foreground));
   background: var(--sun, var(--primary));
 }
 
-/* The wallet's home card on top of the token list: the blue coin, one big figure and the three
-   actions. A flat coin rim in the corner, no gradient (design guide). */
+/* The wallet's home card on top of the token list, on the Beidwerk stage (canon v2: headers
+   live on the stage): night with a green cast, a gold hairline, and the three coins as a faint
+   backdrop bleeding off the corner (a vector, sharp at any size; phones only, see below).
+   The amount is the record: IBM Plex Mono. Square corners, no shadow. */
 .klimper-total {
   position: relative;
   overflow: hidden;
   isolation: isolate;
   margin-bottom: 1rem;
-  border-radius: 24px;
-  padding: 1.25rem 1.5rem 1.25rem;
-  color: var(--on-sun, var(--primary-foreground));
-  background: var(--sun, var(--primary));
-  box-shadow: 0 18px 40px -22px rgb(59 91 169 / 0.5);
+  border-radius: 3px;
+  /* 24px all round, the same inset as the token cards below it. */
+  padding: 1.5rem;
+  color: var(--stage-ink, #efeae1);
+  background: var(--stage, #0e130c);
+  border: 1px solid var(--stage-gold, #c69c66);
 }
 
-.klimper-total::before,
 .klimper-total::after {
-  /* Two coin rims rising from the corner, as in the logo. */
   content: '';
   position: absolute;
   z-index: -1;
-  border-radius: 9999px;
+  top: -2.5rem;
+  right: -3rem;
+  width: 13rem;
+  height: 12rem;
+  background: url('./klimper/mark-stage.svg') center / contain no-repeat;
+  opacity: 0.14;
+}
+
+:root.theme-light .klimper-total::after {
+  background-image: url('./klimper/mark-light.svg');
+  opacity: 0.1;
   pointer-events: none;
 }
 
-.klimper-total::before {
-  right: -3.5rem;
-  top: -4.5rem;
-  width: 12rem;
-  height: 12rem;
-  border: 1.75rem solid rgb(255 255 255 / 0.08);
+/* From the md breakpoint the sidebar carries the mark, so the card drops its own: one mark per
+   screen (canon). */
+@media (min-width: 768px) {
+  .klimper-total::after {
+    content: none;
+  }
 }
 
-.klimper-total::after {
-  right: 1.5rem;
-  top: 1.25rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  background: var(--coin-yellow, #e9b23a);
-  box-shadow: 0 0 0 0.375rem rgb(233 178 58 / 0.25);
+.klimper-total > :first-child {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Muted on the flat stage: 7.5:1. Never gold: gold is matter, not text (canon). */
+  color: var(--stage-muted, #a9a397);
+  opacity: 1;
 }
 
 .klimper-total-unit {
-  font-size: 0.55em;
-  font-weight: 700;
-  letter-spacing: 0;
-  opacity: 0.85;
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--stage-muted, #a9a397);
 }
 
 .klimper-total-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1.125rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(198 156 102 / 0.35);
 }
 
 .klimper-action {
   display: inline-flex;
   min-height: 44px;
-  flex: 1 1 0;
-  min-width: 0;
+  /* Grow to share the row, never shrink below the label: a long word (Empfangen, Recibir)
+     moves the next button to a second row instead of being cut off. */
+  flex: 1 1 auto;
+  min-width: max-content;
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
   padding: 0 0.875rem;
-  border-radius: 9999px;
+  border-radius: 2px;
   white-space: nowrap;
   font-weight: 700;
   font-size: 0.9375rem;
@@ -413,8 +474,8 @@
 }
 
 .klimper-action-send {
-  background: #ffffff;
-  color: var(--coin-blue, #3b5ba9);
+  background: var(--coin-blue, #3b5ba9);
+  color: #ffffff;
 }
 
 .klimper-action-receive {
@@ -423,25 +484,32 @@
 }
 
 .klimper-action-scan {
-  background: rgb(255 255 255 / 0.14);
-  color: #ffffff;
-  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.35);
+  background: transparent;
+  color: var(--stage-ink, #efeae1);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--stage-ink, #efeae1) 45%, transparent);
 }
 
-.klimper-action-send:hover {
-  background: #eef2fb;
+@media (hover: hover) {
+  .klimper-action-send:hover {
+    background: color-mix(in srgb, var(--coin-blue, #3b5ba9) 86%, white);
+  }
 }
 
-.klimper-action-receive:hover {
-  background: color-mix(in srgb, var(--coin-yellow, #e9b23a) 88%, black);
+@media (hover: hover) {
+  .klimper-action-receive:hover {
+    background: color-mix(in srgb, var(--coin-yellow, #e9b23a) 88%, black);
+  }
 }
 
-.klimper-action-scan:hover {
-  background: rgb(255 255 255 / 0.22);
+@media (hover: hover) {
+  .klimper-action-scan:hover {
+    background: color-mix(in srgb, var(--stage-ink, #efeae1) 8%, transparent);
+  }
 }
 
 .klimper-total :focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--stage-ink, #efeae1);
 }
 
 @media (min-width: 768px) {
@@ -450,13 +518,23 @@
   }
 }
 
+/* On a phone Scan is a tab (KlimperTabBar), so the card keeps the two money actions, each half
+   the row. From md the tab bar is gone and Scan comes back here. */
+@media (max-width: 767px) {
+  .klimper-action-scan {
+    display: none;
+  }
+}
+
 .klimper-total-amount {
-  margin-top: 0.25rem;
-  font-family: var(--font-heading);
-  font-size: 2.5rem;
-  font-weight: 800;
+  margin-top: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 2.375rem;
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  /* A monospace space is a full digit wide; the unit sits closer to its number. */
+  word-spacing: -0.3em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -466,13 +544,7 @@
 
 /* The coin pouch on a token page (TASK-124): a soft, deep pocket the coins lie in. */
 .klimper-pouch {
-  background:
-    radial-gradient(
-      120% 90% at 50% 0%,
-      rgb(255 255 255 / 0.08),
-      transparent 70%
-    ),
-    var(--muted);
+  background: var(--muted);
   box-shadow:
     inset 0 2px 10px rgb(0 0 0 / 0.18),
     inset 0 -1px 0 rgb(255 255 255 / 0.06);
@@ -505,5 +577,402 @@
   padding: 0.625rem 0.75rem;
   font-size: 0.8125rem;
   line-height: 1.35;
-  border-radius: 14px;
+  border-radius: 2px;
+}
+
+/* The welcome screen (KlimperWelcome.tsx): the whole screen is the stage, the words at the
+   bottom where a thumb reaches the two actions. */
+.klimper-welcome {
+  /* Night on both themes: the first screen is the brand's, and its mark is the one for dark
+     grounds. */
+  --stage: #0e130c;
+  --stage-ink: #efeae1;
+  --stage-muted: #a9a397;
+  position: fixed;
+  inset: 0;
+  /* Above the app chrome (title bar, headers), below toasts and the approval overlay (61). */
+  z-index: 55;
+  /* Login's list uses space-y-4, which would push the layer down by 16px. */
+  margin: 0 !important;
+  display: flex;
+  align-items: flex-end;
+  color: var(--stage-ink, #efeae1);
+  background: var(--stage, #0e130c);
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem
+    max(2rem, env(safe-area-inset-bottom));
+}
+
+.klimper-welcome-body {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.klimper-welcome-mark {
+  width: 3.25rem;
+  height: auto;
+  margin-bottom: 1.25rem;
+}
+
+.klimper-welcome-name {
+  font-family: var(--font-heading, 'Archivo', sans-serif);
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.klimper-welcome-tagline {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stage-muted, #a9a397);
+}
+
+.klimper-welcome-text {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgb(198 156 102 / 0.35);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--stage-ink, #efeae1);
+}
+
+.klimper-welcome-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+/* The receipt (Beidwerk canon v2, "the stage and the receipt"): the moment someone confirms,
+   signs or pays is calm paper in both themes, ink, mono numbers, a gold rule along the top and
+   one red ring as the stamp, the screen's one red. It covers Sage's ConfirmationDialog (every
+   spend: send, offers, options, NFTs; found by its md:h-[80vh] content, the only dialog with
+   it) and Klimper's Xchonnect approval (.xc-approval). The paper is set as local variables, so
+   everything inside (Sage's tabs, alerts, tables) renders on paper without its own rules. */
+:root:is(.theme-light, .theme-dark)
+  :is([role='dialog'].md\:h-\[80vh\], .xc-approval) {
+  --background: #f4f0e8;
+  --foreground: #1c1b19;
+  --card: #fbf8f2;
+  --card-foreground: #1c1b19;
+  --popover: #fbf8f2;
+  --popover-foreground: #1c1b19;
+  --muted: #ece6da;
+  --muted-foreground: #5e5a52;
+  --accent: #e7ecf7;
+  --accent-foreground: #1c1b19;
+  --border: #ddd6c8;
+  --input: #8c867a;
+  --rule: #8c867a;
+  --primary: #3b5ba9;
+  --primary-foreground: #ffffff;
+  --ring: #3b5ba9;
+  --destructive: #b42318;
+  color: #1c1b19;
+  background-color: #fbf8f2 !important;
+  background-image: none !important;
+  border-top: 3px solid #8c6b3a !important;
+}
+
+:root:is(.theme-light, .theme-dark)
+  :is([role='dialog'].md\:h-\[80vh\], .xc-approval)::after {
+  /* The stamp: ECHT's ring in rotlicht, left of the dialog's close button. */
+  content: '';
+  position: absolute;
+  top: 1.125rem;
+  right: 3.25rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2.5px solid #c93a20;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+/* The dialog is position: fixed, which anchors the stamp already; the approval panel needs it. */
+@media (max-width: 639px) {
+  :root:is(.theme-light, .theme-dark) [role='dialog'].md\:h-\[80vh\]::after {
+    /* On a phone the dialog fills the screen and its header starts 3rem down (mt-12), clear of
+       the status bar; the stamp sits beside the title, not under the status bar. */
+    top: 4.25rem;
+    right: 1.25rem;
+  }
+}
+
+:root:is(.theme-light, .theme-dark) .xc-approval {
+  position: relative;
+}
+
+:root:is(.theme-light, .theme-dark) .xc-approval::after {
+  right: 1.125rem;
+}
+
+:root:is(.theme-light, .theme-dark) [role='dialog'].md\:h-\[80vh\] h2 {
+  letter-spacing: -0.02em;
+}
+
+/* Borders, never drop shadows: Tailwind's default shadow sizes are not mapped to the theme
+   (only sm and card are), so they are emptied here. Only the shadow part: a focus ring shares
+   the box-shadow property and keeps working. */
+:root:is(.theme-light, .theme-dark)
+  :is(.shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl) {
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+}
+
+/* Hierarchy: a settings section's title is a label, in small mono capitals like the Settings
+   groups (Sage's SettingsSection: the first block of a bordered section). Card titles in
+   Archivo 700, tight. */
+:root:is(.theme-light, .theme-dark)
+  section.divide-y.bg-card
+  > div.p-3:first-child
+  > h3:not(.text-destructive) {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+:root:is(.theme-light, .theme-dark) h3.font-heading.tracking-tight {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* The token page's balance card stands on the stage like the home card (without the mark: one
+   home card carries it). Found by Sage's big mono balance.
+   Its inputs and buttons read the stage through local variables. */
+:root.theme-light .bg-card:has(.font-mono.sm\:text-4xl) {
+  border-color: var(--stage-gold, #c69c66);
+}
+
+:root.theme-dark .bg-card:has(.font-mono.sm\:text-4xl) {
+  --foreground: #efeae1;
+  --card-foreground: #efeae1;
+  --muted-foreground: #a9a397;
+  --border: rgb(198 156 102 / 0.35);
+  --input: rgb(239 234 225 / 0.35);
+  --card: #161c15;
+  --background: #161c15;
+  --input-background: #161c15;
+  --accent: #1d241c;
+  --accent-foreground: #efeae1;
+  color: #efeae1;
+  background: var(--stage, #0e130c);
+  border-color: var(--stage-gold, #c69c66);
+}
+
+/* Motion (canon v2: things meet and move, then settle). The home card's figure settles when
+   the balance changes: it drops in, touches and comes to rest. Once, never looping; the
+   reduced-motion rule above turns it off. */
+@keyframes klimper-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(0.0625rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .klimper-total-amount {
+    animation: klimper-settle 360ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+/* The phone's tab bar (KlimperTabBar.tsx): paper with a hairline on top, four equal tabs; the
+   current one carries a blue bar along its top edge and a blue icon. Square, no shadow. */
+.klimper-tabbar {
+  display: flex;
+  flex-shrink: 0;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+/* Phones only: this file loads after Tailwind's utilities, so the display above would beat the
+   component's md:hidden. From md the sidebar carries the same links. */
+@media (min-width: 768px) {
+  .klimper-tabbar {
+    display: none;
+  }
+}
+
+.klimper-tab {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 56px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.klimper-tab svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  stroke-width: 1.75;
+}
+
+.klimper-tab span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.klimper-tab[aria-current='page'] {
+  color: var(--foreground);
+}
+
+.klimper-tab[aria-current='page'] svg {
+  color: var(--coin-blue, var(--primary));
+}
+
+.klimper-tab[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 22%;
+  right: 22%;
+  height: 2px;
+  background: var(--coin-blue, var(--primary));
+}
+
+.klimper-tab:active {
+  background: var(--accent);
+}
+
+/* The wallet switcher's logo in the sidebar and the phone menu: Sage shows the opaque app icon;
+   on the Klimper themes the transparent mark for the sidebar's ground replaces it. Done here rather than in WalletSwitcher.tsx, so Sage's light-sidebar
+   themes keep their own icon and the shared file stays unchanged. */
+:root:is(.theme-light, .theme-dark)
+  :not(html)[style*='--sidebar-background']
+  img.h-6.w-6 {
+  content: url('./klimper/mark-stage.svg');
+  object-fit: contain;
+}
+
+:root.theme-light :not(html)[style*='--sidebar-background'] img.h-6.w-6 {
+  content: url('./klimper/mark-light.svg');
+}
+
+/* The phone menu (Sage's MobileNavSheet) pads its sheet by the safe areas, and the sheet's own
+   background showed there as bands above and below the sidebar's colour (2026-11-29). The
+   sheet takes the sidebar's colour, so the menu is one surface to the screen's edges. */
+:root:is(.theme-light, .theme-dark)
+  [role='dialog']:has(> [style*='--sidebar-background']) {
+  background: var(--sidebar-background);
+}
+
+/* Sage's page header (components/Header.tsx) on a phone. Styled from here so Header.tsx stays
+   Sage's own and upstream merges stay clean.
+   1. Back: Sage shows it from md only, so a detail page (a token, an offer, a settings section)
+      had no way back but the menu. On a phone it is a 44px chevron left of the title; the word
+      stays for screen readers. Root pages wrap it in `.invisible` and keep it hidden.
+   2. Actions (Receive's "Sign Message"): icon only, so they never push past the screen edge,
+      and the title shortens before anything spills. */
+@media (max-width: 767px) {
+  header[role='banner'] > div > div:not(.invisible) > button.hidden {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    margin-left: -0.75rem;
+    justify-content: center;
+    font-size: 0;
+  }
+
+  header[role='banner'] > div > div:not(.invisible) > button.hidden svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+  }
+
+  header[role='banner'] > div,
+  header[role='banner'] > div > div,
+  header[role='banner'] > div > div > div:first-child {
+    min-width: 0;
+  }
+
+  header[role='banner'] .flex.items-center.gap-2 button:has(svg) {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+
+  /* Settings sections carry their own phone-only "< Settings" link (pages/Settings.tsx) for
+     the missing header back; with the chevron above it would be the second way back. */
+  header[role='banner']
+    ~ *
+    .flex.flex-col.gap-4
+    > button.md\:hidden.self-start:first-child {
+    display: none;
+  }
+
+  header[role='banner'] .flex.items-center.gap-2 button:has(svg) svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+  }
+}
+
+/* Keyboard shortcuts mean nothing on a touch screen: Offers' "paste an offer with Ctrl+V"
+   (pages/Offers.tsx, the app's only <kbd>) goes away where there is no keyboard to press. */
+@media (pointer: coarse) {
+  :is(p, span):has(> kbd) {
+    display: none;
+  }
+}
+
+/* A long press on a phone selected the interface's text (a balance, a button's label, a card)
+   and opened iOS's Copy / Look Up menu, as on a web page (2026-11-29). The app's words are
+   not selectable there, as in native apps; what someone types stays selectable, and addresses,
+   offers and codes have their copy buttons. */
+@media (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :is(input, textarea, [contenteditable='true']) {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
+  }
+}
+
+/* A staging build (TASK-170, serverEnv.ts): a label above everything, clear of the notch and
+   never in the way of a tap. */
+.klimper-staging-label {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  padding: 1px 8px;
+  border-radius: 2px;
+  background: #e5484d;
+  color: #ffffff;
+  font: 700 10px/16px var(--font-mono, monospace);
+  letter-spacing: 0.12em;
+  pointer-events: none;
 }

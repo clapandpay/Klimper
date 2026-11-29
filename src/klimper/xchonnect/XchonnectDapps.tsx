@@ -43,6 +43,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Hint } from '../Hint';
 import { allowsOptions } from './optionMethods';
+import { XchonnectConnectSection } from './XchonnectConnectSection';
 import { identityOfSession, XchonnectDomain } from './XchonnectDomain';
 import { SessionSummary, xchonnect } from './xchonnect';
 import { XCHONNECT_ROUTES } from './xchonnectLinkHandoff';
@@ -420,6 +421,8 @@ export default function XchonnectDapps() {
             </p>
           </div>
         )}
+        {fresh === undefined && <XchonnectConnectSection />}
+
         {fresh !== undefined && (
           <Card className='xc-fresh' data-testid='connected-banner'>
             <CardHeader>
@@ -469,6 +472,17 @@ export default function XchonnectDapps() {
           </Card>
         )}
 
+        {/* Until the plugin answers (it resumes every stored connection first, which can
+            take a while on a phone) the page says so; the section below connects already. */}
+        {loading && sessions.length === 0 && (
+          <p
+            className='text-sm text-muted-foreground'
+            data-testid='loading-state'
+          >
+            <Trans>Loading...</Trans>
+          </p>
+        )}
+
         {!loading && sessions.length === 0 && (
           <Card data-testid='empty-state'>
             <CardHeader>
@@ -483,11 +497,6 @@ export default function XchonnectDapps() {
                 </Trans>
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <Button onClick={() => navigate(XCHONNECT_ROUTES.connect)}>
-                <Trans>Connect a website</Trans>
-              </Button>
-            </CardContent>
           </Card>
         )}
 

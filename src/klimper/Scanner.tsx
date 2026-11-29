@@ -40,10 +40,12 @@ import {
   QrCamera,
   QrCameraOff,
 } from './QrCamera';
+import { SCANNER_ROUTE } from './scannerRoute';
 import { classifyScan } from './scanTarget';
 import { offerXchonnectLink } from './xchonnect/xchonnectLinkHandoff';
 
-export const SCANNER_ROUTE = '/scanner';
+export { SCANNER_ROUTE };
+
 /** Where Send for the native coin lives; the scanned address is handed to it there. */
 const SEND_XCH_ROUTE = '/wallet/send/xch';
 

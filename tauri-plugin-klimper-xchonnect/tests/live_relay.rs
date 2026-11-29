@@ -502,7 +502,7 @@ fn start_loop_push(
     });
     let approvals = Arc::new(ApprovalBridge::new(emit.clone()));
     let message_loop = SessionLoop {
-        state: Arc::new(tokio::sync::Mutex::new(sage::Sage::new(dir.path(), true))),
+        state: Arc::new(tokio::sync::RwLock::new(sage::Sage::new(dir.path(), true))),
         store: store.clone(),
         approvals: approvals.clone(),
         emit,
