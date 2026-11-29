@@ -422,8 +422,10 @@
 .klimper-action {
   display: inline-flex;
   min-height: 44px;
-  flex: 1 1 0;
-  min-width: 0;
+  /* Grow to share the row, never shrink below the label: a long word (Empfangen, Recibir)
+     moves the next button to a second row instead of being cut off. */
+  flex: 1 1 auto;
+  min-width: max-content;
   align-items: center;
   justify-content: center;
   gap: 0.375rem;
@@ -487,6 +489,14 @@
 @media (min-width: 768px) {
   .klimper-action {
     flex: 0 0 auto;
+  }
+}
+
+/* On a phone Scan is a tab (KlimperTabBar), so the card keeps the two money actions, each half
+   the row. From md the tab bar is gone and Scan comes back here. */
+@media (max-width: 767px) {
+  .klimper-action-scan {
+    display: none;
   }
 }
 
@@ -823,4 +833,65 @@
   img.h-6.w-6 {
   content: url('./klimper/mark-stage.svg');
   object-fit: contain;
+}
+
+/* Sage's page header (components/Header.tsx) on a phone. Styled from here so Header.tsx stays
+   Sage's own and upstream merges stay clean.
+   1. Back: Sage shows it from md only, so a detail page (a token, an offer, a settings section)
+      had no way back but the menu. On a phone it is a 44px chevron left of the title; the word
+      stays for screen readers. Root pages wrap it in `.invisible` and keep it hidden.
+   2. Actions (Receive's "Sign Message"): icon only, so they never push past the screen edge,
+      and the title shortens before anything spills. */
+@media (max-width: 767px) {
+  header[role='banner'] > div > div:not(.invisible) > button.hidden {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    margin-left: -0.75rem;
+    justify-content: center;
+    font-size: 0;
+  }
+
+  header[role='banner'] > div > div:not(.invisible) > button.hidden svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+  }
+
+  header[role='banner'] > div,
+  header[role='banner'] > div > div,
+  header[role='banner'] > div > div > div:first-child {
+    min-width: 0;
+  }
+
+  header[role='banner'] .flex.items-center.gap-2 button:has(svg) {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+
+  /* Settings sections carry their own phone-only "< Settings" link (pages/Settings.tsx) for
+     the missing header back; with the chevron above it would be the second way back. */
+  header[role='banner']
+    ~ *
+    .flex.flex-col.gap-4
+    > button.md\:hidden.self-start:first-child {
+    display: none;
+  }
+
+  header[role='banner'] .flex.items-center.gap-2 button:has(svg) svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+  }
+}
+
+/* Keyboard shortcuts mean nothing on a touch screen: Offers' "paste an offer with Ctrl+V"
+   (pages/Offers.tsx, the app's only <kbd>) goes away where there is no keyboard to press. */
+@media (pointer: coarse) {
+  :is(p, span):has(> kbd) {
+    display: none;
+  }
 }

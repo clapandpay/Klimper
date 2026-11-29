@@ -354,6 +354,16 @@ which is deleted.
 A trial merge of Sage `40b8c488` on 2026-11-23 added no conflicts for this look (`git merge-tree`,
 with and without it: the same files).
 
+`src/klimper.css` also styles some Sage markup on phones without changing Sage's files
+(2026-11-29). A merge does not conflict on these, so after each Sage merge check them by eye at
+390px width (sandbox): if Sage changed the markup, the rule silently stops applying.
+
+| Sage file                   | Markup the rule relies on                                                                                                            | What Klimper does on a phone                                   |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| `src/components/Header.tsx` | `header[role='banner']`, the back `button.hidden` inside a `div` (`.invisible` on root pages), actions in `.flex.items-center.gap-2` | shows the back chevron left of the title; actions become icons |
+| `src/pages/Settings.tsx`    | the section's `button.md:hidden.self-start` "< Settings" link, first child                                                           | hidden, since the header's chevron is the way back             |
+| `src/pages/Offers.tsx`      | the paste hint, the app's only `<kbd>`                                                                                               | hidden on touch screens (`pointer: coarse`)                    |
+
 ### Xchonnect dApp connections
 
 Klimper answers CHIP-0002 requests from outside websites over Xchonnect (decision-008,

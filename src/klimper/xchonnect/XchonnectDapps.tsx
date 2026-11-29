@@ -393,7 +393,8 @@ export default function XchonnectDapps() {
 
   return (
     <Layout>
-      <Header title={t`Connected websites`}>
+      {/* alwaysShowChildren: on a phone the header shows the button as a + (klimper.css). */}
+      <Header title={t`Connected websites`} alwaysShowChildren>
         <Button size='sm' onClick={() => navigate(XCHONNECT_ROUTES.connect)}>
           <Plus className='h-4 w-4 mr-2' aria-hidden='true' />
           <Trans>Connect a website</Trans>
@@ -466,6 +467,26 @@ export default function XchonnectDapps() {
                 {problem ?? error}
               </CardDescription>
             </CardHeader>
+          </Card>
+        )}
+
+        {/* Until the plugin answers (it resumes every stored connection first, which can
+            take a while on a phone) the page says so, and connecting works already. */}
+        {loading && sessions.length === 0 && (
+          <Card data-testid='loading-state'>
+            <CardHeader>
+              <CardTitle className='text-base'>
+                <Trans>Looking for your connected websites…</Trans>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <Button
+                variant='outline'
+                onClick={() => navigate(XCHONNECT_ROUTES.connect)}
+              >
+                <Trans>Connect a website</Trans>
+              </Button>
+            </CardContent>
           </Card>
         )}
 

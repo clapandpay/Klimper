@@ -125,6 +125,21 @@ it('explains how to connect when nothing is connected', async () => {
   );
 });
 
+it('says it is still looking while the plugin has not answered, and can connect already', async () => {
+  listSessions.mockReturnValue(new Promise(() => undefined));
+  renderScreen(<XchonnectDapps />);
+
+  await waitFor(() =>
+    expect(screen.getByTestId('loading-state')).toBeDefined(),
+  );
+  expect(screen.queryByTestId('empty-state')).toBeNull();
+  expect(
+    within(screen.getByTestId('loading-state')).getByRole('button', {
+      name: 'Connect a website',
+    }),
+  ).toBeDefined();
+});
+
 it('lists a session as one row, with what it may call behind the info dot', async () => {
   listSessions.mockResolvedValue([session]);
   renderScreen(<XchonnectDapps />);
