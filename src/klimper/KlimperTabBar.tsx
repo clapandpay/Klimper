@@ -6,7 +6,13 @@
 // behind the header's button. Phones only (hidden from the md breakpoint, where the sidebar
 // shows the same links). One element at the end of Sage's FullLayout (docs/UPSTREAM.md).
 // The labels are Sage's own navigation strings, so they are already translated.
+//
+// The bar runs down to the screen's edge: Sage's FullLayout pads the page by the bottom safe
+// area (the home indicator's strip), and that strip showed the page's background under the
+// bar, which looked like a floating bar with a gap below (2026-11-29). The bar takes the
+// same inset back with a negative margin and pads its tabs above it.
 
+import { useInsets } from '@/contexts/SafeAreaContext';
 import { scanEnabled } from '@/lib/features';
 import { t } from '@lingui/core/macro';
 import { Trans } from '@lingui/react/macro';
@@ -21,8 +27,14 @@ interface Tab {
   readonly label: ReactNode;
 }
 
+/** The bottom inset as Sage's FullLayout pads it: the plugin's value, else the CSS one. */
+export function bottomInset(bottom: number): string {
+  return bottom ? `${bottom}px` : 'env(safe-area-inset-bottom)';
+}
+
 export function KlimperTabBar() {
   const { pathname } = useLocation();
+  const inset = bottomInset(useInsets().bottom);
 
   const tabs: Tab[] = [
     {
@@ -56,6 +68,7 @@ export function KlimperTabBar() {
       className='klimper-tabbar md:hidden'
       data-testid='klimper-tabbar'
       aria-label={t`Main navigation`}
+      style={{ paddingBottom: inset, marginBottom: `calc(-1 * ${inset})` }}
     >
       {tabs.map((tab) => {
         const active =

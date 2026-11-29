@@ -14,7 +14,7 @@ vi.mock('@/lib/features', () => ({
 }));
 
 const { renderScreen } = await import('./testHarness');
-const { KlimperTabBar } = await import('./KlimperTabBar');
+const { KlimperTabBar, bottomInset } = await import('./KlimperTabBar');
 
 afterEach(() => {
   cleanup();
@@ -60,4 +60,11 @@ it('leaves Scan out when scanning is off', () => {
   expect(
     screen.getByRole('link', { name: 'Settings' }).getAttribute('aria-current'),
   ).toBe('page');
+});
+
+// jsdom drops env() from styles, so the value is checked where it is made; on the phone the
+// bar's padding and negative margin both use it (checked on the iPhone 16e, 2026-11-29).
+it('takes the bottom inset as the layout pads it', () => {
+  expect(bottomInset(0)).toBe('env(safe-area-inset-bottom)');
+  expect(bottomInset(34)).toBe('34px');
 });
