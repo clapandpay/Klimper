@@ -439,6 +439,17 @@ and from build 29932679 on every Xchonnect, partial-offer and auction command pa
 | `src-tauri/src/lib.rs`                                                                                                                       | 1 `mod` line | `mod klimper_state;` after `mod error;`                                                   |
 | `tauri-plugin-klimper-xchonnect/src/wallet.rs`, `tauri-plugin-klimper-partial-offers/src/lib.rs`, `tauri-plugin-klimper-auctions/src/lib.rs` | ours         | `AppState` matches Sage's; when a merge breaks the guard, change these to Sage's new type |
 
+### The network follows a switch (2026-11-29)
+
+`src/hooks/useNetwork.ts` read the network once, on mount. The price provider mounts before
+login, so it kept the default network, and after a switch to mainnet (a wallet's override or the
+default) prices stayed on the testnet path, at zero, until the app was closed.
+
+| File                            | Ours       | Note                                                                                                             |
+| ------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------- |
+| `src/hooks/useNetwork.ts`       | the effect | reads the network again when the wallet's fingerprint changes and on every sync `start`. On a conflict keep ours |
+| `src/hooks/useNetwork.test.tsx` | new        | the switch, the wallet change, other sync events ignored                                                         |
+
 ### Sage merge of 2026-11-17 (`c66c096c`)
 
 Sage changed several places Klimper builds on. What we did with each:
