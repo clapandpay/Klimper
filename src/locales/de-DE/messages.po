@@ -4831,7 +4831,7 @@ msgstr "Neue Adresse"
 
 #: src/pages/MakeOffer.tsx:129
 msgid "New Offer"
-msgstr "Neuer Offer"
+msgstr "Neues Offer"
 
 #: src/klimper/xchonnect/XchonnectOption.tsx:150
 #: src/klimper/xchonnect/XchonnectPromptView.tsx:1188
