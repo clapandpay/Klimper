@@ -124,8 +124,10 @@
   transition: border-color 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
-:root:is(.theme-light, .theme-dark) a > .bg-card.shadow-card:hover {
-  border-color: var(--primary);
+@media (hover: hover) {
+  :root:is(.theme-light, .theme-dark) a > .bg-card.shadow-card:hover {
+    border-color: var(--primary);
+  }
 }
 
 /* Coins: an asset without its own icon is a sun coin; one with an icon gets a brass rim. */
@@ -172,8 +174,10 @@
   color: var(--on-sun);
 }
 
-:root:is(.theme-light, .theme-dark) .btn-variant-default:hover {
-  background: color-mix(in srgb, var(--sun) 86%, black);
+@media (hover: hover) {
+  :root:is(.theme-light, .theme-dark) .btn-variant-default:hover {
+    background: color-mix(in srgb, var(--sun) 86%, black);
+  }
 }
 
 :root:is(.theme-light, .theme-dark) .btn-variant-secondary {
@@ -181,8 +185,10 @@
   color: var(--on-teal);
 }
 
-:root:is(.theme-light, .theme-dark) .btn-variant-secondary:hover {
-  background: color-mix(in srgb, var(--teal) 85%, black);
+@media (hover: hover) {
+  :root:is(.theme-light, .theme-dark) .btn-variant-secondary:hover {
+    background: color-mix(in srgb, var(--teal) 85%, black);
+  }
 }
 
 :root:is(.theme-light, .theme-dark) .btn-variant-outline {
@@ -190,8 +196,10 @@
   border: 1px solid var(--rule);
 }
 
-:root:is(.theme-light, .theme-dark) .btn-variant-outline:hover {
-  border-color: var(--sun-orange);
+@media (hover: hover) {
+  :root:is(.theme-light, .theme-dark) .btn-variant-outline:hover {
+    border-color: var(--sun-orange);
+  }
 }
 
 /* The token page: the big balance in the display face, Send in sun and Receive in teal (they are
@@ -482,16 +490,22 @@
     color-mix(in srgb, var(--stage-ink, #efeae1) 45%, transparent);
 }
 
-.klimper-action-send:hover {
-  background: color-mix(in srgb, var(--coin-blue, #3b5ba9) 86%, white);
+@media (hover: hover) {
+  .klimper-action-send:hover {
+    background: color-mix(in srgb, var(--coin-blue, #3b5ba9) 86%, white);
+  }
 }
 
-.klimper-action-receive:hover {
-  background: color-mix(in srgb, var(--coin-yellow, #e9b23a) 88%, black);
+@media (hover: hover) {
+  .klimper-action-receive:hover {
+    background: color-mix(in srgb, var(--coin-yellow, #e9b23a) 88%, black);
+  }
 }
 
-.klimper-action-scan:hover {
-  background: color-mix(in srgb, var(--stage-ink, #efeae1) 8%, transparent);
+@media (hover: hover) {
+  .klimper-action-scan:hover {
+    background: color-mix(in srgb, var(--stage-ink, #efeae1) 8%, transparent);
+  }
 }
 
 .klimper-total :focus-visible {
@@ -925,6 +939,24 @@
 @media (pointer: coarse) {
   :is(p, span):has(> kbd) {
     display: none;
+  }
+}
+
+/* A long press on a phone selected the interface's text (a balance, a button's label, a card)
+   and opened iOS's Copy / Look Up menu, as on a web page (2026-11-29). The app's words are
+   not selectable there, as in native apps; what someone types stays selectable, and addresses,
+   offers and codes have their copy buttons. */
+@media (pointer: coarse) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  :is(input, textarea, [contenteditable='true']) {
+    -webkit-user-select: text;
+    user-select: text;
+    -webkit-touch-callout: default;
   }
 }
 
