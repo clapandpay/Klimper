@@ -12,7 +12,7 @@ const state = (
   expiration: null,
   splitNftOffers: false,
   preSplit: false,
-  preSplitFee: '0',
+  preSplitFee: '',
   offered: {
     tokens: [{ asset_id: offered, amount: '5' }],
     nfts: [],
