@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Where Klimper's prices come from (clapandpay TASK-113, owner's decision of 2026-10-07).
 //
-// One module fetches prices; nothing else does. Mainnet asks nodexch.com for everything
-// (XCH in USD and every CAT's price; TASK-112 defines `GET /api/prices`), so phones do not
-// call third parties directly, and falls back to what Sage did before (CoinGecko for XCH,
-// dexie's tickers for CATs) while that endpoint is not answering. Testnet coins are worth
+// One module fetches prices; nothing else does. Mainnet asks nodexch's gateway first
+// (`GET https://api.nodexch.com/api/prices`, nodexch TASK-165, keyless by the owner's decision
+// of 2026-11-29: XCH in USD and every CAT nodexch has seen traded). nodexch only prices CATs it
+// saw trade, so dexie's tickers top up the CATs it lacks, and an ask it has none for; where
+// nodexch has a price it wins (owner, 2026-11-29). While nodexch is not answering, everything
+// comes from what Sage did before (CoinGecko for XCH, dexie's tickers for CATs). Testnet coins are worth
 // nothing: TXCH is 0 USD, and dexie-testnet's tickers give CAT prices in TXCH, so every
 // dollar value is 0 (the Klimper sound is silent there by its 0-dollar rule).
 //
@@ -35,7 +37,8 @@ export interface Prices {
   at: number;
 }
 
-export const NODEXCH_PRICES_URL = 'https://nodexch.com/api/prices';
+// The gateway's host: nodexch.com itself is the static site, where this path is a 404.
+export const NODEXCH_PRICES_URL = 'https://api.nodexch.com/api/prices';
 function coingeckoUrl(currencies: string[]): string {
   return `https://api.coingecko.com/api/v3/simple/price?ids=chia&vs_currencies=${currencies.join(',')}`;
 }
@@ -204,13 +207,15 @@ async function fromNodexch(
   try {
     const parsed = parseNodexch(await getJson(deps, NODEXCH_PRICES_URL));
     if (parsed !== null) {
-      const { xchIn, ...rest } = parsed;
+      const { xchIn, cats: own, ...rest } = parsed;
+      const cats = await toppedUp(deps, own);
       const xchFiat =
         xchIn[code] ??
         (await coingeckoXch(deps, code)) ??
         (last?.currency === code.toUpperCase() ? last.xchFiat : 0);
       return {
         ...rest,
+        cats,
         xchFiat,
         currency: code.toUpperCase(),
         source: 'nodexch',
@@ -225,6 +230,33 @@ async function fromNodexch(
     warnOnce('nodexch not answering, using CoinGecko and dexie', error);
   }
   return null;
+}
+
+/**
+ * nodexch's CAT prices, with dexie's for the CATs nodexch has no trade of and the asks it has
+ * none for. nodexch's own numbers are never replaced. Without dexie, nodexch's alone.
+ */
+async function toppedUp(
+  deps: PriceDeps,
+  own: Record<string, CatPrice>,
+): Promise<Record<string, CatPrice>> {
+  let dexie: Record<string, CatPrice>;
+  try {
+    dexie = parseDexie(
+      await getJson(deps, dexieApiUrl('v3/prices/tickers', false)),
+    );
+  } catch (error) {
+    warnOnce('dexie not answering, nodexch prices only', error);
+    return own;
+  }
+  const cats = { ...dexie };
+  for (const [assetId, price] of Object.entries(own)) {
+    cats[assetId] = {
+      lastPrice: price.lastPrice ?? dexie[assetId]?.lastPrice ?? null,
+      askPrice: price.askPrice ?? dexie[assetId]?.askPrice ?? null,
+    };
+  }
+  return cats;
 }
 
 async function fallback(deps: PriceDeps, code: string): Promise<Prices | null> {
