@@ -14,7 +14,8 @@ vi.mock('@/lib/features', () => ({
 }));
 
 const { renderScreen } = await import('./testHarness');
-const { KlimperTabBar, bottomInset } = await import('./KlimperTabBar');
+const { KlimperTabBar, bottomInset, tabPadding } =
+  await import('./KlimperTabBar');
 
 afterEach(() => {
   cleanup();
@@ -67,4 +68,6 @@ it('leaves Scan out when scanning is off', () => {
 it('takes the bottom inset as the layout pads it', () => {
   expect(bottomInset(0)).toBe('env(safe-area-inset-bottom)');
   expect(bottomInset(34)).toBe('34px');
+  // The tabs sit low, above the home indicator: 20px less than the inset, never under 8px.
+  expect(tabPadding('34px')).toBe('max(calc(34px - 20px), 8px)');
 });
