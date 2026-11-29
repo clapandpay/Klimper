@@ -895,3 +895,20 @@
     display: none;
   }
 }
+
+/* A staging build (TASK-170, serverEnv.ts): a label above everything, clear of the notch and
+   never in the way of a tap. */
+.klimper-staging-label {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  padding: 1px 8px;
+  border-radius: 2px;
+  background: #e5484d;
+  color: #ffffff;
+  font: 700 10px/16px var(--font-mono, monospace);
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}

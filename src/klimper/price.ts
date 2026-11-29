@@ -19,6 +19,7 @@
 // approval screens weigh in dollars whatever the display currency.
 
 import { dexieApiUrl } from '@/lib/urls';
+import { NODEXCH_API } from './serverEnv';
 
 /** A CAT's price in XCH, as Sage's `PriceContext` keeps it. */
 export interface CatPrice {
@@ -37,8 +38,9 @@ export interface Prices {
   at: number;
 }
 
-// The gateway's host: nodexch.com itself is the static site, where this path is a 404.
-export const NODEXCH_PRICES_URL = 'https://api.nodexch.com/api/prices';
+// The gateway's host (staging in a staging build, serverEnv.ts): nodexch.com itself is the
+// static site, where this path is a 404.
+export const NODEXCH_PRICES_URL = `${NODEXCH_API}/api/prices`;
 function coingeckoUrl(currencies: string[]): string {
   return `https://api.coingecko.com/api/v3/simple/price?ids=chia&vs_currencies=${currencies.join(',')}`;
 }
