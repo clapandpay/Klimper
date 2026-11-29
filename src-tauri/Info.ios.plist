@@ -4,11 +4,14 @@
      The scene manifest belongs to Sources/sage-tauri/KlimperScene.m in gen/apple. -->
 <plist version="1.0">
     <dict>
-        <!-- No ITSAppUsesNonExemptEncryption yet (TASK-090). Klimper implements standard
-             algorithms itself, but `true` makes App Store Connect refuse every upload until
-             export documentation is approved and its code is in ITSEncryptionExportComplianceCode;
-             `false` claims an exemption nobody has confirmed. Until TASK-090 decides, each build
-             answers the export question in App Store Connect. -->
+        <!-- Export compliance (TASK-090): the owner answers "no non-exempt encryption"
+             (2026-11-29), the answer every build so far gave in App Store Connect. With the key
+             here App Store Connect stops asking for each build. `true` would make it refuse every
+             upload until export documentation is approved and its code is in
+             ITSEncryptionExportComplianceCode. The written classification and any filing are
+             still open in TASK-090; change this value if they come out otherwise. -->
+        <key>ITSAppUsesNonExemptEncryption</key>
+        <false/>
         <!-- The name under the home-screen icon (decision-004: Klimper; App Review 2.3.8 wants it
              to match the store name). Without it iOS shows CFBundleName, the product name. -->
         <key>CFBundleDisplayName</key>
