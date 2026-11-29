@@ -343,7 +343,7 @@ which is deleted.
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `docs/design-guide.md`, `src/themes/klimper-light/`, `src/themes/klimper-dark/`                                  | new                      | ordinary theme-o-rama themes named `light` and `dark`: theme-o-rama keys themes by name, so they replace its built-ins                                     |
 | `src/lib/klimperTheme.ts`, `src/klimper.css`, `src/klimper/xchonnect/xchonnect.css`                              | new                      | default theme once per install; stage sidebar, square buttons, coins, home card, receipt, labels, tab bar, focus, 44px controls, motion                    |
-| `src/klimper/fonts/`, `src/klimper/mark-stage.svg`                                                               | new                      | Archivo and IBM Plex Mono (SIL OFL), the transparent mark                                                                                                  |
+| `src/klimper/fonts/`, `src/klimper/mark-*.svg`                                                                   | new                      | Archivo and IBM Plex Mono (SIL OFL), the transparent mark                                                                                                  |
 | `src/klimper/KlimperRoot.tsx`                                                                                    | new                      | `import '@/lib/klimperTheme'`, evaluated before the `ThemeProvider` reads the saved theme                                                                  |
 | `src/pages/Login.tsx`                                                                                            | `Welcome` body, 1 import | `Welcome` returns `<KlimperWelcome />` (the stage welcome screen); the unused `Container` import is gone. On a conflict keep both lines, take the rest     |
 | `src/components/Layout.tsx`                                                                                      | 1 import, 1 element      | `<KlimperTabBar />` after `{props.children}` in `FullLayout` (phones only)                                                                                 |
@@ -449,6 +449,16 @@ default) prices stayed on the testnet path, at zero, until the app was closed.
 | ------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------- |
 | `src/hooks/useNetwork.ts`       | the effect | reads the network again when the wallet's fingerprint changes and on every sync `start`. On a conflict keep ours |
 | `src/hooks/useNetwork.test.tsx` | new        | the switch, the wallet change, other sync events ignored                                                         |
+
+### The offer list's labels are translated (2026-11-29)
+
+`OfferSummaryCard` passed `Offered` and `Requested` to `AssetPreview` as plain strings, so the
+offer list showed them in English in every language. They use the catalogs' existing messages.
+Worth offering upstream.
+
+| File                                  | Ours     | Note                                                                 |
+| ------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `src/components/OfferSummaryCard.tsx` | 2 labels | ``label={t`Offered`}``, ``label={t`Requested`}`` (was plain strings) |
 
 ### Sage merge of 2026-11-17 (`c66c096c`)
 

@@ -5,8 +5,10 @@
  * Klimper Coins (docs/design-guide.md). Colours, radii, buttons and the coins backdrop live in
  * src/themes/klimper-{light,dark}/theme.json; this file holds what a theme.json cannot say.
  * The Klimper themes are named "light" and "dark", so they replace Sage's core themes of the same
- * name; every rule is scoped to them, so any other Sage theme (Glass, XCH, …) stays unchanged,
- * and no shared component is edited. Selectors lean on structure and Sage's own class hooks, never
+ * name; every rule of the look is scoped to them, so any other Sage theme (Glass, XCH, …) keeps
+ * its look, and no shared component is edited. A few rules are about the phone rather than the
+ * look and apply under every theme: the phone header, the hidden keyboard hints, no text
+ * selection on a long press, and hover only with a mouse. Selectors lean on structure and Sage's own class hooks, never
  * on translated text.
  *
  * Beidwerk canon v2 (beidwerk-studio): square corners, borders not shadows, no pills; Archivo for

@@ -420,9 +420,11 @@
   border: 1px solid var(--border);
 }
 
-.xc-later:hover {
-  border-color: var(--sun-orange, var(--primary));
-  color: var(--foreground);
+@media (hover: hover) {
+  .xc-later:hover {
+    border-color: var(--sun-orange, var(--primary));
+    color: var(--foreground);
+  }
 }
 
 .xc-see-all {
@@ -432,9 +434,11 @@
   color: var(--primary);
 }
 
-.xc-see-all:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+@media (hover: hover) {
+  .xc-see-all:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 /* While a request is put off: a small sun pill in the corner, with its countdown. */
@@ -470,9 +474,11 @@
     border-color 200ms;
 }
 
-.xc-request-row:hover {
-  transform: translateY(-2px);
-  border-color: var(--sun-orange, var(--primary));
+@media (hover: hover) {
+  .xc-request-row:hover {
+    transform: translateY(-2px);
+    border-color: var(--sun-orange, var(--primary));
+  }
 }
 
 .xc-request-row[data-selected='true'] {

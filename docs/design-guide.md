@@ -42,7 +42,7 @@ mark appears once per screen (on phones, faintly on the home card's stage).
 | Muted       | `#5E5A52` | `#A9A397` | secondary text, labels                                         |
 | Hairline    | `#DDD6C8` | `#2A3127` | card borders, table lines (Beidwerk `rule-soft`)               |
 | Rule        | `#8C867A` | `#6B665D` | input and outline-button borders, scrollbars (Beidwerk `rule`) |
-| Stage       | `#0E130C` | same      | the home card, the sidebar, the welcome screen (`buehne`)      |
+| Stage       | `#FBF8F2` | `#0E130C` | the home card, the sidebar and menu (`buehne`); light is paper |
 | Stage gold  | `#C69C66` | same      | hairlines on the stage; never text (`gold`)                    |
 | Paper gold  | `#8C6B3A` | same      | the rule along the top of a receipt                            |
 | Coin blue   | `#3B5BA9` | same      | the primary action, the current tab, links; white text         |
@@ -63,9 +63,11 @@ Rules:
 
 The contrast is the brand (canon principle 6).
 
-- **The stage** is night with a green cast. Headers and first steps live there: the home card on
-  top of the assets, the token page's balance card, the welcome screen, the sidebar and the phone's
-  menu. On phones the home card carries the three coins as a faint backdrop bleeding off its
+- **The stage** is night with a green cast on the dark theme and paper on the light one (owner,
+  2026-11-29: light looks light), always with the gold hairline. Headers and first steps live
+  there: the home card on top of the assets, the token page's balance card, the sidebar and the
+  phone's menu. The welcome screen is night on both themes. On phones the home card carries
+  the three coins as a faint backdrop bleeding off its
   corner (the vector mark, 14% opacity); the welcome screen shows the mark once, in full. No
   photographs for now: the studio's Klimper still (`look-klimper` p001) is 1536px, too low for a phone screen
   (owner, 2026-11-23). Revisit with a higher-resolution still.
@@ -91,7 +93,13 @@ The contrast is the brand (canon principle 6).
   the muted colour.
 - **Tab bar** (phones): Wallet, Scan, Transactions, Settings on paper with a top hairline; the
   current tab has a blue bar on its top edge and a blue icon. The rest stays in the menu.
-- **Sidebar and menu:** the stage in both themes; the logo is the transparent three-coin mark.
+- **Sidebar and menu:** the stage of the theme (paper on light, night on dark), one surface to
+  the screen's edges on phones; the logo is the transparent three-coin mark for that ground
+  (`mark-light.svg` on paper, `mark-stage.svg` on night).
+- **Touch:** on phones a long press selects no interface text (typed text stays selectable), and
+  hover effects apply only where there is a mouse (`@media (hover: hover)`), so nothing stays
+  highlighted after a touch. The tab bar runs to the bottom edge, its tabs just above the home
+  indicator.
 - **Logo:** once per screen at most. Not as a page backdrop.
 
 ## 4. Type
@@ -127,16 +135,16 @@ themes, so the design is two themes plus one stylesheet and a few Klimper compon
 components are changed only where a hook is missing, one line each, listed in `UPSTREAM.md`.
 The two themes are named `light` and `dark` and so replace Sage's core Light and Dark.
 
-| What                                                                          | Where                                                                       |
-| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| Colours, radii, shadows, fonts, tables, switches                              | `src/themes/klimper-light/theme.json`, `src/themes/klimper-dark/theme.json` |
-| Buttons, cards, stage, receipt, labels, tab bar, focus, 44px controls, motion | `src/klimper.css`, scoped to `html.theme-light` / `.theme-dark`             |
-| Xchonnect screens                                                             | `src/klimper/xchonnect/xchonnect.css`                                       |
-| Fonts (Archivo, IBM Plex Mono, SIL OFL)                                       | `src/klimper/fonts/` (from `beidwerk-studio/fonts`)                         |
-| Transparent mark (welcome, sidebar and menu via CSS `content`)                | `src/klimper/mark-stage.svg`                                                |
-| Welcome screen, tab bar                                                       | `src/klimper/KlimperWelcome.tsx`, `src/klimper/KlimperTabBar.tsx`           |
-| Default theme, once per install by system appearance                          | `src/lib/klimperTheme.ts`                                                   |
-| App icons                                                                     | `src/icon-{dark,light}.png`, every app icon from `scripts/update-logo.sh`   |
+| What                                                                          | Where                                                                                         |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Colours, radii, shadows, fonts, tables, switches                              | `src/themes/klimper-light/theme.json`, `src/themes/klimper-dark/theme.json`                   |
+| Buttons, cards, stage, receipt, labels, tab bar, focus, 44px controls, motion | `src/klimper.css`, scoped to `html.theme-light` / `.theme-dark` (touch rules for every theme) |
+| Xchonnect screens                                                             | `src/klimper/xchonnect/xchonnect.css`                                                         |
+| Fonts (Archivo, IBM Plex Mono, SIL OFL)                                       | `src/klimper/fonts/` (from `beidwerk-studio/fonts`)                                           |
+| Transparent mark (welcome, sidebar and menu via CSS `content`)                | `src/klimper/mark-stage.svg` (night), `src/klimper/mark-light.svg` (paper)                    |
+| Welcome screen, tab bar                                                       | `src/klimper/KlimperWelcome.tsx`, `src/klimper/KlimperTabBar.tsx`                             |
+| Default theme, once per install by system appearance                          | `src/lib/klimperTheme.ts`                                                                     |
+| App icons                                                                     | `src/icon-{dark,light}.png`, every app icon from `scripts/update-logo.sh`                     |
 
 `klimper.css` finds Sage's elements by structure and by Sage's own class hooks, never by
 translated text. These rules depend on a particular upstream layout and are the first to check

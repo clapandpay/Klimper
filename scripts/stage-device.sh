@@ -33,7 +33,8 @@ if [ -z "$device" ]; then
   devices="$(node -e '
     const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).result.devices;
     for (const x of d) {
-      if (x.hardwareProperties?.reality === "physical" && x.connectionProperties?.tunnelState !== "unavailable"
+      // Over the cable only: a phone paired over Wi-Fi is "network" and is left out.
+      if (x.hardwareProperties?.reality === "physical" && x.connectionProperties?.transportType === "wired"
           && x.connectionProperties?.pairingState === "paired") console.log(x.identifier);
     }' "$list")"
   rm -f "$list"
@@ -63,6 +64,9 @@ restore=()
 for file in "${rewritten[@]}"; do
   git diff --quiet -- "$file" && restore+=("$file")
 done
+# Put them back however the build ends, a failed one included.
+put_back() { [ "${#restore[@]}" -eq 0 ] || git checkout --quiet -- "${restore[@]}"; }
+trap put_back EXIT
 
 build_number="$(( $(date -u +%s) / 60 ))"
 pnpm install --frozen-lockfile
@@ -71,7 +75,6 @@ export CARGO_PROFILE_RELEASE_BUILD_OVERRIDE_STRIP=false
 VITE_KLIMPER_STAGE=true pnpm tauri ios build --export-method debugging --ci \
   --config "{\"bundle\":{\"iOS\":{\"bundleVersion\":\"$build_number\"}}}"
 
-[ "${#restore[@]}" -eq 0 ] || git checkout --quiet -- "${restore[@]}"
 
 ipa="$(ls -t src-tauri/gen/apple/build/arm64/*.ipa | head -1)"
 grep -q "api.stage.nodexch.com" dist/assets/*.js ||

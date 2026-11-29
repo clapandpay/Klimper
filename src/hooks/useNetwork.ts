@@ -1,3 +1,4 @@
+// Modified by Klimper (2026): see docs/UPSTREAM.md
 import { commands, events, NetworkKind } from '@/bindings';
 import { WalletContext } from '@/contexts/WalletContext';
 import { useContext, useEffect, useState } from 'react';
