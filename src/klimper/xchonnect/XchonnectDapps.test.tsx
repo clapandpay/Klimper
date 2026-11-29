@@ -31,6 +31,16 @@ vi.mock('theme-o-rama', () => ({
 }));
 vi.mock('@/lib/features', () => ({ xchonnectEnabled: true }));
 
+const readText = vi.fn();
+vi.mock('@tauri-apps/plugin-clipboard-manager', () => ({
+  readText: () => readText(),
+}));
+const offerXchonnectLink = vi.fn();
+vi.mock('./xchonnectLinkHandoff', async (original) => ({
+  ...(await original<typeof import('./xchonnectLinkHandoff')>()),
+  offerXchonnectLink: (raw: string) => offerXchonnectLink(raw),
+}));
+
 const listSessions = vi.fn();
 const endSession = vi.fn();
 const rotateSessionKeys = vi.fn();
@@ -133,11 +143,49 @@ it('says it is still looking while the plugin has not answered, and can connect 
     expect(screen.getByTestId('loading-state')).toBeDefined(),
   );
   expect(screen.queryByTestId('empty-state')).toBeNull();
-  expect(
-    within(screen.getByTestId('loading-state')).getByRole('button', {
-      name: 'Connect a website',
-    }),
-  ).toBeDefined();
+  // The connect section does not wait for the list (a phone had no way in while it hung).
+  expect(screen.getByTestId('connect-section')).toBeDefined();
+});
+
+it('hands a pasted pairing code to the connect screen', async () => {
+  listSessions.mockResolvedValue([]);
+  readText.mockResolvedValue('  xchonnect:v1?r=abc&s=def \n');
+  renderScreen(<XchonnectDapps />);
+
+  const section = await waitFor(() => screen.getByTestId('connect-section'));
+  fireEvent.click(within(section).getByRole('button', { name: 'Paste' }));
+  await waitFor(() =>
+    expect(offerXchonnectLink).toHaveBeenCalledWith('xchonnect:v1?r=abc&s=def'),
+  );
+});
+
+it('says so when the clipboard is empty, and hands over nothing', async () => {
+  listSessions.mockResolvedValue([]);
+  readText.mockResolvedValue('');
+  renderScreen(<XchonnectDapps />);
+
+  const section = await waitFor(() => screen.getByTestId('connect-section'));
+  fireEvent.click(within(section).getByRole('button', { name: 'Paste' }));
+  await waitFor(() =>
+    expect(within(section).getByRole('alert').textContent).toMatch(
+      /clipboard is empty/,
+    ),
+  );
+  expect(offerXchonnectLink).not.toHaveBeenCalled();
+});
+
+it('hands a typed pairing code over when Check is pressed', async () => {
+  listSessions.mockResolvedValue([]);
+  renderScreen(<XchonnectDapps />);
+
+  const section = await waitFor(() => screen.getByTestId('connect-section'));
+  const connect = within(section).getByRole('button', { name: 'Check' });
+  expect((connect as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.change(within(section).getByLabelText('Pairing code'), {
+    target: { value: 'xchonnect:v1?r=abc&s=def' },
+  });
+  fireEvent.click(connect);
+  expect(offerXchonnectLink).toHaveBeenCalledWith('xchonnect:v1?r=abc&s=def');
 });
 
 it('lists a session as one row, with what it may call behind the info dot', async () => {

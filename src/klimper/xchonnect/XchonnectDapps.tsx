@@ -43,6 +43,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Hint } from '../Hint';
 import { allowsOptions } from './optionMethods';
+import { XchonnectConnectSection } from './XchonnectConnectSection';
 import { identityOfSession, XchonnectDomain } from './XchonnectDomain';
 import { SessionSummary, xchonnect } from './xchonnect';
 import { XCHONNECT_ROUTES } from './xchonnectLinkHandoff';
@@ -393,8 +394,7 @@ export default function XchonnectDapps() {
 
   return (
     <Layout>
-      {/* alwaysShowChildren: on a phone the header shows the button as a + (klimper.css). */}
-      <Header title={t`Connected websites`} alwaysShowChildren>
+      <Header title={t`Connected websites`}>
         <Button size='sm' onClick={() => navigate(XCHONNECT_ROUTES.connect)}>
           <Plus className='h-4 w-4 mr-2' aria-hidden='true' />
           <Trans>Connect a website</Trans>
@@ -421,6 +421,8 @@ export default function XchonnectDapps() {
             </p>
           </div>
         )}
+        {fresh === undefined && <XchonnectConnectSection />}
+
         {fresh !== undefined && (
           <Card className='xc-fresh' data-testid='connected-banner'>
             <CardHeader>
@@ -471,23 +473,14 @@ export default function XchonnectDapps() {
         )}
 
         {/* Until the plugin answers (it resumes every stored connection first, which can
-            take a while on a phone) the page says so, and connecting works already. */}
+            take a while on a phone) the page says so; the section below connects already. */}
         {loading && sessions.length === 0 && (
-          <Card data-testid='loading-state'>
-            <CardHeader>
-              <CardTitle className='text-base'>
-                <Trans>Looking for your connected websites…</Trans>
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Button
-                variant='outline'
-                onClick={() => navigate(XCHONNECT_ROUTES.connect)}
-              >
-                <Trans>Connect a website</Trans>
-              </Button>
-            </CardContent>
-          </Card>
+          <p
+            className='text-sm text-muted-foreground'
+            data-testid='loading-state'
+          >
+            <Trans>Loading...</Trans>
+          </p>
         )}
 
         {!loading && sessions.length === 0 && (
@@ -504,11 +497,6 @@ export default function XchonnectDapps() {
                 </Trans>
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <Button onClick={() => navigate(XCHONNECT_ROUTES.connect)}>
-                <Trans>Connect a website</Trans>
-              </Button>
-            </CardContent>
           </Card>
         )}
 
