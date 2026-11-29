@@ -144,7 +144,7 @@ fn on_sage<T>(
 ) -> Result<T, String> {
     let state = state.clone();
     tauri::async_runtime::block_on(async move {
-        let sage = state.lock().await;
+        let sage = state.read().await;
         call(&sage).await.map_err(|e| e.to_string())
     })
 }

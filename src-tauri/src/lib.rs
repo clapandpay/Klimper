@@ -17,6 +17,7 @@ use tokio::sync::{Mutex, RwLock};
 mod app_state;
 mod commands;
 mod error;
+mod klimper_state; // Klimper: its plugins must name Sage's state type exactly
 
 #[cfg(not(mobile))]
 use sage_apps as apps;

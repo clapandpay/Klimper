@@ -425,6 +425,20 @@ Known leftovers, deliberately not patched:
 - `crates/sage-cli` and `crates/sage-client` look for the RPC certificates in the
   `com.rigidnetwork.sage` data directory. Propose an override upstream before relying on the CLI.
 
+### Sage's state type in Klimper's plugins (2026-11-29)
+
+Klimper's plugins read Sage with `app.state::<AppState>()`, and Tauri finds managed state by its
+exact type. Each plugin names that type itself (it cannot depend on `src-tauri`). Sage's merge
+`c66c096c` changed it from `Arc<Mutex<Sage>>` to `Arc<RwLock<Sage>>`; the plugins still compiled,
+and from build 29932679 on every Xchonnect, partial-offer and auction command panicked at runtime
+(the screens waited forever).
+
+| File                                                                                                                                         | Ours         | Note                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------- |
+| `src-tauri/src/klimper_state.rs`                                                                                                             | new          | compiles only while every plugin's `AppState` is `app_state::AppState`                    |
+| `src-tauri/src/lib.rs`                                                                                                                       | 1 `mod` line | `mod klimper_state;` after `mod error;`                                                   |
+| `tauri-plugin-klimper-xchonnect/src/wallet.rs`, `tauri-plugin-klimper-partial-offers/src/lib.rs`, `tauri-plugin-klimper-auctions/src/lib.rs` | ours         | `AppState` matches Sage's; when a merge breaks the guard, change these to Sage's new type |
+
 ### Sage merge of 2026-11-17 (`c66c096c`)
 
 Sage changed several places Klimper builds on. What we did with each:

@@ -21,7 +21,7 @@ use tauri::{
     plugin::{Builder, TauriPlugin},
 };
 use tauri_plugin_klimper_partial_offers::wallet::WalletCtx;
-use tokio::sync::Mutex;
+use tokio::sync::RwLock;
 
 pub mod records;
 pub mod store;
@@ -36,7 +36,10 @@ use records::{AuctionView, MyAuction, Sent, StartRequest};
 use store::{Store, StoredAuction};
 
 /// Sage's state, as `src-tauri` manages it.
-pub type AppState = Arc<Mutex<Sage>>;
+/// Sage's own state, exactly as `src-tauri` manages it (`app_state.rs`). Tauri finds state by its
+/// type, so a different lock here panics at runtime; `src-tauri/src/klimper_state.rs` fails the
+/// build instead when the two drift apart.
+pub type AppState = Arc<RwLock<Sage>>;
 
 #[derive(Debug, thiserror::Error)]
 pub enum Error {
@@ -140,7 +143,7 @@ pub async fn sage_ctx(state: &AppState, signing: bool) -> Result<(WalletCtx, Sto
             tauri_plugin_klimper_partial_offers::Error::NoWallet => Error::NoWallet,
             error => Error::Context(error),
         })?;
-    let sage = state.lock().await;
+    let sage = state.read().await;
     let store = Store::new(
         sage.wallet_db_path(ctx.wallet.fingerprint)?
             .with_file_name(format!("{}-klimper-auctions.json", sage.network_id())),

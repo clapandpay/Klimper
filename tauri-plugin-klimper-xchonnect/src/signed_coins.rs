@@ -594,7 +594,7 @@ pub fn refresh(state: &AppState, handle: &SignedCoinsHandle) -> Result<SignedCoi
     let wallet = {
         let state = state.clone();
         tauri::async_runtime::block_on(async move {
-            state.lock().await.wallet().map_err(Error::internal)
+            state.read().await.wallet().map_err(Error::internal)
         })?
     };
     let by_sage = {
@@ -673,7 +673,7 @@ pub fn spawn_sweeper<R: tauri::Runtime>(app: tauri::AppHandle<R>, store: Arc<Ses
                 continue;
             };
             let (wallet, chain_id) = {
-                let sage = state.lock().await;
+                let sage = state.read().await;
                 let Ok(wallet) = sage.wallet() else { continue };
                 let chain_id = crate::wallet::network_of(sage.network())
                     .chain_id()
@@ -1017,7 +1017,7 @@ mod tests {
     impl KlimperHost {
         fn new() -> Self {
             let dir = tempfile::tempdir().unwrap();
-            let sage = Arc::new(tokio::sync::Mutex::new(sage::Sage::new(dir.path(), true)));
+            let sage = Arc::new(tokio::sync::RwLock::new(sage::Sage::new(dir.path(), true)));
             KlimperHost {
                 secrets: Arc::new(MemorySecrets::default()),
                 failing: Arc::new(AtomicBool::new(false)),
