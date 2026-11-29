@@ -162,8 +162,10 @@ async fn read_derivations(db: &sage_database::Database) -> Result<DerivationSet>
 pub async fn snapshot(state: &AppState) -> Result<WalletSnapshot> {
     // Take what is needed under the lock and let go of it: the database queries below
     // would otherwise hold up every other Sage command.
+    tracing::info!("xchonnect snapshot: waiting for the Sage lock");
     let (wallet, network) = {
         let sage = state.lock().await;
+        tracing::info!("xchonnect snapshot: has the Sage lock");
         let wallet = sage.wallet().map_err(|_| Error::NoWallet)?;
         (wallet, network_of(sage.network()))
     };
@@ -171,6 +173,7 @@ pub async fn snapshot(state: &AppState) -> Result<WalletSnapshot> {
     // Ownership is read fresh: it also holds non-derivation puzzles that can change on
     // their own.
     let p2_puzzle_hashes = wallet.db.custody_p2_puzzle_hashes().await?;
+    tracing::info!("xchonnect snapshot: read the puzzle hashes");
     let key = DerivationKey {
         fingerprint: wallet.fingerprint,
         chain_id: network.chain_id().to_owned(),
@@ -186,7 +189,9 @@ pub async fn snapshot(state: &AppState) -> Result<WalletSnapshot> {
     let set = if let Some(set) = cached {
         set
     } else {
+        tracing::info!("xchonnect snapshot: reading the derivations");
         let set = Arc::new(read_derivations(&wallet.db).await?);
+        tracing::info!("xchonnect snapshot: read the derivations");
         if let Ok(mut guard) = DERIVATIONS.lock() {
             *guard = Some((key, set.clone()));
         }

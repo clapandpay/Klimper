@@ -599,8 +599,11 @@ impl<R: Runtime> Xchonnect<R> {
 #[command]
 async fn status<R: Runtime>(app: AppHandle<R>, state: State<'_, Xchonnect<R>>) -> Result<Status> {
     let app_state = app.state::<AppState>();
+    // Diagnosis (2026-11-29): on an iPhone this command never answered. Each wait is logged.
+    tracing::info!("xchonnect status: waiting for the Sage lock");
     let (fingerprint, chain_id) = {
         let sage = app_state.lock().await;
+        tracing::info!("xchonnect status: has the Sage lock");
         match sage.wallet() {
             Ok(wallet) => (
                 Some(wallet.fingerprint),
@@ -611,7 +614,9 @@ async fn status<R: Runtime>(app: AppHandle<R>, state: State<'_, Xchonnect<R>>) -
     };
     let session_count = match fingerprint {
         Some(fingerprint) => {
+            tracing::info!("xchonnect status: waiting for the live sessions");
             let ending = state.ending().await;
+            tracing::info!("xchonnect status: reading the store");
             state
                 .store
                 .list(fingerprint)?
@@ -621,6 +626,7 @@ async fn status<R: Runtime>(app: AppHandle<R>, state: State<'_, Xchonnect<R>>) -
         }
         None => 0,
     };
+    tracing::info!("xchonnect status: done");
     Ok(Status {
         developer_mode_allowed: developer_mode_allowed(),
         fingerprint,
@@ -638,7 +644,9 @@ async fn inspect_pairing_uri<R: Runtime>(
     state: State<'_, Xchonnect<R>>,
     uri: String,
 ) -> Result<PairingPreview> {
+    tracing::info!("xchonnect inspect_pairing_uri: taking a wallet snapshot");
     let snapshot = wallet::snapshot(&app.state::<AppState>().inner().clone()).await?;
+    tracing::info!("xchonnect inspect_pairing_uri: checking the website");
     let mut attempt = pairing::inspect(
         &uri,
         now(),
@@ -807,8 +815,14 @@ async fn list_sessions<R: Runtime>(
     app: AppHandle<R>,
     state: State<'_, Xchonnect<R>>,
 ) -> Result<Vec<SessionSummary>> {
+    tracing::info!("xchonnect list_sessions: taking a wallet snapshot");
     let snapshot = wallet::snapshot(&app.state::<AppState>().inner().clone()).await?;
+    tracing::info!("xchonnect list_sessions: reading the store");
     let sessions = state.store.list(snapshot.fingerprint)?;
+    tracing::info!(
+        count = sessions.len(),
+        "xchonnect list_sessions: waiting for the live sessions"
+    );
     // Only entries whose loop has returned are dropped. Pruning by this wallet's list
     // would orphan the running loops of another wallet's sessions, and switching back
     // would then start a second loop on the same session: two writers of one `seq`.
@@ -848,6 +862,7 @@ async fn list_sessions<R: Runtime>(
                     })?;
         }
         let keys = KeyState::stored(&stored);
+        tracing::info!(session = %stored.record.id, "xchonnect list_sessions: ensuring its loop");
         let connected = state.ensure_loop(stored.clone()).await.unwrap_or(false);
         if (reordered || upgraded)
             && let Some(live) = state.live.lock().await.get(&stored.record.id)
@@ -856,6 +871,7 @@ async fn list_sessions<R: Runtime>(
         }
         out.push(summary(&stored, keys, connected));
     }
+    tracing::info!("xchonnect list_sessions: done");
     Ok(out)
 }
 
